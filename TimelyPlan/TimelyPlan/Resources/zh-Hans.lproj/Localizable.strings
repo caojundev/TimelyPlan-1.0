@@ -532,6 +532,7 @@
 "Shows uncompleted tasks of a selected list in a grid" = "以网格展示所选清单的未完成任务";
 "Select List" = "选择列表";
 "No List Selected" = "未选择列表";
+"No Timer Selected" = "未选择计时器";
 "%ld sublists" = "%ld个子列表";
 "%ld sublist" = "%ld个子列表";
 

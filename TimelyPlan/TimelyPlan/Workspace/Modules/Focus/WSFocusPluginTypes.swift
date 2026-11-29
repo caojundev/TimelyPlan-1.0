@@ -11,20 +11,20 @@ extension WSPluginType {
         /// 专注·中·默认计时器：以三列展示默认的系统计时器。
         static let mediumSystemTimer = make("focusMediumSystemTimer", .medium)
 
-        /// 专注·小·用户计时器：展示用户自选的计时器。
-        static let smallUserTimer = make("focusSmallUserTimer", .small)
+        /// 专注·小·用户计时器：展示用户自选的计时器。添加后直接进入计时器选择
+        static let smallUserTimer = make("focusSmallUserTimer", .small, opensConfigAfterAdd: true)
 
-        /// 专注·中·用户计时器（列表）：纵向展示用户自选的计时器。
-        static let mediumUserTimerList = make("focusMediumUserTimerList", .medium)
+        /// 专注·中·用户计时器（列表）：纵向展示用户自选的计时器。添加后直接进入计时器选择
+        static let mediumUserTimerList = make("focusMediumUserTimerList", .medium, opensConfigAfterAdd: true)
 
-        /// 专注·中·用户计时器（网格）：以两列网格展示用户自选的计时器。
-        static let mediumUserTimerGrid = make("focusMediumUserTimerGrid", .medium)
+        /// 专注·中·用户计时器（网格）：以两列网格展示用户自选的计时器。添加后直接进入计时器选择
+        static let mediumUserTimerGrid = make("focusMediumUserTimerGrid", .medium, opensConfigAfterAdd: true)
 
-        /// 专注·大·用户计时器（列表）：纵向展示用户自选的计时器。
-        static let largeUserTimerList = make("focusLargeUserTimerList", .large)
+        /// 专注·大·用户计时器（列表）：纵向展示用户自选的计时器。添加后直接进入计时器选择
+        static let largeUserTimerList = make("focusLargeUserTimerList", .large, opensConfigAfterAdd: true)
 
-        /// 专注·大·用户计时器（网格）：以两列网格展示用户自选的计时器。
-        static let largeUserTimerGrid = make("focusLargeUserTimerGrid", .large)
+        /// 专注·大·用户计时器（网格）：以两列网格展示用户自选的计时器。添加后直接进入计时器选择
+        static let largeUserTimerGrid = make("focusLargeUserTimerGrid", .large, opensConfigAfterAdd: true)
 
         /// 专注·小·今日活动：展示今日专注时长与每小时活动分布。
         static let smallTodayActivity = make("focusSmallTodayActivity", .small)
@@ -61,8 +61,13 @@ extension WSPluginType {
             .init(WSFocusSmallMonthHeatMapPluginProvider(), title: "Month Heatmap", subtitle: "Shows this month's focus heatmap"),
         ]
 
-        private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
-            return WSPluginType(rawValue, module: .focus, size: size)
+        private static func make(_ rawValue: String,
+                                 _ size: WSPluginSize,
+                                 opensConfigAfterAdd: Bool = false) -> WSPluginType {
+            return WSPluginType(rawValue,
+                                module: .focus,
+                                size: size,
+                                opensConfigAfterAdd: opensConfigAfterAdd)
         }
     }
 }

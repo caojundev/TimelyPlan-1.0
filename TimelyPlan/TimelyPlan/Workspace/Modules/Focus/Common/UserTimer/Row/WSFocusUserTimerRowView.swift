@@ -13,7 +13,7 @@ import UIKit
 /// 用户计时器行视图。
 ///
 /// 承载一个 `WSFocusUserTimerInfoView`，提供卡片底色、圆角与内边距。
-/// 行内只有开始按钮响应点击，卡片本身不做按下高亮；尺寸由外部决定。
+/// 整行与行内开始按钮响应同一点击，卡片本身不做按下高亮；尺寸由外部决定。
 class WSFocusUserTimerRowView: WSRowView {
     
     /// 布局尺寸
@@ -29,6 +29,9 @@ class WSFocusUserTimerRowView: WSRowView {
         static let contentInsets = UIEdgeInsets(left: 8.0, right: 6.0)
     }
     
+    /// 当前展示的计时器
+    private(set) var dataItem: WSFocusUserTimerDataItem?
+    
     /// 计时器信息视图
     private let infoView = WSFocusUserTimerInfoView()
     
@@ -42,14 +45,8 @@ class WSFocusUserTimerRowView: WSRowView {
         contentCornerRadius = Metrics.cornerRadius
         infoView.padding = Metrics.contentInsets
         
-        /// 行内只有开始按钮响应点击，卡片本身不做高亮
+        /// 整行与开始按钮响应同一点击，卡片本身不做高亮
         isHighlightEnabled = false
-        
-        /// 卡片底色偏亮，骨架块需要更明显的对比
-        var skeletonConfig = Skeleton.config
-        skeletonConfig.baseColor = Color(light: 0x000000, 0.12, dark: 0xFFFFFF, 0.22)
-        infoView.skeletonConfig = skeletonConfig
-        
         infoView.didClickStartHandler = { [weak self] dataItem in
             self?.didClickStartHandler?(dataItem)
         }
@@ -68,9 +65,20 @@ class WSFocusUserTimerRowView: WSRowView {
     }
     
     // MARK: - 渲染
-    /// 更新展示的计时器。传 nil 时清空内容并展示骨架
+    /// 更新展示的计时器。传 nil 时清空内容
     func update(with dataItem: WSFocusUserTimerDataItem?) {
+        self.dataItem = dataItem
         infoView.update(with: dataItem)
         setNeedsLayout()
+    }
+    
+    // MARK: - 交互
+    /// 点击行：与点击行内开始按钮效果一致
+    override func didSelectRow() {
+        guard let dataItem = dataItem else {
+            return
+        }
+        
+        didClickStartHandler?(dataItem)
     }
 }

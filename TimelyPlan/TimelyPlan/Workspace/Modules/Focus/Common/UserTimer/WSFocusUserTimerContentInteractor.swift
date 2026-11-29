@@ -50,12 +50,32 @@ class WSFocusUserTimerContentInteractor: WSPluginContentInteractor, FocusTimerPr
     }
     
     // MARK: - 取数
-    /// 按配置读取用户计时器：未配置时取最近的活动计时器
+    /// 用户配置的计时器标识，按选择顺序排列
+    private var selectedIdentifiers: [String] {
+        return plugin.configuration(as: WSFocusUserTimerConfiguration.self)?.timerIdentifiers ?? []
+    }
+    
+    /// 异步读取待展示的用户计时器。未配置时不展示计时器
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {
-        let configuration = plugin.configuration(as: WSFocusUserTimerConfiguration.self)
-            ?? WSFocusUserTimerConfiguration()
-        let timers = selectedTimers(with: configuration)
-        completion(WSFocusUserTimersDataItem(timers: timers))
+        let identifiers = Array(selectedIdentifiers.prefix(maximumItemCount))
+        guard !identifiers.isEmpty else {
+            /// 用户未选择计时器时交给空白内容视图
+            completion(nil)
+            return
+        }
+        
+        FocusRepository.fetchActiveTimers { timers in
+            /// 一次查询按配置顺序取回全部计时器，已删除的计时器会被忽略
+            let timersByIdentifier = Dictionary((timers ?? []).map { ($0.identifier, $0) },
+                                                uniquingKeysWith: { first, _ in first })
+            let selectedTimers = identifiers.compactMap { timersByIdentifier[$0] }
+            guard !selectedTimers.isEmpty else {
+                completion(nil)
+                return
+            }
+            
+            completion(WSFocusUserTimersDataItem(timers: selectedTimers))
+        }
     }
     
     // MARK: - 预览数据
@@ -103,29 +123,19 @@ class WSFocusUserTimerContentInteractor: WSPluginContentInteractor, FocusTimerPr
     }
     
     // MARK: - 主操作
-    /// 点击开始按钮：开启指定的用户计时器
+    /// 点击开始按钮：异步读取指定的用户计时器并开启专注
     func startFocus(with timerIdentifier: String) {
-        guard let timers = FocusRepository.getActiveTimers(),
-              let timer = timers.first(where: { $0.identifier == timerIdentifier }) else {
-            return
+        FocusRepository.fetchActiveTimers { timers in
+            guard let timer = timers?.first(where: { $0.identifier == timerIdentifier }) else {
+                return
+            }
+            
+            FocusPresenter.startFocus(with: timer)
         }
-        
-        FocusPresenter.startFocus(with: timer)
     }
     
-    // MARK: - 数据
-    /// 按配置挑选待展示的计时器
-    private func selectedTimers(with configuration: WSFocusUserTimerConfiguration) -> [FocusTimer] {
-        let activeTimers = FocusRepository.getActiveTimers() ?? []
-        
-        /// 未配置时按顺序取最近的活动计时器
-        guard !configuration.timerIdentifiers.isEmpty else {
-            return Array(activeTimers.prefix(maximumItemCount))
-        }
-        
-        let timersByIdentifier = Dictionary(activeTimers.map { ($0.identifier, $0) },
-                                            uniquingKeysWith: { first, _ in first })
-        let timers = configuration.timerIdentifiers.compactMap { timersByIdentifier[$0] }
-        return Array(timers.prefix(maximumItemCount))
+    /// 点击行以外的空白区域：打开配置界面选择要展示的计时器
+    override func performEmptyRowAction() {
+        configActionHandler?()
     }
 }

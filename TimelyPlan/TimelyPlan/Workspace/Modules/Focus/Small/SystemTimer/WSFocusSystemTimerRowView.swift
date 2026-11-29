@@ -13,7 +13,7 @@ import UIKit
 /// 系统计时器行视图。
 ///
 /// 展示单个默认计时器：左侧图标，中间名称与描述，右侧开始专注按钮。
-/// 行本身不响应点击，仅按钮响应；尺寸由外部决定。
+/// 整行与开始按钮响应同一点击；尺寸由外部决定。
 class WSFocusSystemTimerRowView: WSIconInfoView {
     
     /// 布局尺寸
@@ -26,8 +26,16 @@ class WSFocusSystemTimerRowView: WSIconInfoView {
         static let startButtonHitMargin: CGFloat = 8.0
     }
     
+    /// 当前展示的计时器
+    private(set) var timer: FocusSystemTimer?
+    
     /// 点击开始按钮回调
     var didClickStartHandler: (() -> Void)?
+    
+    /// 点击行的点击手势
+    private lazy var tapGesture: UITapGestureRecognizer = {
+        return UITapGestureRecognizer(target: self, action: #selector(clickRow(_:)))
+    }()
     
     /// 开始专注按钮
     private lazy var startButton: TPImageButton = {
@@ -53,6 +61,10 @@ class WSFocusSystemTimerRowView: WSIconInfoView {
         
         accessoryView = startButton
         accessorySize = Metrics.startButtonSize
+        
+        /// 整行与开始按钮响应同一点击
+        tapGesture.delegate = self
+        addGestureRecognizer(tapGesture)
     }
     
     required init?(coder: NSCoder) {
@@ -64,9 +76,21 @@ class WSFocusSystemTimerRowView: WSIconInfoView {
         didClickStartHandler?()
     }
     
+    /// 点击行：与点击行内开始按钮效果一致
+    @objc private func clickRow(_ gesture: UITapGestureRecognizer) {
+        guard timer != nil else {
+            return
+        }
+        
+        TPImpactFeedback.impactWithSoftStyle()
+        didClickStartHandler?()
+    }
+    
     // MARK: - 渲染
     /// 更新展示的计时器。传 nil 时清空内容
     func update(with timer: FocusSystemTimer?) {
+        self.timer = timer
+        
         guard let timer = timer else {
             update(icon: nil,
                    iconForeColor: nil,
@@ -81,5 +105,19 @@ class WSFocusSystemTimerRowView: WSIconInfoView {
                iconBackColor: timer.timerColor.withAlphaComponent(0.15),
                title: timer.timerType.title,
                subtitle: timer.briefInfo)
+    }
+}
+
+// MARK: - UIGestureRecognizerDelegate
+
+extension WSFocusSystemTimerRowView: UIGestureRecognizerDelegate {
+    
+    /// 开始按钮自行处理点击，避免同时触发行点击
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard let touchedView = touch.view else {
+            return true
+        }
+        
+        return !touchedView.isDescendant(of: startButton)
     }
 }

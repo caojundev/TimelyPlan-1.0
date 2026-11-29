@@ -34,8 +34,8 @@ enum WSFocusUserTimerItemCount {
 /// 用户计时器组件提供者基类。
 ///
 /// 各尺寸组件只需声明「类型 + 展示条数 + 内容视图」，取数、行内开启专注与配置入口
-/// 等行为由基类统一提供。展示内容由配置决定：默认取最近的活动计时器，
-/// 也可切换为用户自选的计时器。
+/// 等行为由基类统一提供。展示内容由配置决定：未配置时展示空白视图，
+/// 配置后展示用户自选的计时器。
 class WSFocusUserTimersPluginProvider: WSPluginProvider {
     
     /// 插件类型
@@ -69,8 +69,17 @@ class WSFocusUserTimersPluginProvider: WSPluginProvider {
                                                  maximumItemCount: itemCount)
     }
     
-    /// 各尺寸共用同一套配置界面，展示内容由配置中选择的计时器决定
+    /// 未选择计时器时展示空白视图，并在空白态提供配置入口
+    func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
+        var configuration = WSPluginEmptyPlaceholderConfiguration()
+        configuration.iconName = "plugin_empty_focus_32"
+        configuration.title = resGetString("No Timer Selected")
+        return configuration
+    }
+    
+    /// 各尺寸共用同一套配置界面，最多可选择与展示条数相同的数目
     func makeConfigViewController(plugin: WSPlugin) -> (UIViewController & WSPluginConfigurable)? {
-        return WSFocusUserTimerSelectionViewController(plugin: plugin)
+        return WSFocusUserTimerSelectionViewController(plugin: plugin,
+                                                       maximumSelectionCount: itemCount)
     }
 }

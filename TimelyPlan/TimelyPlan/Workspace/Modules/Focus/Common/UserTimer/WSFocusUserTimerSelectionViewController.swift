@@ -10,8 +10,9 @@ import UIKit
 
 /// 用户计时器组件的配置界面。
 ///
-/// 列表展示全部活动计时器，点击切换选中状态；底部标签展示已选数量与名称。
-/// 配置在点击完成时保存，配置过程中的编辑不会实时反馈到组件。
+/// 列表展示全部活动计时器，点击切换选中状态，最多可选择与组件展示条数相同的数目；
+/// 底部标签展示已选数量与上限。配置在点击完成时保存，
+/// 配置过程中的编辑不会实时反馈到组件。
 class WSFocusUserTimerSelectionViewController: TPViewController,
                                               TPGroupTableViewDelegate,
                                               WSPluginConfigurable {
@@ -31,6 +32,9 @@ class WSFocusUserTimerSelectionViewController: TPViewController,
     
     /// 已选计时器标识，保持用户选择的顺序
     private var selectedIdentifiers: [String]
+    
+    /// 最多可选择的计时器数量
+    private let maximumSelectionCount: Int
     
     // MARK: - 子视图
     /// 计时器列表
@@ -70,14 +74,17 @@ class WSFocusUserTimerSelectionViewController: TPViewController,
     private let viewModel = FocusUserTimerViewModel()
     
     // MARK: - 初始化
-    init(plugin: WSPlugin) {
+    init(plugin: WSPlugin, maximumSelectionCount: Int) {
         let configuration = plugin.configuration(as: WSFocusUserTimerConfiguration.self)
             ?? WSFocusUserTimerConfiguration()
         
+        let maximumCount = max(maximumSelectionCount, 1)
         self.plugin = plugin
         self.configJSON = plugin.configJSON
         self.configuration = configuration
-        self.selectedIdentifiers = configuration.timerIdentifiers
+        self.maximumSelectionCount = maximumCount
+        /// 旧配置可能超出上限，打开配置时按上限截断
+        self.selectedIdentifiers = Array(configuration.timerIdentifiers.prefix(maximumCount))
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -183,11 +190,18 @@ class WSFocusUserTimerSelectionViewController: TPViewController,
             return
         }
         
-        TPImpactFeedback.impactWithSoftStyle()
         if let index = selectedIdentifiers.firstIndex(of: timer.identifier) {
             selectedIdentifiers.remove(at: index)
+            TPImpactFeedback.impactWithSoftStyle()
         } else {
+            /// 超出上限时不再加入，给出重一点的反馈
+            guard selectedIdentifiers.count < maximumSelectionCount else {
+                TPImpactFeedback.impactWithRigidStyle()
+                return
+            }
+            
             selectedIdentifiers.append(timer.identifier)
+            TPImpactFeedback.impactWithSoftStyle()
         }
         
         tableView.updateCheckmarks()
@@ -195,17 +209,11 @@ class WSFocusUserTimerSelectionViewController: TPViewController,
     }
     
     // MARK: - 选中数量
-    /// 更新选中数量与计时器名称。名称按选择顺序拼接在数量之后
+    /// 更新选中数量与上限，不展示具体计时器名称
     private func updateSelectionCount() {
-        var timerMap = [String: FocusTimer]()
-        let timers = viewModel.timers ?? []
-        for timer in timers {
-            timerMap[timer.identifier] = timer
-        }
-        
-        let names = selectedIdentifiers.compactMap { timerMap[$0]?.displayName }.joined(separator: ", ")
         let countText = String(format: resGetString("%ld selected"), selectedIdentifiers.count)
-        selectionCountLabel.text = names.isEmpty ? countText : "\(countText) \(names)"
+        let maximumText = String(format: resGetString("Up to %ld"), maximumSelectionCount)
+        selectionCountLabel.text = "\(countText) · \(maximumText)"
     }
     
     // MARK: - 完成

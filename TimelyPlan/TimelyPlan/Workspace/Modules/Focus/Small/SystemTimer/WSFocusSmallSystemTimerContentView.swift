@@ -42,7 +42,7 @@ class WSFocusSmallSystemTimerContentView: WSPluginContentView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         self.padding = Metrics.padding
-        
+
         pomodoroRowView.didClickStartHandler = { [weak self] in
             self?.startFocus(with: .pomodoro)
         }
@@ -85,7 +85,7 @@ class WSFocusSmallSystemTimerContentView: WSPluginContentView {
     }
     
     // MARK: - 交互
-    /// 点击行内开始按钮，开启对应类型的默认计时器
+    /// 点击行或行内开始按钮，开启对应类型的默认计时器
     private func startFocus(with timerType: FocusTimerType) {
         (interactor as? WSFocusSystemTimerContentInteractor)?.startFocus(with: timerType)
     }

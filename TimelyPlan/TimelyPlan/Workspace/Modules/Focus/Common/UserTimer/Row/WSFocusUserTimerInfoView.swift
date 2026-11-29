@@ -13,7 +13,7 @@ import UIKit
 /// 用户计时器行视图。
 ///
 /// 展示单个用户计时器：左侧颜色条，中间名称与类型，右侧开始专注按钮。
-/// 行本身不响应点击，仅按钮响应；尺寸由外部决定。
+/// 信息视图本身不响应点击，整行点击与按钮点击均由外部行视图处理；尺寸由外部决定。
 class WSFocusUserTimerInfoView: WSColorInfoView {
     
     /// 布局尺寸
@@ -33,7 +33,7 @@ class WSFocusUserTimerInfoView: WSColorInfoView {
     var didClickStartHandler: ((WSFocusUserTimerDataItem) -> Void)?
     
     /// 开始专注按钮
-    private lazy var startButton: TPImageButton = {
+    private(set) lazy var startButton: TPImageButton = {
         let button = TPImageButton()
         button.normalImage = resGetImage("timer_start_24")
         button.padding = .zero
@@ -67,7 +67,7 @@ class WSFocusUserTimerInfoView: WSColorInfoView {
     }
     
     // MARK: - 渲染
-    /// 更新展示的计时器。传 nil 时清空内容并展示骨架
+    /// 更新展示的计时器。传 nil 时清空内容
     func update(with dataItem: WSFocusUserTimerDataItem?) {
         self.dataItem = dataItem
         
@@ -75,14 +75,10 @@ class WSFocusUserTimerInfoView: WSColorInfoView {
             update(color: nil, title: nil, subtitle: nil)
             updateStartButtonColor(with: .primary)
             startButton.isHidden = true
-            
-            /// 清空内容后再展示骨架，避免旧内容短暂透出
             setNeedsLayout()
-            sk.show(config: skeletonConfig)
             return
         }
         
-        sk.hide()
         startButton.isHidden = false
         update(color: dataItem.color,
                title: dataItem.title,
