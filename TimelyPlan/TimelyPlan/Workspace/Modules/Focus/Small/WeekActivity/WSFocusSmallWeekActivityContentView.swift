@@ -12,7 +12,7 @@ import UIKit
 
 /// 专注·小·本周活动的内容视图。
 ///
-/// 自上而下依次展示日期范围、专注时长与次数、一周活动视图。
+/// 自上而下依次展示头部（图标、标题与日期范围）、专注时长与次数、一周活动视图。
 class WSFocusSmallWeekActivityContentView: WSPluginContentView {
     
     /// 布局尺寸
@@ -24,8 +24,25 @@ class WSFocusSmallWeekActivityContentView: WSPluginContentView {
         /// 活动视图的最大高度，含底部的星期符号
         static let maximumActivityHeight: CGFloat = 64.0
         
+        /// 头部标题与日期之间的间距
+        static let headerSubtitleSpacing: CGFloat = 2.0
+        
+        /// 头部高度：标题与日期两行
+        static let headerHeight = ceil(headerFont.lineHeight)
+            + headerSubtitleSpacing
+            + ceil(dateFont.lineHeight)
+        
+        /// 头部图标尺寸
+        static let headerIconSize = CGSize(value: 20.0)
+        
+        /// 图标与标题的间距
+        static let headerIconSpacing: CGFloat = 4.0
+        
+        /// 头部标题字体
+        static let headerFont = UIFont.boldSystemFont(ofSize: 13.0)
+        
         /// 日期字体
-        static let dateFont = UIFont.boldSystemFont(ofSize: 13.0)
+        static let dateFont = UIFont.boldSystemFont(ofSize: 11.0)
         
         /// 时长字体
         static let titleFont = UIFont.boldSystemFont(ofSize: 24.0)
@@ -35,16 +52,23 @@ class WSFocusSmallWeekActivityContentView: WSPluginContentView {
         
         /// 次数字体
         static let subtitleFont = UIFont.boldSystemFont(ofSize: 13.0)
+        
+        /// 专注主色
+        static let accentColor = Color(0x4A4DFF)
     }
     
-    /// 日期标签
-    private lazy var dateLabel: UILabel = {
-        let label = UILabel()
-        label.font = Metrics.dateFont
-        label.adjustsFontSizeToFitWidth = true
-        label.minimumScaleFactor = 0.7
-        label.textColor = .secondaryLabel
-        return label
+    /// 头部：图标 + 标题，日期范围过长时放到标题下方
+    private lazy var headerView: TPImageInfoTextValueView = {
+        let view = TPImageInfoTextValueView()
+        view.imageName = "focus_stats_group_timer_24"
+        view.imageConfig.size = Metrics.headerIconSize
+        view.imageConfig.margins = UIEdgeInsets(right: Metrics.headerIconSpacing)
+        view.imageConfig.color = Metrics.accentColor
+        view.titleConfig = .withFont(Metrics.headerFont, textColor: Metrics.accentColor)
+        view.subtitleConfig = .withFont(Metrics.dateFont, textColor: .secondaryLabel)
+        view.subtitleTopMargin = Metrics.headerSubtitleSpacing
+        view.title = resGetString("Week's Focus")
+        return view
     }()
     
     /// 时长与次数
@@ -64,7 +88,7 @@ class WSFocusSmallWeekActivityContentView: WSPluginContentView {
         infoView.subtitleConfig = .withFont(Metrics.subtitleFont, textColor: .secondaryLabel)
         infoView.subtitleTopMargin = 5.0
         
-        addSubview(dateLabel)
+        addSubview(headerView)
         addSubview(infoView)
         addSubview(activityView)
     }
@@ -87,14 +111,14 @@ class WSFocusSmallWeekActivityContentView: WSPluginContentView {
         activityView.left = contentFrame.minX
         activityView.bottom = contentFrame.maxY
         
-        dateLabel.size = CGSize(width: contentFrame.width, height: ceil(Metrics.dateFont.lineHeight))
-        dateLabel.origin = contentFrame.origin
+        headerView.size = CGSize(width: contentFrame.width, height: Metrics.headerHeight)
+        headerView.origin = contentFrame.origin
         
-        /// 时长与次数在日期与活动视图之间居中
-        infoView.top = dateLabel.bottom
+        /// 时长与次数在头部与活动视图之间居中
+        infoView.top = headerView.bottom
         infoView.left = contentFrame.minX
         infoView.width = contentFrame.width
-        infoView.height = max(activityView.top - dateLabel.bottom, 0.0)
+        infoView.height = max(activityView.top - headerView.bottom, 0.0)
     }
     
     // MARK: - 渲染
@@ -102,7 +126,7 @@ class WSFocusSmallWeekActivityContentView: WSPluginContentView {
         super.update(with: dataItem)
         
         guard let dataItem = dataItem as? WSFocusWeekActivityDataItem else {
-            dateLabel.text = nil
+            headerView.subtitle = nil
             infoView.title = nil
             infoView.subtitle = nil
             activityView.dailyActivity = nil
@@ -111,7 +135,7 @@ class WSFocusSmallWeekActivityContentView: WSPluginContentView {
             return
         }
         
-        dateLabel.text = "\(dataItem.startDate.monthDayString) - \(dataItem.endDate.monthDayString)"
+        headerView.subtitle = "\(dataItem.startDate.monthDayString) - \(dataItem.endDate.monthDayString)"
         infoView.title = dataItem.duration.attributedTitle(symbolFont: Metrics.titleUnitFont)
         
         if dataItem.times > 0 {

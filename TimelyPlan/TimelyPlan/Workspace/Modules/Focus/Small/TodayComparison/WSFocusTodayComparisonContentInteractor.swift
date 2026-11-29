@@ -39,6 +39,12 @@ class WSFocusTodayComparisonContentInteractor: WSPluginContentInteractor, FocusS
         pluginDataDidChange()
     }
     
+    // MARK: - 主操作
+    /// 点击组件主体：打开总览统计的日统计
+    override func performPrimaryAction() {
+        FocusPresenter.showOverallStatistics(type: .day)
+    }
+    
     // MARK: - 取数
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {
         let today = Date().startOfDay()

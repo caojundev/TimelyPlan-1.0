@@ -49,6 +49,12 @@ class WSFocusWeekActivityContentInteractor: WSPluginContentInteractor, FocusSess
         pluginDataDidChange()
     }
     
+    // MARK: - 主操作
+    /// 点击组件主体：打开总览统计的周统计
+    override func performPrimaryAction() {
+        FocusPresenter.showOverallStatistics(type: .week)
+    }
+    
     // MARK: - 取数
     /// 读取本周所有会话，包含已归档计时器产生的会话
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {

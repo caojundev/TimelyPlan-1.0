@@ -45,8 +45,11 @@ class FocusPresenter {
     }
     
     /// 总览统计
-    static func showOverallStatistics() {
-        let vc = FocusStatsOverallViewController()
+    /// - Parameters:
+    ///   - type: 统计粒度，默认按周
+    ///   - date: 统计所在日期，默认当前
+    static func showOverallStatistics(type: StatsType = .week, date: Date = .now) {
+        let vc = FocusStatsOverallViewController(type: type, date: date)
         vc.showAsNavigationRoot()
     }
     

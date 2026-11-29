@@ -84,6 +84,7 @@
 "Compares today's focus time with yesterday" = "对比今日与昨日的专注时长";
 "Yesterday's Focus" = "昨天专注";
 "Week's Focus" = "本周专注";
+"Month's Focus" = "本月专注";
 "Shows this week's focus duration and daily activity" = "展示本周专注时长与每天的活动";
 "Month Heatmap" = "本月热力图";
 "Shows this month's focus heatmap" = "展示本月专注热力图";

@@ -46,6 +46,12 @@ class WSFocusTodayActivityContentInteractor: WSPluginContentInteractor, FocusSes
         pluginDataDidChange()
     }
     
+    // MARK: - 主操作
+    /// 点击组件主体：打开总览统计的日统计
+    override func performPrimaryAction() {
+        FocusPresenter.showOverallStatistics(type: .day)
+    }
+    
     // MARK: - 取数
     /// 读取当日所有会话，包含已归档计时器产生的会话
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {

@@ -19,13 +19,13 @@ class WSFocusSmallTodayComparisonContentView: WSPluginContentView {
     private enum Metrics {
         
         /// 内容与组件边缘的间距
-        static let padding = UIEdgeInsets(value: 16.0)
+        static let padding = UIEdgeInsets(value: 12.0)
         
         /// 标题图标尺寸
-        static let iconSize: CGFloat = 18.0
+        static let iconSize: CGFloat = 20.0
         
         /// 图标与标题间距
-        static let iconTitleSpacing: CGFloat = 6.0
+        static let iconTitleSpacing: CGFloat = 4.0
         
         /// 标题与今日时长的间距
         static let headerValueSpacing: CGFloat = 2.0

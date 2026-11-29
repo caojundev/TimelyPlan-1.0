@@ -103,7 +103,7 @@ class WSFocusMediumSystemTimerContentView: WSPluginContentView {
     }
     
     // MARK: - 交互
-    /// 点击列内开始按钮，开启对应类型的默认计时器
+    /// 点击列或列内开始按钮，开启对应类型的默认计时器
     private func startFocus(with timerType: FocusTimerType) {
         (interactor as? WSFocusSystemTimerContentInteractor)?.startFocus(with: timerType)
     }

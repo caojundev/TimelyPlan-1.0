@@ -12,7 +12,7 @@ import UIKit
 
 /// 专注·小·今日活动的内容视图。
 ///
-/// 自上而下依次展示日期、专注时长与次数、每小时活动视图。
+/// 自上而下依次展示头部（图标、标题与日期）、专注时长与次数、每小时活动视图。
 class WSFocusSmallTodayActivityContentView: WSPluginContentView {
     
     /// 布局尺寸
@@ -24,8 +24,20 @@ class WSFocusSmallTodayActivityContentView: WSPluginContentView {
         /// 活动视图的最大高度，含底部的时间刻度
         static let maximumActivityHeight: CGFloat = 56.0
         
+        /// 头部高度
+        static let headerHeight: CGFloat = 24.0
+        
+        /// 头部图标尺寸
+        static let headerIconSize = CGSize(value: 20.0)
+        
+        /// 图标与标题的间距
+        static let headerIconSpacing: CGFloat = 4.0
+        
+        /// 头部标题字体
+        static let headerFont = UIFont.boldSystemFont(ofSize: 13.0)
+        
         /// 日期字体
-        static let dateFont = UIFont.boldSystemFont(ofSize: 13.0)
+        static let dateFont = UIFont.boldSystemFont(ofSize: 11.0)
         
         /// 时长字体
         static let titleFont = UIFont.boldSystemFont(ofSize: 24.0)
@@ -35,16 +47,21 @@ class WSFocusSmallTodayActivityContentView: WSPluginContentView {
         
         /// 次数字体
         static let subtitleFont = UIFont.boldSystemFont(ofSize: 13.0)
+        
+        /// 专注主色
+        static let accentColor = Color(0x4A4DFF)
     }
     
-    /// 日期标签
-    private lazy var dateLabel: UILabel = {
-        let label = UILabel()
-        label.font = Metrics.dateFont
-        label.adjustsFontSizeToFitWidth = true
-        label.minimumScaleFactor = 0.7
-        label.textColor = .secondaryLabel
-        return label
+    /// 头部：图标 + 标题 + 日期
+    private lazy var headerView: TPImageInfoTextValueView = {
+        let view = TPImageInfoTextValueView()
+        view.imageName = "focus_stats_group_timer_24"
+        view.imageConfig.size = Metrics.headerIconSize
+        view.imageConfig.margins = UIEdgeInsets(right: Metrics.headerIconSpacing)
+        view.imageConfig.color = Metrics.accentColor
+        view.titleConfig = .withFont(Metrics.headerFont, textColor: Metrics.accentColor)
+        view.title = resGetString("Today's Focus")
+        return view
     }()
     
     /// 时长与次数
@@ -64,7 +81,7 @@ class WSFocusSmallTodayActivityContentView: WSPluginContentView {
         infoView.subtitleConfig = .withFont(Metrics.subtitleFont, textColor: .secondaryLabel)
         infoView.subtitleTopMargin = 5.0
         
-        addSubview(dateLabel)
+        addSubview(headerView)
         addSubview(infoView)
         addSubview(activityView)
     }
@@ -84,14 +101,14 @@ class WSFocusSmallTodayActivityContentView: WSPluginContentView {
         
         layoutActivityView(in: contentFrame)
         
-        dateLabel.size = CGSize(width: contentFrame.width, height: ceil(Metrics.dateFont.lineHeight))
-        dateLabel.origin = contentFrame.origin
+        headerView.size = CGSize(width: contentFrame.width, height: Metrics.headerHeight)
+        headerView.origin = contentFrame.origin
         
-        /// 时长与次数在日期与活动视图之间居中
-        infoView.top = dateLabel.bottom
+        /// 时长与次数在头部与活动视图之间居中
+        infoView.top = headerView.bottom
         infoView.left = contentFrame.minX
         infoView.width = contentFrame.width
-        infoView.height = max(activityView.top - dateLabel.bottom, 0.0)
+        infoView.height = max(activityView.top - headerView.bottom, 0.0)
     }
     
     private func layoutActivityView(in contentFrame: CGRect) {
@@ -113,7 +130,7 @@ class WSFocusSmallTodayActivityContentView: WSPluginContentView {
         super.update(with: dataItem)
         
         guard let dataItem = dataItem as? WSFocusTodayActivityDataItem else {
-            dateLabel.text = nil
+            headerView.valueConfig = nil
             infoView.title = nil
             infoView.subtitle = nil
             activityView.hourlyActivity = nil
@@ -121,9 +138,13 @@ class WSFocusSmallTodayActivityContentView: WSPluginContentView {
             return
         }
         
-        dateLabel.text = dataItem.date.yearMonthDayWeekdaySymbolString(style: .short,
+        let dateString = dataItem.date.yearMonthDayWeekdaySymbolString(style: .short,
                                                                        omitYear: true,
-                                                                       showRelativeDate: true)
+                                                                       showRelativeDate: false,
+                                                                       slashFormatted: true)
+        headerView.valueConfig = .valueText(dateString,
+                                            font: Metrics.dateFont,
+                                            textColor: .secondaryLabel)
         infoView.title = dataItem.duration.attributedTitle(symbolFont: Metrics.titleUnitFont)
         
         if dataItem.times > 0 {
