@@ -73,7 +73,7 @@ class WSActionPluginProvider: WSPluginProvider {
     /// 未配置动作时提示配置
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "bolt"
+        configuration.iconName = "plugin_empty_action_32"
         configuration.title = resGetString("No Actions")
         return configuration
     }

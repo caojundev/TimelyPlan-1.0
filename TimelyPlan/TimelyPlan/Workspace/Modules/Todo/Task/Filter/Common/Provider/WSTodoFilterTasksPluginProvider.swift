@@ -17,7 +17,7 @@ class WSTodoFilterTasksPluginProvider: WSTodoGroupTasksPluginProvider {
     
     override func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_filter_32"
+        configuration.iconName = "plugin_empty_todo_filter_32"
         configuration.title = resGetString("No Filter Selected")
         return configuration
     }

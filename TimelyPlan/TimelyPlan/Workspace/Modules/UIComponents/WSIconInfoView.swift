@@ -19,9 +19,9 @@ class WSIconInfoView: UIView {
     
     // MARK: - 尺寸参数
     /// 图标边长占行高的比例及范围
-    var iconHeightRatio: CGFloat = 0.6
-    var iconMinSide: CGFloat = 18.0
-    var iconMaxSide: CGFloat = 30.0
+    var iconHeightRatio: CGFloat = 0.8
+    var iconMinSide: CGFloat = 20.0
+    var iconMaxSide: CGFloat = 24.0
     
     /// 图标字号占图标边长的比例
     var iconFontRatio: CGFloat = 0.5

@@ -17,7 +17,7 @@ class WSTodoUserListTasksPluginProvider: WSTodoGroupTasksPluginProvider {
     
     override func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_list_32"
+        configuration.iconName = "plugin_empty_todo_list_32"
         configuration.title = resGetString("No List Selected")
         return configuration
     }

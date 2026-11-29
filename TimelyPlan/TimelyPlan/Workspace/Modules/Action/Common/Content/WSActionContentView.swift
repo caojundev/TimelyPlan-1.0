@@ -20,7 +20,7 @@ class WSActionContentView: WSRowListView {
     private enum Metrics {
 
         /// 头部高度
-        static let headerHeight: CGFloat = 32.0
+        static let headerHeight: CGFloat = 36.0
 
         /// 头部与行列表的间距
         static let headerSpacing: CGFloat = 4.0
@@ -43,8 +43,9 @@ class WSActionContentView: WSRowListView {
         super.init(frame: .zero)
         headerView.padding = Metrics.headerPadding
         headerView.iconHeightRatio = Metrics.headerIconHeightRatio
-        headerView.iconInfoSpacing = 6.0
-        headerView.update(icon: TPIcon(name: "arrow_up_24"),
+        headerView.iconInfoSpacing = 8.0
+        let icon = TPIcon(name: "plugin_action_24")
+        headerView.update(icon: icon,
                           iconForeColor: .white,
                           iconBackColor: .primary,
                           title: resGetString("Actions"),

@@ -17,7 +17,7 @@ class WSTodoTagTasksPluginProvider: WSTodoGroupTasksPluginProvider {
     
     override func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_tag_32"
+        configuration.iconName = "plugin_empty_todo_tag_32"
         configuration.title = resGetString("No Tag Selected")
         return configuration
     }

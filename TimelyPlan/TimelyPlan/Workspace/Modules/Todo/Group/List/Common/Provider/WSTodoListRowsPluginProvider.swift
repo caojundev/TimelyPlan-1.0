@@ -69,7 +69,7 @@ class WSTodoListRowsPluginProvider: WSPluginProvider {
     /// 没有清单时，沿用待办模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_list_32"
+        configuration.iconName = "plugin_empty_todo_list_32"
         configuration.title = resGetString("No List")
         return configuration
     }

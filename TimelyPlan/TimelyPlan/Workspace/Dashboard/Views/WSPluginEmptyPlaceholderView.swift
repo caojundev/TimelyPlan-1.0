@@ -17,7 +17,7 @@ struct WSPluginEmptyPlaceholderConfiguration {
     
     // MARK: 图标
     /// 图标（系统符号名称）
-    var iconName: String = "plugin_info_circle_32"
+    var iconName: String = "plugin_empty_info_circle_32"
     
     /// 图标尺寸
     var iconSize: CGSize = CGSize(width: 32.0, height: 32.0)

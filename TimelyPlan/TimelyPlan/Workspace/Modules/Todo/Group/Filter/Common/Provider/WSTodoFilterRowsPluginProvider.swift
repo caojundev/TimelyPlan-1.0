@@ -69,7 +69,7 @@ class WSTodoFilterRowsPluginProvider: WSPluginProvider {
     /// 没有过滤器时，沿用待办模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_filter_32"
+        configuration.iconName = "plugin_empty_todo_filter_32"
         configuration.title = resGetString("No Filter")
         return configuration
     }

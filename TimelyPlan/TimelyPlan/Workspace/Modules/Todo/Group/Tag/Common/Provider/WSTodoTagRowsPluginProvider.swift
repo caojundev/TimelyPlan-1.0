@@ -69,7 +69,7 @@ class WSTodoTagRowsPluginProvider: WSPluginProvider {
     /// 没有标签时，沿用待办模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_tag_32"
+        configuration.iconName = "plugin_empty_todo_tag_32"
         configuration.title = resGetString("No Tag")
         return configuration
     }

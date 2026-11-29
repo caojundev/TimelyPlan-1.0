@@ -44,7 +44,7 @@ class WSTodoGroupTasksPluginProvider: WSPluginProvider {
     /// 未选择集合时提示配置
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "plugin_todo_list_32"
+        configuration.iconName = "plugin_empty_todo_list_32"
         return configuration
     }
     

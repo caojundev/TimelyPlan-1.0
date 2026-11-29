@@ -92,9 +92,9 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
             return .todoGroup
         case .todoUserListTask, .todoSmartListTask, .todoTagTask, .todoFilterTask, .todoCustomTask:
             return .todoTask
-        case .text, .separator:
-            return .content
-        case .myDay, .calendar, .timeline, .quadrants, .goal, .focus, .habit, .countdown, .action:
+        case .text, .separator, .action:
+            return .basic
+        case .myDay, .calendar, .timeline, .quadrants, .goal, .focus, .habit, .countdown:
             return .others
         }
     }
@@ -194,10 +194,10 @@ enum WSPluginModulePickerStyle {
 /// 组件模块组。
 ///
 /// 一个组对应选择器中的一个 section，组内模块逐行展示。
-/// 待办按「清单/标签/过滤器」与「任务」拆成两个组，文本与分割线归入 `content`，
+/// 待办按「清单/标签/过滤器」与「任务」拆成两个组，文本、分割线与动作等基础组件归入 `basic`，
 /// 其余模块统一归入 `others`；后续需要单独成组时，新增 case 并把对应模块的 `group` 指过来即可。
 public enum WSPluginModuleGroup: String, CaseIterable {
-    case content    /// 内容
+    case basic      /// 基础
     case todoGroup  /// 待办
     case todoTask   /// 待办任务
     case others    /// 其它
@@ -205,7 +205,7 @@ public enum WSPluginModuleGroup: String, CaseIterable {
     /// 组标题
     var title: String {
         switch self {
-        case .content: return resGetString("Content")
+        case .basic: return resGetString("Basic")
         case .todoGroup: return resGetString("Todo Groups")
         case .todoTask: return resGetString("Todo Tasks")
         case .others: return resGetString("Others")
