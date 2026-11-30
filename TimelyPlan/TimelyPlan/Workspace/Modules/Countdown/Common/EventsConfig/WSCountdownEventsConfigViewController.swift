@@ -11,7 +11,8 @@ import UIKit
 /// 倒数日「事项」类组件的配置界面。
 ///
 /// 区块列表样式：第一个区块配置事项来源（最近 / 自选），
-/// 选中「自选」后追加事项选择区块，点击进入倒数日事项列表挑选。
+/// 选中「自选」后追加事项选择区块，点击进入倒数日事项列表挑选；
+/// 自选事项最多可选择与组件展示条数相同的数目。
 /// 配置在点击完成时保存，配置过程中的编辑不会实时反馈到组件。
 class WSCountdownEventsConfigViewController: TPTableSectionsViewController, WSPluginConfigurable {
     
@@ -40,6 +41,9 @@ class WSCountdownEventsConfigViewController: TPTableSectionsViewController, WSPl
     
     /// 当前配置
     private var configuration: WSCountdownEventsConfiguration
+    
+    /// 自选事项的最大选择数目，与组件展示条数一致
+    private let maximumSelectionCount: Int
     
     // MARK: - 事项来源
     lazy var sourceSectionController: TPTableItemSectionController = {
@@ -121,11 +125,12 @@ class WSCountdownEventsConfigViewController: TPTableSectionsViewController, WSPl
     }()
     
     // MARK: - 初始化
-    init(plugin: WSPlugin) {
+    init(plugin: WSPlugin, maximumSelectionCount: Int) {
         self.plugin = plugin
         self.configJSON = plugin.configJSON
         self.configuration = plugin.configuration(as: WSCountdownEventsConfiguration.self)
             ?? WSCountdownEventsConfiguration()
+        self.maximumSelectionCount = max(maximumSelectionCount, 1)
         super.init(style: .insetGrouped)
     }
     
@@ -230,9 +235,10 @@ class WSCountdownEventsConfigViewController: TPTableSectionsViewController, WSPl
     }
     
     // MARK: - 自选事项
-    /// 进入倒数日事项列表选择要展示的事项，支持多选
+    /// 进入倒数日事项列表选择要展示的事项，支持多选，最多选择与展示条数相同的数目
     private func editEvent() {
-        let vc = WSCountdownEventsSelectionViewController(selectedIdentifiers: configuration.eventIdentifiers)
+        let vc = WSCountdownEventsSelectionViewController(selectedIdentifiers: configuration.eventIdentifiers,
+                                                          maximumSelectionCount: maximumSelectionCount)
         vc.didFinishSelection = { [weak self] identifiers in
             guard let self = self else {
                 return

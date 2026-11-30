@@ -45,7 +45,7 @@ extension WSPluginType {
         ]
 
         private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
-            return WSPluginType(rawValue, module: .countdown, size: size)
+            return WSPluginType(rawValue, module: .countdown, size: size, opensConfigAfterAdd: true)
         }
     }
 }

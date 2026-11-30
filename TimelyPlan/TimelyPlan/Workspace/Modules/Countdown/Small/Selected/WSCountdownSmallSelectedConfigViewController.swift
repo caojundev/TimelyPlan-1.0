@@ -43,20 +43,12 @@ class WSCountdownSmallSelectedConfigViewController: WSPluginConfigViewController
     }
     
     // MARK: - 选择
-    /// 保存用户选择的倒数日事项
+    /// 记录用户选择的倒数日事项，点击完成时才保存
     private func selectEvent(_ event: CountdownEvent) {
         var config = self.config
         config.eventIdentifier = event.identifier
         self.config = config
         updateConfiguration(config)
-        
-        /// 单项选择即确认，提交后关闭界面
-        commitConfiguration()
-        if let presentingVC = presentingViewController {
-            presentingVC.dismiss(animated: true, completion: nil)
-        } else {
-            dismiss(animated: true, completion: nil)
-        }
     }
     
     // MARK: - TaskBindViewControllerDelegate

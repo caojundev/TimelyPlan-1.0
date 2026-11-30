@@ -40,10 +40,6 @@ class WSCountdownEventRowView: WSCountdownEventRowBaseView {
         
         /// 剩余时间最大宽度占行宽的比例
         static let valueWidthRatio: CGFloat = 0.45
-        
-        /// 骨架数值块宽度占行宽的比例及最大宽度
-        static let skeletonValueWidthRatio: CGFloat = 0.22
-        static let skeletonValueMaximumWidth: CGFloat = 52.0
     }
     
     /// 信息视图
@@ -69,14 +65,6 @@ class WSCountdownEventRowView: WSCountdownEventRowBaseView {
         infoView.subtitleConfig.textColor = .secondaryLabel
         infoView.subtitleConfig.alpha = 1.0
         addSubview(infoView)
-        
-        infoView.titleLabel.isSkeletonable = true
-        infoView.titleLabel.skeletonShape = .capsule
-        infoView.titleLabel.skeletonWidthRatio = 0.55
-        
-        infoView.subtitleLabel.isSkeletonable = true
-        infoView.subtitleLabel.skeletonShape = .capsule
-        infoView.subtitleLabel.skeletonWidthRatio = 0.38
     }
     
     required init?(coder: NSCoder) {
@@ -90,10 +78,7 @@ class WSCountdownEventRowView: WSCountdownEventRowBaseView {
         /// 剩余时间：靠右，宽度按内容自适应并限制最大宽度，超出时由数值视图自行缩放
         let valueFitSize = valueView.sizeThatFits(CGSize(width: .greatestFiniteMagnitude,
                                                          height: layoutFrame.height))
-        /// 骨架态没有数值内容，给一个固定宽度用于占位
-        let valueWidth = dataItem == nil
-            ? min(layoutFrame.width * Metrics.skeletonValueWidthRatio, Metrics.skeletonValueMaximumWidth)
-            : min(ceil(valueFitSize.width), layoutFrame.width * Metrics.valueWidthRatio)
+        let valueWidth = min(ceil(valueFitSize.width), layoutFrame.width * Metrics.valueWidthRatio)
         valueView.size = CGSize(width: valueWidth, height: layoutFrame.height)
         valueView.right = layoutFrame.maxX
         valueView.top = layoutFrame.minY
@@ -105,16 +90,6 @@ class WSCountdownEventRowView: WSCountdownEventRowBaseView {
                                 y: layoutFrame.minY,
                                 width: max(0.0, infoRight - infoLeft),
                                 height: layoutFrame.height)
-        
-        /// 骨架态下保持标题 / 副标题一行高度，Skeleton 才能生成文本占位块
-        let isSkeleton = dataItem == nil
-        infoView.titleMinimumHeight = isSkeleton ? ceil(infoView.titleConfig.font.lineHeight) : 0.0
-        infoView.subtitleMinimumHeight = isSkeleton ? ceil(infoView.subtitleConfig.font.lineHeight) : 0.0
-        
-        /// 骨架已展示时先完成内部布局，再由基类在本次布局结束后重算骨架
-        if isLayoutSizeChanged, sk.isShowing {
-            infoView.layoutIfNeeded()
-        }
     }
     
     override func updateFonts(in layoutFrame: CGRect) {

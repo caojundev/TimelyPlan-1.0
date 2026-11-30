@@ -37,41 +37,33 @@ class WSCountdownEventsContentInteractor: WSPluginContentInteractor,
     }
     
     // MARK: - 取数
+    /// 按配置异步读取待展示的事项
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {
-        let events = displayedEvents()
-        guard !events.isEmpty else {
-            completion(nil)
-            return
+        let configuration = configuration
+        switch configuration?.source ?? .recent {
+        case .recent:
+            fetchRecentEvents(eventType: configuration?.eventType, completion: completion)
+        case .selected:
+            fetchSelectedEvents(identifiers: configuration?.eventIdentifiers ?? [],
+                                completion: completion)
         }
-        
-        completion(WSCountdownEventsDataItem(events: events))
     }
     
     // MARK: - 条目操作
-    /// 点击某一行时，打开该行对应的事项详情。
+    /// 点击某一行时，异步读取对应事项后打开详情。
     ///
     /// 组件内以行内点击为准，不额外处理整格点击，避免与行点击重复响应。
     override func performAction(with dataItem: WSPluginDataItem) {
-        guard let dataItem = dataItem as? WSCountdownDataItem,
-              let event = CountdownRepository.getEvent(withIdentifier: dataItem.eventIdentifier) else {
+        guard let dataItem = dataItem as? WSCountdownDataItem else {
             return
         }
         
-        CountdownPresenter.showDetail(for: event)
-    }
-    
-    /// 点击空白行
-    override func performEmptyRowAction() {
-        let config = configuration
-        let source = config?.source ?? .recent
-        switch source {
-        case .recent:
-            /// 创建新事项
-            let eventType = config?.eventType ?? .countdown
-            CountdownPresenter.createNewEvent(type: eventType, editingEvent: nil)
-        case .selected:
-            /// 显示配置
-            configActionHandler?()
+        CountdownRepository.fetchEvent(withIdentifier: dataItem.eventIdentifier) { event in
+            guard let event = event else {
+                return
+            }
+            
+            CountdownPresenter.showDetail(for: event)
         }
     }
     
@@ -136,39 +128,49 @@ class WSCountdownEventsContentInteractor: WSPluginContentInteractor,
     }
     
     // MARK: - 展示事项
-    /// 按配置决定展示内容。未写入配置时默认展示最近事项
-    private func displayedEvents() -> [CountdownEvent] {
-        let configuration = configuration
-        switch configuration?.source ?? .recent {
-        case .recent:
-            return recentEvents(eventType: configuration?.eventType)
-        case .selected:
-            return selectedEvents(identifiers: configuration?.eventIdentifiers ?? [])
-        }
-    }
-    
-    /// 最近的倒数日事项：按与当前日期的天数差升序，最多取 `maximumItemCount` 条
+    /// 异步读取最近的倒数日事项：按与当前日期的天数差升序，最多取 `maximumItemCount` 条
     /// - Parameter eventType: 事项类型。为 nil 时不限类型
-    private func recentEvents(eventType: CountdownEventType?) -> [CountdownEvent] {
-        let events = CountdownRepository.getActiveEvents()
-        let filteredEvents = events.filter { event in
-            guard let eventType = eventType else {
-                return true
+    private func fetchRecentEvents(eventType: CountdownEventType?,
+                                   completion: @escaping (WSPluginDataItem?) -> Void) {
+        CountdownRepository.fetchActiveEvents { events in
+            let filteredEvents = (events ?? []).filter { event in
+                guard let eventType = eventType else {
+                    return true
+                }
+                
+                return event.type == eventType
             }
             
-            return event.type == eventType
+            let sortedEvents = filteredEvents.sorted { lhs, rhs in
+                return lhs.remainingDays < rhs.remainingDays
+            }
+            let displayedEvents = Array(sortedEvents.prefix(self.maximumItemCount))
+            guard !displayedEvents.isEmpty else {
+                completion(nil)
+                return
+            }
+            
+            completion(WSCountdownEventsDataItem(events: displayedEvents))
         }
-        
-        let sortedEvents = filteredEvents.sorted { lhs, rhs in
-            return lhs.remainingDays < rhs.remainingDays
-        }
-        
-        return Array(sortedEvents.prefix(maximumItemCount))
     }
     
-    /// 用户自选的事项：按用户选择的顺序展示，最多取 `maximumItemCount` 条
-    private func selectedEvents(identifiers: [String]) -> [CountdownEvent] {
-        let events = CountdownRepository.getEvents(withIdentifiers: identifiers)
-        return Array(events.prefix(maximumItemCount))
+    /// 异步读取用户自选的事项：一次查询按标识数组取回，按用户选择的顺序展示，最多取 `maximumItemCount` 条
+    private func fetchSelectedEvents(identifiers: [String],
+                                     completion: @escaping (WSPluginDataItem?) -> Void) {
+        let identifiers = Array(identifiers.prefix(maximumItemCount))
+        guard !identifiers.isEmpty else {
+            completion(nil)
+            return
+        }
+        
+        CountdownRepository.fetchEvents(of: identifiers) { events in
+            let displayedEvents = Array((events ?? []).prefix(self.maximumItemCount))
+            guard !displayedEvents.isEmpty else {
+                completion(nil)
+                return
+            }
+            
+            completion(WSCountdownEventsDataItem(events: displayedEvents))
+        }
     }
 }

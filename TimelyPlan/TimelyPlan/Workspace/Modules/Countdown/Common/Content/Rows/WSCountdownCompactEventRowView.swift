@@ -29,10 +29,6 @@ class WSCountdownCompactEventRowView: WSCountdownEventRowBaseView {
         
         /// 标题与数值的间距占行高的比例
         static let titleValueSpacingRatio: CGFloat = 0.06
-        
-        /// 骨架文本块宽度占文案区宽度的比例
-        static let skeletonTitleWidthRatio: CGFloat = 0.55
-        static let skeletonValueWidthRatio: CGFloat = 0.4
     }
     
     /// 名称标签
@@ -47,12 +43,6 @@ class WSCountdownCompactEventRowView: WSCountdownEventRowBaseView {
         titleLabel.numberOfLines = 1
         titleLabel.lineBreakMode = .byTruncatingTail
         addSubview(titleLabel)
-        
-        titleLabel.isSkeletonable = true
-        titleLabel.skeletonShape = .capsule
-        titleLabel.skeletonWidthRatio = Metrics.skeletonTitleWidthRatio
-        
-        valueView.skeletonWidthRatio = Metrics.skeletonValueWidthRatio
     }
     
     required init?(coder: NSCoder) {

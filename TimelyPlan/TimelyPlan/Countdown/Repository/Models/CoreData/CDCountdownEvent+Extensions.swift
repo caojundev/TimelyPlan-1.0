@@ -152,6 +152,31 @@ extension CDCountdownEvent {
         }
     }
     
+    /// 获取特定标识的倒数日事项
+    static func fetchEvent(withIdentifier identifier: String,
+                           completion: @escaping(CDCountdownEvent?) -> Void) {
+        let condition: PredicateCondition = (CountdownEventKey.identifier, .equal(identifier))
+        let predicate = NSPredicate.predicate(with: condition)
+        CDCountdownEvent.fetchFirst(matching: predicate) { result in
+            completion(result as? CDCountdownEvent)
+        }
+    }
+    
+    /// 根据标识数组异步批量获取倒数日事项，一次查询取出全部事项
+    static func fetchEvents(for identifiers: [String],
+                            completion: @escaping([CDCountdownEvent]?) -> Void) {
+        guard !identifiers.isEmpty else {
+            completion(nil)
+            return
+        }
+        
+        let condition: PredicateCondition = (CountdownEventKey.identifier, .belongsTo(identifiers))
+        let predicate = NSPredicate.predicate(with: condition)
+        CDCountdownEvent.fetchAll(matching: predicate) { results in
+            completion(results as? [CDCountdownEvent])
+        }
+    }
+    
     /// 获取包含提醒的活动倒数日事项
     static func fetchNotifiableEvents(completion: @escaping([CDCountdownEvent]?) -> Void) {
         CDCountdownEvent.fetchAll(matching: notifiableEventsPredicate,

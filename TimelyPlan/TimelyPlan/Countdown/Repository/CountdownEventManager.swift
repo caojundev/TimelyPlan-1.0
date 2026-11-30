@@ -38,6 +38,36 @@ class CountdownEventManager {
         }
     }
     
+    /// 异步获取特定标识的倒数日事项
+    func fetchEvent(withIdentifier identifier: String,
+                    completion: @escaping(CountdownEvent?) -> Void) {
+        CDCountdownEvent.fetchEvent(withIdentifier: identifier) { content in
+            guard let content = content else {
+                completion(nil)
+                return
+            }
+            
+            completion(CountdownEvent(content: content))
+        }
+    }
+    
+    /// 根据多个标识符异步批量获取倒数日事项，一次查询取出全部事项，按传入顺序返回
+    func fetchEvents(of identifiers: [String],
+                     completion: @escaping([CountdownEvent]?) -> Void) {
+        guard !identifiers.isEmpty else {
+            completion(nil)
+            return
+        }
+        
+        CDCountdownEvent.fetchEvents(for: identifiers) { results in
+            let events = results?.toEvents ?? []
+            let eventsByIdentifier = Dictionary(events.map { ($0.identifier, $0) },
+                                                uniquingKeysWith: { first, _ in first })
+            let orderedEvents = identifiers.compactMap { eventsByIdentifier[$0] }
+            completion(orderedEvents.isEmpty ? nil : orderedEvents)
+        }
+    }
+    
     /// 按名称搜索活动倒数日事项
     func searchActiveEvents(containText text: String,
                             completion: @escaping([CountdownEvent]?) -> Void) {

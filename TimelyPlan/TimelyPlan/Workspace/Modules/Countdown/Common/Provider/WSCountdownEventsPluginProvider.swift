@@ -47,8 +47,17 @@ class WSCountdownEventsPluginProvider: WSPluginProvider {
                                                   maximumItemCount: itemCount)
     }
     
-    /// 所有尺寸共用同一套配置界面，展示内容由配置中的来源决定
+    /// 没有可展示的事项时的空白视图，并在空白态提供配置入口
+    func makeEmptyPlaceholderView() -> UIView? {
+        var configuration = WSPluginEmptyPlaceholderConfiguration()
+        configuration.iconName = "plugin_empty_countdown_32"
+        configuration.title = resGetString("No Countdown Selected")
+        return WSPluginDefaultEmptyPlaceholderView(configuration: configuration)
+    }
+    
+    /// 所有尺寸共用同一套配置界面，自选事项最多可选择与展示条数相同的数目
     func makeConfigViewController(plugin: WSPlugin) -> (UIViewController & WSPluginConfigurable)? {
-        return WSCountdownEventsConfigViewController(plugin: plugin)
+        return WSCountdownEventsConfigViewController(plugin: plugin,
+                                                     maximumSelectionCount: itemCount)
     }
 }

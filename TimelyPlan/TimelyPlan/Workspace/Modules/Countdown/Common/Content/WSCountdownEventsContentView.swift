@@ -41,7 +41,8 @@ enum WSCountdownEventsItemCount {
 ///
 /// 把若干行视图按列数等分排列：列表为单列逐行（无内边距、无间隔），
 /// 卡片网格为多列（带内边距与间隔，并给行视图应用卡片风格）。
-/// 行视图的类型、数量与排列方式全部由初始化参数决定，各尺寸组件共用同一套排列算法。
+/// 行视图的类型、显示条数与排列方式由初始化参数决定，各尺寸组件共用同一套排列算法；
+/// 行高按最多展示条数均分，实际条数不足时不创建空白行。
 class WSCountdownEventsContentView: WSRowListView {
     
     /// 卡片风格。为 nil 表示纯列表，不给行视图加底色
@@ -50,9 +51,18 @@ class WSCountdownEventsContentView: WSRowListView {
     /// 行视图的构建闭包
     private let rowViewBuilder: () -> WSCountdownEventRowBaseView
     
+    /// 最多展示的事项数目，决定行高
+    private let maximumItemCount: Int
+    
+    /// 最大行数，行高按该数目均分
+    private var maximumRowCount: Int {
+        let columns = max(columnCount, 1)
+        return max(Int(ceil(Double(maximumItemCount) / Double(columns))), 1)
+    }
+    
     /// 初始化内容视图
     /// - Parameters:
-    ///   - itemCount: 行视图数量，与交互器最多展示的事项数目保持一致
+    ///   - itemCount: 最多展示的事项数目，与交互器保持一致，决定行高
     ///   - columnCount: 每行个数
     ///   - contentInsets: 内容与组件边缘的间距
     ///   - spacing: 行视图之间的间距，行列一致
@@ -66,13 +76,14 @@ class WSCountdownEventsContentView: WSRowListView {
          makeRowView: @escaping () -> WSCountdownEventRowBaseView = { WSCountdownEventRowView() }) {
         self.cardStyle = cardStyle
         self.rowViewBuilder = makeRowView
+        self.maximumItemCount = max(itemCount, 0)
         super.init(frame: .zero)
         
         /// 列数不超过条数，避免出现空列
         let columns = min(max(columnCount, 1), max(itemCount, 1))
         self.padding = contentInsets
         self.columnCount = columns
-        self.rowCount = itemCount > 0 ? Int(ceil(Double(itemCount) / Double(columns))) : 0
+        self.rowCount = 0
         self.rowSpacing = spacing
         self.columnSpacing = spacing
     }
@@ -93,18 +104,9 @@ class WSCountdownEventsContentView: WSRowListView {
         
         applyCardStyle(to: rowView)
         
-        /// 行内点击直接交给交互器处理；空白行没有对应事项，交给组件主操作响应
+        /// 行内点击直接交给交互器处理
         rowView.didSelectItemHandler = { [weak self] dataItem in
-            guard let self = self else {
-                return
-            }
-            
-            guard let dataItem = dataItem else {
-                self.interactor?.performEmptyRowAction()
-                return
-            }
-            
-            self.interactor?.performAction(with: dataItem)
+            self?.interactor?.performAction(with: dataItem)
         }
     }
     
@@ -117,16 +119,36 @@ class WSCountdownEventsContentView: WSRowListView {
         rowView.normalBackColor = cardStyle.backColor
         rowView.highlightedBackColor = cardStyle.highlightedBackColor
         rowView.contentCornerRadius = cardStyle.cornerRadius
-        rowView.skeletonConfig = cardStyle.skeletonConfig
+    }
+    
+    // MARK: - 布局
+    /// 行高按最大行数均分，实际行数不足时剩余区域留空
+    override func itemLayoutFrame(at index: Int) -> CGRect {
+        let layoutFrame = rowsLayoutFrame
+        let columns = max(columnCount, 1)
+        let rows = maximumRowCount
+        let itemWidth = max((layoutFrame.width - columnSpacing * CGFloat(columns - 1)) / CGFloat(columns), 0.0)
+        let itemHeight = max((layoutFrame.height - rowSpacing * CGFloat(rows - 1)) / CGFloat(rows), 0.0)
+        let column = index % columns
+        let row = index / columns
+        
+        return CGRect(x: layoutFrame.minX + CGFloat(column) * (itemWidth + columnSpacing),
+                      y: layoutFrame.minY + CGFloat(row) * (itemHeight + rowSpacing),
+                      width: itemWidth,
+                      height: itemHeight)
     }
     
     // MARK: - 渲染
     override func update(with dataItem: WSPluginDataItem?) {
+        /// 行数取实际条数，不创建空白行
+        let dataItems = (dataItem as? WSCountdownEventsDataItem)?.items ?? []
+        let columns = max(columnCount, 1)
+        rowCount = dataItems.isEmpty ? 0 : Int(ceil(Double(dataItems.count) / Double(columns)))
         super.update(with: dataItem)
         
-        /// 按顺序展示事项，超出行数的部分忽略，不足的行展示骨架
-        let dataItems = (dataItem as? WSCountdownEventsDataItem)?.items ?? []
         for (index, rowView) in rowViews.enumerated() {
+            /// 最后一行可能多出空位，隐藏空位避免出现空白行
+            rowView.isHidden = index >= dataItems.count
             (rowView as? WSCountdownEventRowBaseView)?.update(with: dataItems[safe: index])
         }
     }

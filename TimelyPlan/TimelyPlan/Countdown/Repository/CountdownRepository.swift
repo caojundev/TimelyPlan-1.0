@@ -100,6 +100,18 @@ class CountdownRepository {
         eventManager.fetchActiveEvents(completion: completion)
     }
     
+    /// 异步获取特定标识的倒数日事项
+    static func fetchEvent(withIdentifier identifier: String,
+                           completion: @escaping (CountdownEvent?) -> Void) {
+        eventManager.fetchEvent(withIdentifier: identifier, completion: completion)
+    }
+    
+    /// 根据多个标识异步批量获取倒数日事项，一次查询取出全部事项，按传入顺序返回
+    static func fetchEvents(of identifiers: [String],
+                            completion: @escaping ([CountdownEvent]?) -> Void) {
+        eventManager.fetchEvents(of: identifiers, completion: completion)
+    }
+    
     /// 异步获取所有已归档倒数日事项
     static func fetchArchivedEvents(completion: @escaping ([CountdownEvent]?) -> Void) {
         eventManager.fetchArchivedEvents(completion: completion)

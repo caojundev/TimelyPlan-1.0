@@ -12,8 +12,8 @@ import UIKit
 
 /// 倒数日事项行视图基类。
 ///
-/// 在 `WSRowView` 的基础上收拢倒数日行共有的部分：图标与剩余时间视图、字号换算、
-/// 骨架切换与内容渲染模板；子类只需搭建并布局信息区（名称、日期等），
+/// 在 `WSRowView` 的基础上收拢倒数日行共有的部分：图标与剩余时间视图、字号换算
+/// 与内容渲染模板；子类只需搭建并布局信息区（名称、日期等），
 /// 再按需调整尺寸参数。点击高亮、背景色与圆角由 `WSRowView` 统一提供。
 class WSCountdownEventRowBaseView: WSRowView {
     
@@ -21,8 +21,8 @@ class WSCountdownEventRowBaseView: WSRowView {
     /// 当前展示的事项
     private(set) var dataItem: WSCountdownDataItem?
     
-    /// 点击回调。空白行（没有事项）同样回调，此时参数为 nil，由组件决定如何响应
-    var didSelectItemHandler: ((WSCountdownDataItem?) -> Void)?
+    /// 点击回调。仅在行展示事项时回调
+    var didSelectItemHandler: ((WSCountdownDataItem) -> Void)?
     
     // MARK: - 尺寸参数。均按行高换算，子类按需调整
     /// 图标边长占行高的比例及范围
@@ -73,33 +73,21 @@ class WSCountdownEventRowBaseView: WSRowView {
         valueView.unitColor = .secondaryLabel
         valueView.glowColor = .clear
         
-        /// 骨架标记：直接标记真实子视图，由 Skeleton 统一绘制
-        iconView.isSkeletonable = true
-        iconView.skeletonShape = .circle
-        
-        valueView.isSkeletonable = true
-        valueView.skeletonShape = .capsule
-        
         addSubview(iconView)
         addSubview(valueView)
     }
     
     // MARK: - 更新
-    /// 更新展示的事项。传 nil 时清空内容并展示骨架
+    /// 更新展示的事项。传 nil 时清空内容
     func update(with dataItem: WSCountdownDataItem?) {
         self.dataItem = dataItem
         
         guard let dataItem = dataItem else {
             clearContent()
-            
-            /// 清空内容后再展示骨架，避免旧内容短暂透出；
-            /// 子视图不能隐藏，否则 Skeleton 遍历时会直接跳过
             setNeedsLayout()
-            sk.show(config: skeletonConfig)
             return
         }
         
-        sk.hide()
         reloadContent(with: dataItem)
         setNeedsLayout()
     }
@@ -110,7 +98,7 @@ class WSCountdownEventRowBaseView: WSRowView {
         
     }
     
-    /// 清空信息区，保留视图结构供骨架绘制
+    /// 清空信息区
     func clearInfo() {
         
     }
@@ -194,11 +182,6 @@ class WSCountdownEventRowBaseView: WSRowView {
         }
         
         layoutContent(in: layoutFrame)
-        
-        /// 骨架已展示时按最新布局重算，覆盖首次在零尺寸下创建的情况
-        if isLayoutSizeChanged, sk.isShowing {
-            sk.reload()
-        }
     }
     
     // MARK: - 渲染模板
@@ -210,7 +193,7 @@ class WSCountdownEventRowBaseView: WSRowView {
         reloadInfo(with: dataItem)
     }
     
-    /// 清空内容，保留视图结构供骨架绘制
+    /// 清空内容
     func clearContent() {
         iconView.icon = nil
         iconView.backColor = .clear
@@ -219,8 +202,12 @@ class WSCountdownEventRowBaseView: WSRowView {
     }
     
     // MARK: - 点击
-    /// 点击行，回调当前行展示的事项；空白行同样回调，交由组件统一响应
+    /// 点击行，回调当前行展示的事项
     override func didSelectRow() {
+        guard let dataItem = dataItem else {
+            return
+        }
+        
         didSelectItemHandler?(dataItem)
     }
 }

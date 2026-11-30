@@ -42,11 +42,6 @@ class WSCountdownColumnEventRowView: WSCountdownEventRowBaseView {
         /// 标题与副标题默认行数
         static let titleNumberOfLines = 2
         static let subtitleNumberOfLines = 2
-        
-        /// 骨架文本块宽度占卡片宽度的比例
-        static let skeletonTitleWidthRatio: CGFloat = 0.95
-        static let skeletonSubtitleWidthRatio: CGFloat = 0.8
-        static let skeletonValueWidthRatio: CGFloat = 0.7
     }
     
     /// 信息视图
@@ -69,16 +64,6 @@ class WSCountdownColumnEventRowView: WSCountdownEventRowBaseView {
         infoView.subtitleConfig.numberOfLines = Metrics.subtitleNumberOfLines
         infoView.subtitleConfig.alpha = 1.0
         addSubview(infoView)
-        
-        infoView.titleLabel.isSkeletonable = true
-        infoView.titleLabel.skeletonShape = .capsule
-        infoView.titleLabel.skeletonWidthRatio = Metrics.skeletonTitleWidthRatio
-        
-        infoView.subtitleLabel.isSkeletonable = true
-        infoView.subtitleLabel.skeletonShape = .capsule
-        infoView.subtitleLabel.skeletonWidthRatio = Metrics.skeletonSubtitleWidthRatio
-        
-        valueView.skeletonWidthRatio = Metrics.skeletonValueWidthRatio
     }
     
     required init?(coder: NSCoder) {
@@ -101,16 +86,6 @@ class WSCountdownColumnEventRowView: WSCountdownEventRowBaseView {
                                 y: infoTop,
                                 width: layoutFrame.width,
                                 height: max(0.0, infoBottom - infoTop))
-        
-        /// 骨架态下保持标题 / 副标题一行高度，Skeleton 才能生成文本占位块
-        let isSkeleton = dataItem == nil
-        infoView.titleMinimumHeight = isSkeleton ? ceil(infoView.titleConfig.font.lineHeight) : 0.0
-        infoView.subtitleMinimumHeight = isSkeleton ? ceil(infoView.subtitleConfig.font.lineHeight) : 0.0
-        
-        /// 骨架已展示时先完成内部布局，再由基类在本次布局结束后重算骨架
-        if isLayoutSizeChanged, sk.isShowing {
-            infoView.layoutIfNeeded()
-        }
     }
     
     override func updateFonts(in layoutFrame: CGRect) {

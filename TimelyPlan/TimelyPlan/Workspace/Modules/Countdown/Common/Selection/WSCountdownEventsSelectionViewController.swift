@@ -8,7 +8,10 @@
 import Foundation
 import UIKit
 
-/// 倒数日多事项选择视图控制器
+/// 倒数日多事项选择视图控制器。
+///
+/// 点击切换选中状态，超出上限的选择会被忽略；
+/// 底部标签展示已选数量、上限与名称，选择顺序即组件内的展示顺序。
 class WSCountdownEventsSelectionViewController: TPViewController, TPGroupTableViewDelegate {
     
     /// 选择完成回调，参数为按选择顺序排列的事项标识
@@ -16,6 +19,9 @@ class WSCountdownEventsSelectionViewController: TPViewController, TPGroupTableVi
     
     /// 已选事项标识，保持用户选择的顺序
     private(set) var selectedIdentifiers: [String]
+    
+    /// 最多可选择的事项数量
+    private let maximumSelectionCount: Int
     
     lazy var listView: TPGroupTableView = {
         let view = TPGroupTableView(frame: view.bounds, style: .insetGrouped)
@@ -51,8 +57,11 @@ class WSCountdownEventsSelectionViewController: TPViewController, TPGroupTableVi
     /// 数据源
     private let viewModel = CountdownEventSelectionViewModel()
     
-    init(selectedIdentifiers: [String]) {
-        self.selectedIdentifiers = selectedIdentifiers
+    init(selectedIdentifiers: [String], maximumSelectionCount: Int) {
+        let maximumCount = max(maximumSelectionCount, 1)
+        self.maximumSelectionCount = maximumCount
+        /// 旧配置可能超出上限，进入选择界面时按上限截断
+        self.selectedIdentifiers = Array(selectedIdentifiers.prefix(maximumCount))
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -165,11 +174,18 @@ class WSCountdownEventsSelectionViewController: TPViewController, TPGroupTableVi
             return
         }
         
-        TPImpactFeedback.impactWithSoftStyle()
         if let index = selectedIdentifiers.firstIndex(of: event.identifier) {
             selectedIdentifiers.remove(at: index)
+            TPImpactFeedback.impactWithSoftStyle()
         } else {
+            /// 超出上限时不再加入，给出重一点的反馈
+            guard selectedIdentifiers.count < maximumSelectionCount else {
+                TPImpactFeedback.impactWithRigidStyle()
+                return
+            }
+            
             selectedIdentifiers.append(event.identifier)
+            TPImpactFeedback.impactWithSoftStyle()
         }
         
         tableView.updateCheckmarks()
@@ -177,7 +193,7 @@ class WSCountdownEventsSelectionViewController: TPViewController, TPGroupTableVi
     }
     
     // MARK: - 选中数量
-    /// 更新选中数量与事项名称。名称按选择顺序拼接在数量之后
+    /// 更新选中数量、上限与事项名称。名称按选择顺序拼接在数量之后
     private func updateSelectionCount() {
         var eventMap = [String: CountdownEvent]()
         for event in viewModel.events {
@@ -186,6 +202,8 @@ class WSCountdownEventsSelectionViewController: TPViewController, TPGroupTableVi
         
         let names = selectedIdentifiers.compactMap { eventMap[$0]?.displayName }.joined(separator: ", ")
         let countText = String(format: resGetString("%ld selected"), selectedIdentifiers.count)
-        selectionCountLabel.text = names.isEmpty ? countText : "\(countText) \(names)"
+        let maximumText = String(format: resGetString("Up to %ld"), maximumSelectionCount)
+        let statusText = "\(countText) · \(maximumText)"
+        selectionCountLabel.text = names.isEmpty ? statusText : "\(statusText) \(names)"
     }
 }

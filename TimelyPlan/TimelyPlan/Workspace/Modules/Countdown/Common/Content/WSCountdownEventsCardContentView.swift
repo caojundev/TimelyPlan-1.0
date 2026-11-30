@@ -12,8 +12,7 @@ import UIKit
 
 /// 倒数日「事项」类组件的卡片风格。
 ///
-/// 卡片底色很淡，只比组件背景略亮一点；骨架块颜色比全局默认更明显，
-/// 保证在淡底色卡片上仍能看出层次。字段均有默认值，按需覆盖即可。
+/// 卡片底色很淡，只比组件背景略亮一点。字段均有默认值，按需覆盖即可。
 struct WSCountdownEventsCardStyle {
     
     /// 卡片底色
@@ -24,13 +23,6 @@ struct WSCountdownEventsCardStyle {
     
     /// 卡片圆角
     var cornerRadius: CGFloat = 12.0
-    
-    /// 卡片骨架配置
-    var skeletonConfig: SkeletonConfig = {
-        var config = Skeleton.config
-        config.baseColor = Color(light: 0x000000, 0.12, dark: 0xFFFFFF, 0.22)
-        return config
-    }()
 }
 
 // MARK: - 内容视图
