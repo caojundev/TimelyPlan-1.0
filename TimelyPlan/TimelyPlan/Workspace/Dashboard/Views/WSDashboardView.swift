@@ -225,9 +225,15 @@ class WSDashboardView: UIView,
     }
     
     /// 更新列表
-    func performUpdate() {
+    /// - Parameter completion: 更新动画结束回调，参数表示是否正常完成
+    func performUpdate(completion: ((Bool) -> Void)? = nil) {
         updatePlaceholderView()
-        adapter.performUpdate()
+        adapter.performUpdate(completion: completion)
+    }
+    
+    /// 将指定插件滚动到可视位置
+    func scrollToPlugin(_ plugin: WSPlugin, animated: Bool = true) {
+        adapter.scrollToItem(plugin, at: .centeredVertically, animated: animated)
     }
     
     // MARK: - 编辑模式

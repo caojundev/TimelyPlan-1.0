@@ -53,6 +53,9 @@ class WSDashboardViewController: TPViewController,
     /// 新插件的待插入位置。nil 表示追加到末尾
     private var pendingInsertionIndex: Int?
     
+    /// 新添加的插件。列表更新完成后滚动到该插件
+    private var pendingScrollPlugin: WSPlugin?
+    
     /// 编辑模式下选中的插件
     private var selectedPlugins: [WSPlugin] = []
     
@@ -134,6 +137,8 @@ class WSDashboardViewController: TPViewController,
             
             let createdPlugin = self.addPlugin(plugin, at: self.pendingInsertionIndex)
             self.pendingInsertionIndex = nil
+            /// 列表更新后滚动到新添加的插件，保证其出现在可视区域
+            self.pendingScrollPlugin = createdPlugin
             /// 添加完成后关闭选择器，需要配置的组件在选择器关闭后再弹出配置界面
             navController?.dismiss(animated: true) { [weak self] in
                 /// 等选择器的关闭转场结束再弹出，避免上一场转场未结束时弹出失败
@@ -337,7 +342,17 @@ class WSDashboardViewController: TPViewController,
     private func didChangePlugins() {
         DispatchQueue.main.async {
             self.dashboardView.plugins = self.interactor.plugins
-            self.dashboardView.performUpdate()
+            
+            /// 添加插件后等列表更新完成再滚动
+            let scrollPlugin = self.pendingScrollPlugin
+            self.pendingScrollPlugin = nil
+            self.dashboardView.performUpdate { [weak self] _ in
+                guard let self = self, let plugin = scrollPlugin else {
+                    return
+                }
+                
+                self.dashboardView.scrollToPlugin(plugin)
+            }
         }
     }
 }
