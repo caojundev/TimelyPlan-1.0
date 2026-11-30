@@ -68,10 +68,10 @@ enum GoalPlanStatus {
     /// 状态标签的背景色（实色底，配白色文字）。
     var backgroundColor: UIColor {
         switch self {
+        case .inProgress: return .primary
         case .notStarted: return .grayPrimary
-        case .inProgress: return .primary6
-        case .completed:  return .success6
-        case .overdue:    return .danger6
+        case .completed:  return .greenPrimary
+        case .overdue:    return .redPrimary
         }
     }
 }

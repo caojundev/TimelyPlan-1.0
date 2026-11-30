@@ -44,20 +44,12 @@ class WSGoalPlanSelectedConfigViewController: WSPluginConfigViewController,
     }
     
     // MARK: - 选择
-    /// 保存用户选择的目标计划
+    /// 记录用户选择的目标计划，点击完成时保存
     private func selectGoalPlan(_ goalPlan: GoalPlan) {
         var config = self.config
         config.planIdentifier = goalPlan.identifier
         self.config = config
         updateConfiguration(config)
-        
-        /// 单项选择即确认，提交后关闭界面
-        commitConfiguration()
-        if let presentingVC = presentingViewController {
-            presentingVC.dismiss(animated: true, completion: nil)
-        } else {
-            dismiss(animated: true, completion: nil)
-        }
     }
     
     // MARK: - WSGoalPlanBindViewControllerDelegate

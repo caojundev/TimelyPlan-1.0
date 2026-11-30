@@ -25,13 +25,13 @@ class WSGoalPlanSmallSelectedContentView: WSPluginContentView {
         static let titleFont = UIFont.boldSystemFont(ofSize: 15.0)
         
         /// 日期区间字号
-        static let intervalFont = UIFont.systemFont(ofSize: 11.0, weight: .medium)
+        static let intervalFont = UIFont.systemFont(ofSize: 13.0, weight: .medium)
         
         /// 进度百分比字号
-        static let progressFont = UIFont.monospacedDigitSystemFont(ofSize: 20.0, weight: .semibold)
+        static let progressFont = UIFont.boldSystemFont(ofSize: 20.0)
         
         /// 状态胶囊字号
-        static let statusFont = UIFont.systemFont(ofSize: 10.0, weight: .medium)
+        static let statusFont = UIFont.systemFont(ofSize: 11.0, weight: .medium)
         
         /// 状态胶囊内边距
         static let statusEdgeInsets = UIEdgeInsets(horizontal: 6.0, vertical: 4.0)
@@ -40,7 +40,7 @@ class WSGoalPlanSmallSelectedContentView: WSPluginContentView {
         static let titleMaxLines = 2
         
         /// 左侧色条宽度及其与标题的间距
-        static let colorBarWidth: CGFloat = 3.0
+        static let colorBarWidth: CGFloat = 4.8
         static let colorBarSpacing: CGFloat = 8.0
         
         /// 进度条高度

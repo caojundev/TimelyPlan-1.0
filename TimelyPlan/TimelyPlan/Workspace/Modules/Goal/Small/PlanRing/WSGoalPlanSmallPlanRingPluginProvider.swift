@@ -39,7 +39,7 @@ class WSGoalPlanSmallPlanRingPluginProvider: WSPluginProvider {
     /// 未选择目标计划时提示配置
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "target"
+        configuration.iconName = "plugin_empty_goal_32"
         configuration.title = resGetString("No Goal Selected")
         return configuration
     }

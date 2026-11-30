@@ -72,7 +72,7 @@ class WSGoalPlanRowsPluginProvider: WSPluginProvider {
     /// 没有进行中的目标计划时，沿用目标模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "target"
+        configuration.iconName = "plugin_empty_goal_32"
         configuration.title = resGetString("No Goal")
         return configuration
     }

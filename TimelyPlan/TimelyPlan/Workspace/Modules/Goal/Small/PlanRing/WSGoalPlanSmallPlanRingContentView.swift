@@ -20,19 +20,22 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
     private enum Metrics {
         
         /// 内容与组件边缘的间距
-        static let padding = UIEdgeInsets(value: 12.0)
+        static let padding = UIEdgeInsets(value: 8.0)
         
         /// 标题字号
-        static let titleFont = UIFont.boldSystemFont(ofSize: 14.0)
+        static let titleFont = UIFont.boldSystemFont(ofSize: 13.0)
         
         /// 时间信息字号
         static let timeFont = UIFont.systemFont(ofSize: 12.0, weight: .medium)
+        
+        /// 时间信息中日期与百分比的间距
+        static let timeSubtitleSpacing: CGFloat = 1.0
         
         /// 标题、双环、时间信息之间的间距
         static let contentSpacing: CGFloat = 6.0
         
         /// 内环中心的计划状态字号
-        static let statusFont = UIFont.systemFont(ofSize: 10.0, weight: .medium)
+        static let statusFont = UIFont.systemFont(ofSize: 11.0, weight: .medium)
         
         /// 百分比与计划状态的间距
         static let statusTopMargin: CGFloat = 1.0
@@ -75,17 +78,21 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
         return view
     }()
     
-    /// 外环底部的时间信息
-    private lazy var timeLabel: UILabel = {
-        let label = UILabel()
-        label.font = Metrics.timeFont
-        label.textColor = .secondaryLabel
-        label.textAlignment = .center
-        label.numberOfLines = 1
-        label.lineBreakMode = .byTruncatingMiddle
-        label.adjustsFontSizeToFitWidth = true
-        label.minimumScaleFactor = 0.8
-        return label
+    /// 外环底部的时间信息：日期区间与时间进度百分比
+    private lazy var timeInfoView: TPInfoView = {
+        let view = TPInfoView()
+        view.titleConfig = .withFont(Metrics.timeFont,
+                                     textColor: .secondaryLabel,
+                                     textAlignment: .center,
+                                     adjustsFontSizeToFitWidth: true,
+                                     minimumScaleFactor: 0.8)
+        view.subtitleConfig = .withFont(Metrics.timeFont,
+                                        textColor: .secondaryLabel,
+                                        textAlignment: .center,
+                                        adjustsFontSizeToFitWidth: true,
+                                        minimumScaleFactor: 0.8)
+        view.subtitleTopMargin = Metrics.timeSubtitleSpacing
+        return view
     }()
     
     /// 已应用到环视图的尺寸、进度与颜色，避免重复重建图层
@@ -102,7 +109,7 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
         addSubview(titleLabel)
         addSubview(ringView)
         addSubview(infoView)
-        addSubview(timeLabel)
+        addSubview(timeInfoView)
     }
     
     required init?(coder: NSCoder) {
@@ -125,16 +132,18 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
                                   width: layoutFrame.width,
                                   height: titleHeight)
         
-        /// 时间信息贴底
-        let timeHeight = ceil(timeLabel.font.lineHeight)
-        timeLabel.frame = CGRect(x: layoutFrame.minX,
-                                 y: layoutFrame.maxY - timeHeight,
-                                 width: layoutFrame.width,
-                                 height: timeHeight)
+        /// 时间信息贴底：日期区间与时间进度百分比两行
+        let timeHeight = ceil(Metrics.timeFont.lineHeight)
+            + Metrics.timeSubtitleSpacing
+            + ceil(Metrics.timeFont.lineHeight)
+        timeInfoView.frame = CGRect(x: layoutFrame.minX,
+                                    y: layoutFrame.maxY - timeHeight,
+                                    width: layoutFrame.width,
+                                    height: timeHeight)
         
         /// 双环占据中间区域，保持正方形并居中
         let contentTop = titleLabel.bottom + Metrics.contentSpacing
-        let availableHeight = max(timeLabel.top - Metrics.contentSpacing - contentTop, 0.0)
+        let availableHeight = max(timeInfoView.top - Metrics.contentSpacing - contentTop, 0.0)
         let side = min(layoutFrame.width, availableHeight)
         
         ringView.frame = CGRect(x: layoutFrame.midX - side / 2.0,
@@ -185,7 +194,8 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
             titleLabel.text = nil
             infoView.title = nil
             infoView.subtitle = nil
-            timeLabel.text = nil
+            timeInfoView.title = nil
+            timeInfoView.subtitle = nil
             ringView.rings = []
             appliedRingSide = 0.0
             appliedTaskProgress = -1.0
@@ -197,7 +207,9 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
         
         titleLabel.text = dataItem.title
         infoView.subtitle = dataItem.statusText
-        timeLabel.text = timeText(for: dataItem)
+        let timeInfo = timeInfo(for: dataItem)
+        timeInfoView.title = timeInfo?.dateRange
+        timeInfoView.subtitle = timeInfo?.percent
         applyTitle()
         setNeedsLayout()
     }
@@ -269,14 +281,14 @@ class WSGoalPlanSmallPlanRingContentView: WSPluginContentView {
         return elapsed >= 0 ? 1.0 : 0.0
     }
     
-    /// 时间信息：日期区间与时间进度百分比，与进度总结卡片的时间进度副标题一致
-    private func timeText(for dataItem: WSGoalPlanDataItem) -> String? {
+    /// 时间信息：日期区间与时间进度百分比
+    private func timeInfo(for dataItem: WSGoalPlanDataItem) -> (dateRange: String, percent: String)? {
         guard let startDate = dataItem.dateRange.startDate,
               let endDate = dataItem.dateRange.endDate else {
             return nil
         }
         
-        let timePercent = Float(timeProgress(for: dataItem)).percentageString(decimalPlaces: 0)
-        return "\(startDate.monthDayString) - \(endDate.monthDayString) • \(timePercent)"
+        return ("\(startDate.monthDayString) - \(endDate.monthDayString)",
+                Float(timeProgress(for: dataItem)).percentageString(decimalPlaces: 0))
     }
 }

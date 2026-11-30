@@ -573,6 +573,8 @@
 		E52C000330BD2AA70043E97E /* plugin_empty_countdown_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52C000130BD2AA40043E97E /* plugin_empty_countdown_32@2x.png */; };
 		E52C000430BD2AA70043E97E /* plugin_empty_countdown_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52C000230BD2AA60043E97E /* plugin_empty_countdown_32@3x.png */; };
 		E52C000630BD33D70043E97E /* WSCountdownSmallSelectedContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52C000530BD33D70043E97E /* WSCountdownSmallSelectedContentInteractor.swift */; };
+		E52C000930BD73FF0043E97E /* plugin_empty_goal_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52C000730BD73FF0043E97E /* plugin_empty_goal_32@3x.png */; };
+		E52C000A30BD73FF0043E97E /* plugin_empty_goal_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52C000830BD73FF0043E97E /* plugin_empty_goal_32@2x.png */; };
 		E52D871830ABF0C70090D602 /* text_alignment_left_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52D871230ABF0C70090D602 /* text_alignment_left_24@2x.png */; };
 		E52D871930ABF0C70090D602 /* text_alignment_left_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52D871330ABF0C70090D602 /* text_alignment_left_24@3x.png */; };
 		E52D871A30ABF0C70090D602 /* text_alignment_center_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52D871430ABF0C70090D602 /* text_alignment_center_24@3x.png */; };
@@ -3739,6 +3741,8 @@
 		E52C000130BD2AA40043E97E /* plugin_empty_countdown_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_countdown_32@2x.png"; sourceTree = "<group>"; };
 		E52C000230BD2AA60043E97E /* plugin_empty_countdown_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_countdown_32@3x.png"; sourceTree = "<group>"; };
 		E52C000530BD33D70043E97E /* WSCountdownSmallSelectedContentInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCountdownSmallSelectedContentInteractor.swift; sourceTree = "<group>"; };
+		E52C000730BD73FF0043E97E /* plugin_empty_goal_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_goal_32@3x.png"; sourceTree = "<group>"; };
+		E52C000830BD73FF0043E97E /* plugin_empty_goal_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_goal_32@2x.png"; sourceTree = "<group>"; };
 		E52D871230ABF0C70090D602 /* text_alignment_left_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "text_alignment_left_24@2x.png"; sourceTree = "<group>"; };
 		E52D871330ABF0C70090D602 /* text_alignment_left_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "text_alignment_left_24@3x.png"; sourceTree = "<group>"; };
 		E52D871430ABF0C70090D602 /* text_alignment_center_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "text_alignment_center_24@3x.png"; sourceTree = "<group>"; };
@@ -9071,6 +9075,8 @@
 		E539474130B8136D00BE40FD /* empty */ = {
 			isa = PBXGroup;
 			children = (
+				E52C000830BD73FF0043E97E /* plugin_empty_goal_32@2x.png */,
+				E52C000730BD73FF0043E97E /* plugin_empty_goal_32@3x.png */,
 				E52C000130BD2AA40043E97E /* plugin_empty_countdown_32@2x.png */,
 				E52C000230BD2AA60043E97E /* plugin_empty_countdown_32@3x.png */,
 				E5FC73C130BC5410001D16C9 /* plugin_empty_info_circle_32@2x.png */,
@@ -18417,6 +18423,7 @@
 				E55E4BDB2F9336170068E032 /* calendar_30_24@3x.png in Resources */,
 				E55CE3442D8BBE0E0083316E /* quadrant_layout_titlePosition_bottom_24@2x.png in Resources */,
 				E55E4BC92F9336160068E032 /* calendar_25_24@3x.png in Resources */,
+				E52C000A30BD73FF0043E97E /* plugin_empty_goal_32@2x.png in Resources */,
 				E5320C262FCA878C001DFE98 /* search_24@2x.png in Resources */,
 				E524C7912F9C5A02005CCEBD /* eye_slash_24@3x.png in Resources */,
 				E54E633B2F5B1BFD00FCBCAE /* habit_menu_skip_24@2x.png in Resources */,
@@ -18683,6 +18690,7 @@
 				E53F32C72F699AC900B85B65 /* habit_report_skipped_20@3x.png in Resources */,
 				E5FEC60E30AC3EEB00138DBF /* plugin_calendar_48@2x.png in Resources */,
 				E55A7B762D45F873000D224C /* timer_start_circle_fill_32@2x.png in Resources */,
+				E52C000930BD73FF0043E97E /* plugin_empty_goal_32@3x.png in Resources */,
 				E5E2771E2D3E099C004EC522 /* todo_list_option_sort_24@2x.png in Resources */,
 				E556BCCE2F5D746400CA20D9 /* HabitRecordTypeCompleteAll@3x.png in Resources */,
 				E53A15E42D45DF0300474F94 /* archivedList_24@3x.png in Resources */,
