@@ -34,7 +34,7 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
         
         /// 进度条高度及其与信息视图的间距
         static let progressHeight: CGFloat = 4.0
-        static let contentSpacing: CGFloat = 6.0
+        static let progressTopMargin: CGFloat = 2.0
         
         /// 进度条与百分比标签的间距
         static let percentageSpacing: CGFloat = 6.0
@@ -47,7 +47,6 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
         label.textColor = .white
         label.textAlignment = .center
         label.edgeInsets = Metrics.statusEdgeInsets
-        label.isSkeletonExcluded = true
         return label
     }()
     
@@ -59,7 +58,6 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
         label.textAlignment = .right
         label.numberOfLines = 1
         label.lineBreakMode = .byTruncatingTail
-        label.isSkeletonExcluded = true
         return label
     }()
     
@@ -92,8 +90,8 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
         statusLabel.layer.cornerRadius = statusLabel.halfHeight
         
         /// 信息视图按名称与日期两行高度展示
-        let titleHeight = max(ceil(infoView.titleConfig.font.lineHeight), infoView.titleMinimumHeight)
-        let subtitleHeight = max(ceil(infoView.subtitleConfig.font.lineHeight), infoView.subtitleMinimumHeight)
+        let titleHeight = ceil(infoView.titleConfig.font.lineHeight)
+        let subtitleHeight = ceil(infoView.subtitleConfig.font.lineHeight)
         let infoHeight = titleHeight + infoView.subtitleTopMargin + subtitleHeight
         
         /// 底部行：百分比贴右，进度条占据其余宽度
@@ -102,7 +100,7 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
         let bottomHeight = max(Metrics.progressHeight, percentageHeight)
         
         /// 信息视图与底部行整体在行内垂直居中
-        let blockHeight = infoHeight + Metrics.contentSpacing + bottomHeight
+        let blockHeight = infoHeight + Metrics.progressTopMargin + bottomHeight
         let top = layoutFrame.minY + max((layoutFrame.height - blockHeight) / 2.0, 0.0)
         
         infoView.frame = CGRect(x: layoutFrame.minX,
@@ -110,7 +108,7 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
                                 width: layoutFrame.width,
                                 height: infoHeight)
         
-        let bottomTop = infoView.bottom + Metrics.contentSpacing
+        let bottomTop = infoView.bottom + Metrics.progressTopMargin
         percentageLabel.size = CGSize(width: min(percentageSize.width, layoutFrame.width),
                                       height: percentageHeight)
         percentageLabel.right = layoutFrame.maxX
@@ -125,7 +123,7 @@ class WSGoalPlanDetailRowView: WSGoalPlanBriefRowView {
     }
     
     // MARK: - 渲染
-    /// 更新展示的目标计划。传 nil 时由简略行清空内容与骨架，同时隐藏状态与百分比
+    /// 更新展示的目标计划。传 nil 时由简略行清空内容，同时隐藏状态与百分比
     override func update(with dataItem: WSGoalPlanDataItem?) {
         super.update(with: dataItem)
         

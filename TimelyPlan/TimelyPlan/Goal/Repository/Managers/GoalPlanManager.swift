@@ -31,6 +31,23 @@ class GoalPlanManager {
         }
     }
     
+    /// 根据多个标识符异步批量获取活动目标计划，一次查询取出全部计划，按传入顺序返回
+    func fetchActiveGoalPlans(of identifiers: [String],
+                              completion: @escaping([GoalPlan]?) -> Void) {
+        guard !identifiers.isEmpty else {
+            completion(nil)
+            return
+        }
+        
+        CDGoalPlan.fetchActiveGoalPlans(for: identifiers) { results in
+            let goalPlans = results?.toGoalPlans ?? []
+            let goalPlansByIdentifier = Dictionary(goalPlans.map { ($0.identifier, $0) },
+                                                   uniquingKeysWith: { first, _ in first })
+            let orderedGoalPlans = identifiers.compactMap { goalPlansByIdentifier[$0] }
+            completion(orderedGoalPlans.isEmpty ? nil : orderedGoalPlans)
+        }
+    }
+    
     // MARK: - 同步获取目标计划
     /// 获取所有目标计划
     func getAllGoalPlans() -> [GoalPlan]? {

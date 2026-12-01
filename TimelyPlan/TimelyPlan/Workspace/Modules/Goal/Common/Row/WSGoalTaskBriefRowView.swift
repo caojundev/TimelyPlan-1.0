@@ -69,8 +69,6 @@ class WSGoalTaskBriefRowView: WSGoalTaskRowView {
         }
         gestureRecognizers?.compactMap { $0 as? UITapGestureRecognizer }.forEach { $0.delegate = self }
         
-        setupSkeleton()
-        
         addSubview(infoView)
     }
     
@@ -78,30 +76,14 @@ class WSGoalTaskBriefRowView: WSGoalTaskRowView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    // MARK: - 骨架
-    /// 标记骨架块：名称与日期；完成状态与进度条不参与骨架
-    private func setupSkeleton() {
-        infoView.checkbox.isSkeletonExcluded = true
-        infoView.progressView.isSkeletonExcluded = true
-        
-        infoView.nameLabel.isSkeletonable = true
-        infoView.nameLabel.skeletonShape = .capsule
-        infoView.nameLabel.skeletonWidthRatio = 0.6
-        
-        infoView.detailLabel.isSkeletonable = true
-        infoView.detailLabel.skeletonShape = .capsule
-        infoView.detailLabel.skeletonWidthRatio = 0.35
-    }
-    
     // MARK: - 布局
     override func layoutSubviews() {
         super.layoutSubviews()
-        
         infoView.frame = bounds.inset(by: contentInsets)
     }
     
     // MARK: - 渲染
-    /// 更新展示的目标任务。传 nil 时清空内容并展示骨架
+    /// 更新展示的目标任务。传 nil 时清空内容
     override func update(with dataItem: WSGoalTaskDataItem?) {
         super.update(with: dataItem)
         
@@ -111,14 +93,10 @@ class WSGoalTaskBriefRowView: WSGoalTaskRowView {
             infoView.checkbox.isHidden = true
             infoView.isProgressHidden = true
             infoView.setProgress(0.0, animated: false)
-            
             setNeedsLayout()
-            layoutIfNeeded()
-            sk.show(config: skeletonConfig)
             return
         }
         
-        sk.hide()
         infoView.checkbox.isHidden = false
         infoView.name = dataItem.title
         infoView.nameLabel.setStrikethrough(dataItem.isCompleted, animated: false)

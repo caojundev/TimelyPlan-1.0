@@ -168,6 +168,22 @@ extension CDGoalPlan {
         }
     }
     
+    /// 根据标识数组异步批量获取活动目标计划，一次查询取出全部计划
+    static func fetchActiveGoalPlans(for identifiers: [String],
+                                     completion: @escaping([CDGoalPlan]?) -> Void) {
+        guard !identifiers.isEmpty else {
+            completion(nil)
+            return
+        }
+        
+        let conditions: [PredicateCondition] = [activeGoalPlansPredicateCondition,
+                                                (GoalPlanKey.identifier, .belongsTo(identifiers))]
+        let predicate = conditions.andPredicate()
+        CDGoalPlan.fetchAll(matching: predicate) { results in
+            completion(results as? [CDGoalPlan])
+        }
+    }
+    
     // MARK: - 同步获取
     /// 获取特定标识的目标计划
     static func getGoalPlan(withIdentifier identifier: String) -> CDGoalPlan? {

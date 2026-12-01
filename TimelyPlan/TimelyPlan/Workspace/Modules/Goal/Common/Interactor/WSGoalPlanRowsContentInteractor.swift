@@ -11,8 +11,8 @@ import Foundation
 
 /// 目标计划行组件的内容交互器，各尺寸列表与网格共用。
 ///
-/// 按目标计划列表的顺序读取进行中的计划，换算成行数据后下发；
-/// 计划增删改或进度变化时重新取数。
+/// 按配置中选择的顺序异步读取活动中的目标计划，换算成行数据后下发；
+/// 未配置时不展示计划，计划增删改或进度变化时重新取数。
 class WSGoalPlanRowsContentInteractor: WSGoalPlanPluginContentInteractor {
     
     /// 最多展示的目标计划数目
@@ -23,18 +23,24 @@ class WSGoalPlanRowsContentInteractor: WSGoalPlanPluginContentInteractor {
         super.init(plugin: plugin, context: context)
     }
     
+    /// 配置中选择的目标计划标识，按选择顺序排列
+    private var selectedIdentifiers: [String] {
+        return plugin.configuration(as: WSGoalPlanSelectedPlansConfiguration.self)?.planIdentifiers ?? []
+    }
+    
     // MARK: - 取数
-    /// 读取进行中的目标计划，取前若干个
+    /// 按选择顺序异步读取活动中的目标计划，最多取 `maximumItemCount` 个
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {
-        GoalRepository.fetchActiveGoalPlans { [weak self] goalPlans in
-            guard let self = self else {
-                completion(nil)
-                return
-            }
-            
-            let goalPlans = Array((goalPlans ?? []).prefix(self.maximumItemCount))
+        let identifiers = Array(selectedIdentifiers.prefix(maximumItemCount))
+        guard !identifiers.isEmpty else {
+            /// 用户未选择目标计划时交给空白内容视图
+            completion(nil)
+            return
+        }
+        
+        GoalRepository.fetchActiveGoalPlans(of: identifiers) { goalPlans in
+            let goalPlans = goalPlans ?? []
             guard !goalPlans.isEmpty else {
-                /// 没有可展示的计划时交给空白内容视图
                 completion(nil)
                 return
             }

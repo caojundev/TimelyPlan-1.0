@@ -12,8 +12,8 @@ import UIKit
 
 /// 目标任务网格内容视图，各网格尺寸共用。
 ///
-/// 按列数等分排列目标任务卡片，卡片底色与圆角由行视图的 `WSRowView` 外观属性提供；
-/// 任务不足时，剩余位置展示骨架。
+/// 按列数等分排列目标任务卡片，卡片尺寸按最多展示条数均分，卡片底色与圆角由行视图的
+/// `WSRowView` 外观属性提供；任务不足时不创建空白卡片，剩余区域留空。
 class WSGoalTaskGridContentView: WSGoalTaskRowsContentView {
     
     /// 布局尺寸
@@ -39,12 +39,11 @@ class WSGoalTaskGridContentView: WSGoalTaskRowsContentView {
     }
     
     init(itemCount: Int, columnCount: Int, rowViewFactory: @escaping () -> WSGoalTaskRowView) {
-        super.init(rowViewFactory: rowViewFactory)
+        super.init(itemCount: itemCount, rowViewFactory: rowViewFactory)
         
         let columns = min(max(columnCount, 1), max(itemCount, 1))
         self.padding = Metrics.padding
         self.columnCount = columns
-        self.rowCount = itemCount > 0 ? Int(ceil(Double(itemCount) / Double(columns))) : 0
         self.rowSpacing = Metrics.spacing
         self.columnSpacing = Metrics.spacing
     }

@@ -12,7 +12,7 @@ import UIKit
 
 /// 目标计划行视图基类。
 ///
-/// 收拢目标计划行共有的数据与交互：持有行数据、点击回调、内容间距与骨架配置；
+/// 收拢目标计划行共有的数据与交互：持有行数据、点击回调与内容间距；
 /// 子类只负责搭建并更新各自的展示内容。
 class WSGoalPlanRowView: WSRowView {
     
@@ -24,9 +24,6 @@ class WSGoalPlanRowView: WSRowView {
         
         /// 按下高亮的圆角
         static let cornerRadius: CGFloat = 10.0
-        
-        /// 骨架块颜色。组件底色偏亮，骨架块需要更明显的对比
-        static let skeletonColor = Color(light: 0x000000, 0.12, dark: 0xFFFFFF, 0.22)
     }
     
     /// 当前展示的目标计划
@@ -46,11 +43,6 @@ class WSGoalPlanRowView: WSRowView {
         super.init(frame: frame)
         
         contentCornerRadius = Metrics.cornerRadius
-        
-        /// 组件底色偏亮，骨架块需要更明显的对比
-        var skeletonConfig = Skeleton.config
-        skeletonConfig.baseColor = Metrics.skeletonColor
-        self.skeletonConfig = skeletonConfig
     }
     
     required init?(coder: NSCoder) {
@@ -60,7 +52,7 @@ class WSGoalPlanRowView: WSRowView {
     // MARK: - 数据
     /// 更新展示的目标计划。子类覆写后渲染各自内容，并调用 super 保留数据
     ///
-    /// 传 nil 时由子类切换为骨架展示。
+    /// 传 nil 时由子类清空内容。
     func update(with dataItem: WSGoalPlanDataItem?) {
         self.dataItem = dataItem
     }

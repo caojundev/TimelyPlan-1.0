@@ -107,6 +107,12 @@ class GoalRepository {
         planManager.fetchActiveGoalPlans(completion: completion)
     }
     
+    /// 根据多个标识异步批量获取活动目标计划，一次查询取出全部计划，按传入顺序返回
+    static func fetchActiveGoalPlans(of identifiers: [String],
+                                     completion: @escaping ([GoalPlan]?) -> Void) {
+        planManager.fetchActiveGoalPlans(of: identifiers, completion: completion)
+    }
+    
     /// 异步获取所有已归档目标计划
     static func fetchArchivedGoalPlans(completion: @escaping ([GoalPlan]?) -> Void) {
         planManager.fetchArchivedGoalPlans(completion: completion)

@@ -12,13 +12,24 @@ import UIKit
 
 /// 目标计划行内容视图基类，列表与网格共用。
 ///
-/// 统一行视图工厂、点击转发与数据绑定；子类只负责行列数与行外观。
+/// 统一行视图工厂、点击转发与数据绑定；行高按最多展示条数均分，
+/// 实际条数不足时不创建空白行；子类只负责行列数与行外观。
 class WSGoalPlanRowsContentView: WSRowListView {
     
     /// 行视图工厂。具体行视图由各尺寸组件提供
     private let rowViewFactory: () -> WSGoalPlanRowView
     
-    init(rowViewFactory: @escaping () -> WSGoalPlanRowView) {
+    /// 最多展示的目标计划数目，决定行高
+    private let maximumItemCount: Int
+    
+    /// 最大行数，行高按该数目均分
+    private var maximumRowCount: Int {
+        let columns = max(columnCount, 1)
+        return max(Int(ceil(Double(maximumItemCount) / Double(columns))), 1)
+    }
+    
+    init(itemCount: Int, rowViewFactory: @escaping () -> WSGoalPlanRowView) {
+        self.maximumItemCount = max(itemCount, 0)
         self.rowViewFactory = rowViewFactory
         super.init(frame: .zero)
     }
@@ -43,13 +54,34 @@ class WSGoalPlanRowsContentView: WSRowListView {
         }
     }
     
+    // MARK: - 布局
+    /// 行高按最大行数均分，实际行数不足时剩余区域留空
+    override func itemLayoutFrame(at index: Int) -> CGRect {
+        let layoutFrame = rowsLayoutFrame
+        let columns = max(columnCount, 1)
+        let rows = maximumRowCount
+        let itemWidth = max((layoutFrame.width - columnSpacing * CGFloat(columns - 1)) / CGFloat(columns), 0.0)
+        let itemHeight = max((layoutFrame.height - rowSpacing * CGFloat(rows - 1)) / CGFloat(rows), 0.0)
+        let column = index % columns
+        let row = index / columns
+        
+        return CGRect(x: layoutFrame.minX + CGFloat(column) * (itemWidth + columnSpacing),
+                      y: layoutFrame.minY + CGFloat(row) * (itemHeight + rowSpacing),
+                      width: itemWidth,
+                      height: itemHeight)
+    }
+    
     // MARK: - 渲染
     override func update(with dataItem: WSPluginDataItem?) {
+        /// 行数取实际条数，不创建空白行
+        let items = (dataItem as? WSGoalPlanRowsDataItem)?.items ?? []
+        let columns = max(columnCount, 1)
+        rowCount = items.isEmpty ? 0 : Int(ceil(Double(items.count) / Double(columns)))
         super.update(with: dataItem)
         
-        let items = (dataItem as? WSGoalPlanRowsDataItem)?.items ?? []
         for (index, rowView) in rowViews.enumerated() {
-            /// 空位传 nil，行视图内部会切换为骨架展示
+            /// 最后一行可能多出空位，隐藏空位避免出现空白卡片
+            rowView.isHidden = index >= items.count
             (rowView as? WSGoalPlanRowView)?.update(with: items[safe: index])
         }
     }

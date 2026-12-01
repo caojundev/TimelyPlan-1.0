@@ -16,8 +16,8 @@ enum WSGoalTaskItemCount {
     /// 小号列表组件的展示条数，同时也是最多可选的任务数目
     static let smallTaskList = 3
     
-    /// 中号列表组件的展示条数。详情行较高，中号卡片放两条更舒适
-    static let mediumTaskList = 2
+    /// 中号列表组件的展示条数
+    static let mediumTaskList = 3
     
     /// 大号列表组件的展示条数
     static let largeTaskList = 6
@@ -69,8 +69,8 @@ class WSGoalTaskRowsPluginProvider: WSPluginProvider {
     /// 未选择目标任务时提示配置
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "checklist"
-        configuration.title = resGetString("No Task Selected")
+        configuration.iconName = "plugin_empty_goalTask_32"
+        configuration.title = resGetString("No Goal Task Selected")
         return configuration
     }
     

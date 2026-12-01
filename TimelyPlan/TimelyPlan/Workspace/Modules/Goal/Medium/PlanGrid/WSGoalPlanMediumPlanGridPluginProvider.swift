@@ -10,7 +10,7 @@ import UIKit
 
 // MARK: - 组件提供者
 
-/// 目标·中·计划网格。以两列网格展示进行中的目标计划。
+/// 目标·中·计划网格。以两列网格展示选中的目标计划。
 class WSGoalPlanMediumPlanGridPluginProvider: WSGoalPlanRowsPluginProvider {
     
     init() {

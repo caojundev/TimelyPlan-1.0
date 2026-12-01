@@ -63,8 +63,10 @@ class WSGoalPlanMultiSelectionViewController: TPViewController,
     private let viewModel = GoalPlanViewModel()
     
     init(selectedIdentifiers: [String], maximumSelectionCount: Int) {
-        self.selectedIdentifiers = selectedIdentifiers
-        self.maximumSelectionCount = max(maximumSelectionCount, 1)
+        let maximumCount = max(maximumSelectionCount, 1)
+        self.maximumSelectionCount = maximumCount
+        /// 旧配置可能超出上限，进入选择界面时按上限截断
+        self.selectedIdentifiers = Array(selectedIdentifiers.prefix(maximumCount))
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -195,5 +197,58 @@ class WSGoalPlanMultiSelectionViewController: TPViewController,
         tableView.updateCheckmarks()
         updateSelectionCount()
         didChangeSelection?(selectedIdentifiers)
+    }
+}
+
+// MARK: - 配置界面
+
+/// 目标计划自选组件的配置界面，用于多选要展示的目标计划。
+///
+/// 最多可选择与组件展示条数相同的数目；配置在点击完成时保存，
+/// 配置过程中的编辑不会实时反馈到组件。
+class WSGoalPlanSelectedPlansConfigViewController: WSPluginConfigViewController {
+    
+    /// 最多可选择的目标计划数量
+    private let maximumSelectionCount: Int
+    
+    /// 当前配置
+    private lazy var config: WSGoalPlanSelectedPlansConfiguration = {
+        return configuration(as: WSGoalPlanSelectedPlansConfiguration.self)
+            ?? WSGoalPlanSelectedPlansConfiguration()
+    }()
+    
+    /// 目标计划多选列表
+    private lazy var selectionViewController: WSGoalPlanMultiSelectionViewController = {
+        let viewController = WSGoalPlanMultiSelectionViewController(selectedIdentifiers: config.planIdentifiers,
+                                                                   maximumSelectionCount: maximumSelectionCount)
+        viewController.didChangeSelection = { [weak self] identifiers in
+            self?.updateSelectedPlans(identifiers)
+        }
+        return viewController
+    }()
+    
+    init(plugin: WSPlugin, maximumSelectionCount: Int) {
+        self.maximumSelectionCount = max(maximumSelectionCount, 1)
+        super.init(plugin: plugin)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
+    // MARK: - 生命周期
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.title = resGetString("Select Goal")
+        contentViewController = selectionViewController
+    }
+    
+    // MARK: - 选择
+    /// 记录用户选择的目标计划，点击完成时保存
+    private func updateSelectedPlans(_ identifiers: [String]) {
+        var config = self.config
+        config.planIdentifiers = identifiers
+        self.config = config
+        updateConfiguration(config)
     }
 }

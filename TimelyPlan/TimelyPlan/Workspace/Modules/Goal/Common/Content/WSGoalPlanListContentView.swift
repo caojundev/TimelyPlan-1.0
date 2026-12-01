@@ -12,8 +12,8 @@ import UIKit
 
 /// 目标计划列表内容视图，各列表尺寸共用。
 ///
-/// 单列纵向排列若干目标计划行，条数与交互器最多展示的数目保持一致；
-/// 计划不足时，剩余的行展示骨架，与其它组件行的空位保持一致。
+/// 单列纵向排列若干目标计划行，行高按最多展示条数均分；
+/// 计划不足时不创建空白行，剩余区域留空。
 class WSGoalPlanListContentView: WSGoalPlanRowsContentView {
     
     /// 布局尺寸
@@ -26,12 +26,11 @@ class WSGoalPlanListContentView: WSGoalPlanRowsContentView {
         static let rowSpacing: CGFloat = 4.0
     }
     
-    init(itemCount: Int, rowViewFactory: @escaping () -> WSGoalPlanRowView) {
-        super.init(rowViewFactory: rowViewFactory)
+    override init(itemCount: Int, rowViewFactory: @escaping () -> WSGoalPlanRowView) {
+        super.init(itemCount: itemCount, rowViewFactory: rowViewFactory)
         
         self.padding = Metrics.padding
         self.columnCount = 1
-        self.rowCount = max(itemCount, 0)
         self.rowSpacing = Metrics.rowSpacing
     }
     

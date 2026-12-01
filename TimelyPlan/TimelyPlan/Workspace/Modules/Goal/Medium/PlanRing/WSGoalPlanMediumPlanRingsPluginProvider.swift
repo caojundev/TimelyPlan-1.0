@@ -35,7 +35,8 @@ class WSGoalPlanMediumPlanRingsPluginProvider: WSPluginProvider {
     }
     
     func makeConfigViewController(plugin: WSPlugin) -> (UIViewController & WSPluginConfigurable)? {
-        return WSGoalPlanMediumPlanRingsConfigViewController(plugin: plugin)
+        return WSGoalPlanSelectedPlansConfigViewController(plugin: plugin,
+                                                           maximumSelectionCount: WSGoalPlanItemCount.mediumPlanRings)
     }
     
     /// 未选择目标计划时提示配置

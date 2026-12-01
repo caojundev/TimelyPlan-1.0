@@ -12,8 +12,8 @@ import UIKit
 
 /// 目标任务列表内容视图，各列表尺寸共用。
 ///
-/// 单列纵向排列若干目标任务行，条数与交互器最多展示的数目保持一致；
-/// 任务不足时，剩余的行展示骨架，与其它组件行的空位保持一致。
+/// 单列纵向排列若干目标任务行，行高按最多展示条数均分；
+/// 任务不足时不创建空白行，剩余区域留空。
 class WSGoalTaskListContentView: WSGoalTaskRowsContentView {
     
     /// 布局尺寸
@@ -23,15 +23,14 @@ class WSGoalTaskListContentView: WSGoalTaskRowsContentView {
         static let padding = UIEdgeInsets(value: 8.0)
         
         /// 行间距
-        static let rowSpacing: CGFloat = 2.0
+        static let rowSpacing: CGFloat = 0.0
     }
     
-    init(itemCount: Int, rowViewFactory: @escaping () -> WSGoalTaskRowView) {
-        super.init(rowViewFactory: rowViewFactory)
+    override init(itemCount: Int, rowViewFactory: @escaping () -> WSGoalTaskRowView) {
+        super.init(itemCount: itemCount, rowViewFactory: rowViewFactory)
         
         self.padding = Metrics.padding
         self.columnCount = 1
-        self.rowCount = max(itemCount, 0)
         self.rowSpacing = Metrics.rowSpacing
     }
     

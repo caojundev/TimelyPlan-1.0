@@ -115,6 +115,8 @@
 		E5091C61305BC6DD009CFD17 /* CountdownEventListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5091C60305BC6DD009CFD17 /* CountdownEventListViewController.swift */; };
 		E5091C64305BC742009CFD17 /* CountdownEventSearchResultViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5091C63305BC741009CFD17 /* CountdownEventSearchResultViewController.swift */; };
 		E5091C66305BCDAC009CFD17 /* CountdownEventSearchResultListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5091C65305BCDAC009CFD17 /* CountdownEventSearchResultListView.swift */; };
+		E5093B5D30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5093B5B30BEB4E400FFDCC2 /* plugin_empty_goalTask_32@3x.png */; };
+		E5093B5E30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5093B5C30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png */; };
 		E5097C2230A429750080ECCF /* WSPluginAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5097C2130A429740080ECCF /* WSPluginAppearance.swift */; };
 		E509B50C2F63F9E50045F11E /* TPCustomPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E509B50B2F63F9E50045F11E /* TPCustomPopup.swift */; };
 		E509B50E2F6431A10045F11E /* HabitRecordResultInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E509B50D2F6431A10045F11E /* HabitRecordResultInfoView.swift */; };
@@ -2324,7 +2326,6 @@
 		E5CBA1123092000100E35B41 /* WSGoalPlanMultiSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1023092000100E35B41 /* WSGoalPlanMultiSelectionViewController.swift */; };
 		E5CBA1133092000100E35B41 /* WSGoalPlanMediumPlanRingsPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1033092000100E35B41 /* WSGoalPlanMediumPlanRingsPluginProvider.swift */; };
 		E5CBA1143092000100E35B41 /* WSGoalPlanMediumPlanRingsContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1043092000100E35B41 /* WSGoalPlanMediumPlanRingsContentView.swift */; };
-		E5CBA1153092000100E35B41 /* WSGoalPlanMediumPlanRingsConfigViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1053092000100E35B41 /* WSGoalPlanMediumPlanRingsConfigViewController.swift */; };
 		E5CBA1313092000100E35B41 /* WSGoalPlanRingInfoRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1213092000100E35B41 /* WSGoalPlanRingInfoRowView.swift */; };
 		E5CBA1613092000100E35B41 /* WSGoalTaskDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1513092000100E35B41 /* WSGoalTaskDataItem.swift */; };
 		E5CBA1623092000100E35B41 /* WSGoalTaskSelectedTasksConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CBA1523092000100E35B41 /* WSGoalTaskSelectedTasksConfiguration.swift */; };
@@ -3280,6 +3281,8 @@
 		E5091C60305BC6DD009CFD17 /* CountdownEventListViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CountdownEventListViewController.swift; sourceTree = "<group>"; };
 		E5091C63305BC741009CFD17 /* CountdownEventSearchResultViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CountdownEventSearchResultViewController.swift; sourceTree = "<group>"; };
 		E5091C65305BCDAC009CFD17 /* CountdownEventSearchResultListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownEventSearchResultListView.swift; sourceTree = "<group>"; };
+		E5093B5B30BEB4E400FFDCC2 /* plugin_empty_goalTask_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_goalTask_32@3x.png"; sourceTree = "<group>"; };
+		E5093B5C30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_goalTask_32@2x.png"; sourceTree = "<group>"; };
 		E5097C2130A429740080ECCF /* WSPluginAppearance.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSPluginAppearance.swift; sourceTree = "<group>"; };
 		E509B50B2F63F9E50045F11E /* TPCustomPopup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TPCustomPopup.swift; sourceTree = "<group>"; };
 		E509B50D2F6431A10045F11E /* HabitRecordResultInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordResultInfoView.swift; sourceTree = "<group>"; };
@@ -5509,7 +5512,6 @@
 		E5CBA1023092000100E35B41 /* WSGoalPlanMultiSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalPlanMultiSelectionViewController.swift; sourceTree = "<group>"; };
 		E5CBA1033092000100E35B41 /* WSGoalPlanMediumPlanRingsPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalPlanMediumPlanRingsPluginProvider.swift; sourceTree = "<group>"; };
 		E5CBA1043092000100E35B41 /* WSGoalPlanMediumPlanRingsContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalPlanMediumPlanRingsContentView.swift; sourceTree = "<group>"; };
-		E5CBA1053092000100E35B41 /* WSGoalPlanMediumPlanRingsConfigViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalPlanMediumPlanRingsConfigViewController.swift; sourceTree = "<group>"; };
 		E5CBA1213092000100E35B41 /* WSGoalPlanRingInfoRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalPlanRingInfoRowView.swift; sourceTree = "<group>"; };
 		E5CBA1513092000100E35B41 /* WSGoalTaskDataItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalTaskDataItem.swift; sourceTree = "<group>"; };
 		E5CBA1523092000100E35B41 /* WSGoalTaskSelectedTasksConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSGoalTaskSelectedTasksConfiguration.swift; sourceTree = "<group>"; };
@@ -9077,6 +9079,8 @@
 			children = (
 				E52C000830BD73FF0043E97E /* plugin_empty_goal_32@2x.png */,
 				E52C000730BD73FF0043E97E /* plugin_empty_goal_32@3x.png */,
+				E5093B5C30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png */,
+				E5093B5B30BEB4E400FFDCC2 /* plugin_empty_goalTask_32@3x.png */,
 				E52C000130BD2AA40043E97E /* plugin_empty_countdown_32@2x.png */,
 				E52C000230BD2AA60043E97E /* plugin_empty_countdown_32@3x.png */,
 				E5FC73C130BC5410001D16C9 /* plugin_empty_info_circle_32@2x.png */,
@@ -10173,7 +10177,6 @@
 			children = (
 				E5CBA1033092000100E35B41 /* WSGoalPlanMediumPlanRingsPluginProvider.swift */,
 				E5CBA1043092000100E35B41 /* WSGoalPlanMediumPlanRingsContentView.swift */,
-				E5CBA1053092000100E35B41 /* WSGoalPlanMediumPlanRingsConfigViewController.swift */,
 				E5CBA1213092000100E35B41 /* WSGoalPlanRingInfoRowView.swift */,
 			);
 			path = PlanRing;
@@ -17912,6 +17915,7 @@
 				E515AD722D3CC5E600AA9AF2 /* ellipsis_24@3x.png in Resources */,
 				E515AD592D3CB2F900AA9AF2 /* LaunchLogo@3x.png in Resources */,
 				E55E4BD32F9336170068E032 /* calendar_23_24@3x.png in Resources */,
+				E5093B5E30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png in Resources */,
 				E50D02592F55860B00E93977 /* habit_time_afternoon_24@3x.png in Resources */,
 				E5BA9A8A3052431C0044106F /* goal_task_action_move_24@2x.png in Resources */,
 				E50CC61C3066B4C000D1BD3E /* countdown_includesStartDate_24@2x.png in Resources */,
@@ -18041,6 +18045,7 @@
 				E50D94C92D45224500F57957 /* archive_24@2x.png in Resources */,
 				E5BB9ECD2D3BF0C80089667A /* Wheat01@2x.png in Resources */,
 				E5320C2D2FCA87CE001DFE98 /* todo_list_option_importTask_24@2x.png in Resources */,
+				E5093B5D30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@3x.png in Resources */,
 				E52D871930ABF0C70090D602 /* text_alignment_left_24@3x.png in Resources */,
 				E5E4071C307088D400673727 /* setting_sideMenu_32@3x.png in Resources */,
 				E5FF4ED12FEBCBD500282416 /* setting_iCloud_32@2x.png in Resources */,
@@ -20654,7 +20659,6 @@
 				E5CBA1123092000100E35B41 /* WSGoalPlanMultiSelectionViewController.swift in Sources */,
 				E5CBA1133092000100E35B41 /* WSGoalPlanMediumPlanRingsPluginProvider.swift in Sources */,
 				E5CBA1143092000100E35B41 /* WSGoalPlanMediumPlanRingsContentView.swift in Sources */,
-				E5CBA1153092000100E35B41 /* WSGoalPlanMediumPlanRingsConfigViewController.swift in Sources */,
 				E5CBA1313092000100E35B41 /* WSGoalPlanRingInfoRowView.swift in Sources */,
 				E5CBA1613092000100E35B41 /* WSGoalTaskDataItem.swift in Sources */,
 				E5CBA1623092000100E35B41 /* WSGoalTaskSelectedTasksConfiguration.swift in Sources */,

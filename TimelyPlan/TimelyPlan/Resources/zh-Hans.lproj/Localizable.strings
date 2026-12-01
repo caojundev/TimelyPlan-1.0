@@ -294,8 +294,8 @@
 "Goal Inbox" = "目标收件箱";
 "Shows the number of inbox tasks" = "展示收件箱任务数量";
 "Goals" = "目标";
-"Shows active goals in a list" = "以列表展示进行中的目标";
-"Shows active goals in a grid" = "以网格展示进行中的目标";
+"Shows selected goals in a list" = "以列表展示选中的目标";
+"Shows selected goals in a grid" = "以网格展示选中的目标";
 "Goal Progress" = "目标进度";
 "Shows the selected goal's progress rings" = "展示所选目标的进度双环";
 "Goal Rings" = "目标圆环";
@@ -315,8 +315,9 @@
 "Item(count)" = "项";
 "Items(count)" = "项";
 "Select Tasks" = "选择任务";
-"No Task Selected" = "未选择任务";
 "No Task" = "无任务";
+"No Todo Task Selected" = "未选择待办任务";
+"No Goal Task Selected" = "未选择目标任务";
 
 /// 目标任务操作页
 "Steps" = "步骤";

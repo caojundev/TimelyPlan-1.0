@@ -89,7 +89,7 @@ class WSTodoTaskSelectedPluginProvider: WSPluginProvider {
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
         configuration.iconName = "plugin_empty_todoTaskList_32"
-        configuration.title = resGetString("No Task Selected")
+        configuration.title = resGetString("No Todo Task Selected")
         return configuration
     }
 

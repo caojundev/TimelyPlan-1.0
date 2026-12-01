@@ -14,10 +14,10 @@ import UIKit
 enum WSGoalPlanItemCount {
     
     /// 小号列表组件的展示条数
-    static let smallPlanList = 2
+    static let smallPlanList = 3
     
     /// 中号列表组件的展示条数
-    static let mediumPlanList = 2
+    static let mediumPlanList = 3
     
     /// 大号列表组件的展示条数
     static let largePlanList = 5
@@ -39,7 +39,8 @@ enum WSGoalPlanItemCount {
 
 /// 目标计划行组件提供者基类。
 ///
-/// 各尺寸列表 / 网格组件只需声明「类型 + 展示条数 + 内容视图」，取数与交互由基类统一提供。
+/// 各尺寸列表 / 网格组件只需声明「类型 + 展示条数 + 内容视图」，
+/// 取数、行内点击与配置入口由基类统一提供；展示内容由配置中选择的目标计划决定。
 class WSGoalPlanRowsPluginProvider: WSPluginProvider {
     
     /// 插件类型
@@ -69,11 +70,17 @@ class WSGoalPlanRowsPluginProvider: WSPluginProvider {
                                                maximumItemCount: itemCount)
     }
     
-    /// 没有进行中的目标计划时，沿用目标模块的空白文案
+    /// 由用户选择要展示的目标计划，最多可选择与展示条数相同的数目
+    func makeConfigViewController(plugin: WSPlugin) -> (UIViewController & WSPluginConfigurable)? {
+        return WSGoalPlanSelectedPlansConfigViewController(plugin: plugin,
+                                                           maximumSelectionCount: itemCount)
+    }
+    
+    /// 没有选中或选中的计划均失效时，沿用目标模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
         configuration.iconName = "plugin_empty_goal_32"
-        configuration.title = resGetString("No Goal")
+        configuration.title = resGetString("No Goal Selected")
         return configuration
     }
 }
