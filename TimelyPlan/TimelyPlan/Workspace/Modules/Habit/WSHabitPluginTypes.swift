@@ -49,9 +49,23 @@ extension WSPluginType {
 
         /// 模块内全部类型，顺序即组件选择器的展示顺序
         static let all: [WSPluginType] = [
-            smallSelected, smallTasks, smallTasksGrid, smallRecent, smallMonthReport,
-            mediumTasksList, mediumTasksGrid, mediumWeek, mediumWeekReportList, mediumMonthActivityList,
-            largeTasksList, largeTasksGrid, largeWeekReportList, largeMonthActivityList,
+            smallSelected,
+            smallTasks,
+            smallTasksGrid,
+            mediumTasksList,
+            mediumTasksGrid,
+            largeTasksList,
+            largeTasksGrid,
+            
+            smallRecent,
+            mediumWeek,
+            
+            smallMonthReport,
+            mediumWeekReportList,
+            largeWeekReportList,
+            
+            mediumMonthActivityList,
+            largeMonthActivityList,
         ]
 
         /// 模块内全部组件配置
@@ -73,7 +87,10 @@ extension WSPluginType {
         ]
 
         private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
-            return WSPluginType(rawValue, module: .habit, size: size)
+            return WSPluginType(rawValue,
+                                module: .habit,
+                                size: size,
+                                opensConfigAfterAdd: true)
         }
     }
 }

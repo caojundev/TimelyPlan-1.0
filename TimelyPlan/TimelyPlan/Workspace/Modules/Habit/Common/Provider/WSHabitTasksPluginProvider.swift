@@ -75,8 +75,8 @@ class WSHabitTasksPluginProvider: WSPluginProvider {
     /// 今日没有排期任务时，沿用习惯模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "checklist"
-        configuration.title = resGetString("No Habit Today")
+        configuration.iconName = "plugin_empty_habit_32"
+        configuration.title = resGetString("No Habit")
         return configuration
     }
     

@@ -26,7 +26,7 @@ class WSHabitPeriodPluginProvider: WSHabitTasksPluginProvider {
     
     override func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
-        configuration.iconName = "checklist"
+        configuration.iconName = "plugin_empty_habit_32"
         configuration.title = resGetString("No Habit")
         return configuration
     }

@@ -51,20 +51,12 @@ class WSHabitSelectedConfigViewController: WSPluginConfigViewController,
     }
     
     // MARK: - 选择
-    /// 保存用户选择的习惯任务
+    /// 记录用户选择的习惯任务，点击完成时保存
     private func selectTask(_ task: HabitTask) {
         var config = self.config
         config.taskIdentifier = task.identifier
         self.config = config
         updateConfiguration(config)
-        
-        /// 单项选择即确认，提交后关闭界面
-        commitConfiguration()
-        if let presentingVC = presentingViewController {
-            presentingVC.dismiss(animated: true, completion: nil)
-        } else {
-            dismiss(animated: true, completion: nil)
-        }
     }
     
     // MARK: - TaskBindViewControllerDelegate

@@ -117,6 +117,8 @@
 		E5091C66305BCDAC009CFD17 /* CountdownEventSearchResultListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5091C65305BCDAC009CFD17 /* CountdownEventSearchResultListView.swift */; };
 		E5093B5D30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5093B5B30BEB4E400FFDCC2 /* plugin_empty_goalTask_32@3x.png */; };
 		E5093B5E30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5093B5C30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png */; };
+		E5093B6130BEEA8E00FFDCC2 /* plugin_empty_habit_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5093B5F30BEEA8D00FFDCC2 /* plugin_empty_habit_32@2x.png */; };
+		E5093B6230BEEA8E00FFDCC2 /* plugin_empty_habit_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5093B6030BEEA8E00FFDCC2 /* plugin_empty_habit_32@3x.png */; };
 		E5097C2230A429750080ECCF /* WSPluginAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5097C2130A429740080ECCF /* WSPluginAppearance.swift */; };
 		E509B50C2F63F9E50045F11E /* TPCustomPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E509B50B2F63F9E50045F11E /* TPCustomPopup.swift */; };
 		E509B50E2F6431A10045F11E /* HabitRecordResultInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E509B50D2F6431A10045F11E /* HabitRecordResultInfoView.swift */; };
@@ -3283,6 +3285,8 @@
 		E5091C65305BCDAC009CFD17 /* CountdownEventSearchResultListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownEventSearchResultListView.swift; sourceTree = "<group>"; };
 		E5093B5B30BEB4E400FFDCC2 /* plugin_empty_goalTask_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_goalTask_32@3x.png"; sourceTree = "<group>"; };
 		E5093B5C30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_goalTask_32@2x.png"; sourceTree = "<group>"; };
+		E5093B5F30BEEA8D00FFDCC2 /* plugin_empty_habit_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_habit_32@2x.png"; sourceTree = "<group>"; };
+		E5093B6030BEEA8E00FFDCC2 /* plugin_empty_habit_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_empty_habit_32@3x.png"; sourceTree = "<group>"; };
 		E5097C2130A429740080ECCF /* WSPluginAppearance.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSPluginAppearance.swift; sourceTree = "<group>"; };
 		E509B50B2F63F9E50045F11E /* TPCustomPopup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TPCustomPopup.swift; sourceTree = "<group>"; };
 		E509B50D2F6431A10045F11E /* HabitRecordResultInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordResultInfoView.swift; sourceTree = "<group>"; };
@@ -9077,6 +9081,8 @@
 		E539474130B8136D00BE40FD /* empty */ = {
 			isa = PBXGroup;
 			children = (
+				E5093B5F30BEEA8D00FFDCC2 /* plugin_empty_habit_32@2x.png */,
+				E5093B6030BEEA8E00FFDCC2 /* plugin_empty_habit_32@3x.png */,
 				E52C000830BD73FF0043E97E /* plugin_empty_goal_32@2x.png */,
 				E52C000730BD73FF0043E97E /* plugin_empty_goal_32@3x.png */,
 				E5093B5C30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@2x.png */,
@@ -12061,11 +12067,11 @@
 				E5E5380130946DF00096EBAC /* Quadrant */,
 				E584C7E8308C459A00A38690 /* Focus */,
 				E598E93430A7366C00E63A53 /* Action */,
-				E52628633097711A00B87016 /* Calendar */,
 				E5C0AEAA30933D3B00E487FC /* Gantt */,
 				E5BBCAD030919CF700E35B41 /* Goal */,
-				E5F002AB308F089100D70600 /* Habit */,
 				E537BC7C308B4B5800C308E3 /* Countdown */,
+				E52628633097711A00B87016 /* Calendar */,
+				E5F002AB308F089100D70600 /* Habit */,
 			);
 			path = Modules;
 			sourceTree = "<group>";
@@ -17926,6 +17932,7 @@
 				E583896F2F774E5F003C30A4 /* task_type_habit_24@3x.png in Resources */,
 				E55E4C032F9336170068E032 /* calendar_26_24@2x.png in Resources */,
 				E56B945F2F8CD6D0001E488B /* todo_group_type_priority_24@2x.png in Resources */,
+				E5093B6130BEEA8E00FFDCC2 /* plugin_empty_habit_32@2x.png in Resources */,
 				E5FEC62430AC4B3700138DBF /* plugin_habit_48@2x.png in Resources */,
 				E5168BD02F545B400000A760 /* dateRange_background_end@3x.png in Resources */,
 				E500E3832FC59BE600252011 /* todo_search_option_note_16@3x.png in Resources */,
@@ -17968,6 +17975,7 @@
 				E500E3872FC59BE600252011 /* todo_search_option_filter_16@3x.png in Resources */,
 				E55E4BED2F9336170068E032 /* calendar_12_24@3x.png in Resources */,
 				E55E4BD42F9336170068E032 /* calendar_28_24@2x.png in Resources */,
+				E5093B6230BEEA8E00FFDCC2 /* plugin_empty_habit_32@3x.png in Resources */,
 				E5BBA1202D3BFD150089667A /* BarlowCondensed-SemiBold.ttf in Resources */,
 				E5E9F78E2FC03FCA00717004 /* todo_step_deleteCompleted_24@3x.png in Resources */,
 				E5A307BD30B99C2E00A279A8 /* sideMenu_quadrants_40@2x.png in Resources */,
