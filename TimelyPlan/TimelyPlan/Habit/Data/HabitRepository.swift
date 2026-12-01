@@ -127,6 +127,51 @@ final class HabitRepository {
             completion: completion
         )
     }
+    
+    /// 根据标识数组异步批量获取指定时间段的习惯记录，一次查询取出全部记录，按传入顺序返回
+    static func fetchPeriodItems(
+        for taskIdentifiers: [String],
+        in period: HabitDatePeriod,
+        includeSamples: Bool = false,
+        completion: @escaping ([HabitPeriodItem]?) -> Void
+    ) {
+        guard !taskIdentifiers.isEmpty else {
+            completion(nil)
+            return
+        }
+        
+        taskManager.fetchActiveTasks { tasks in
+            let tasksByIdentifier = Dictionary((tasks ?? []).map { ($0.identifier, $0) },
+                                               uniquingKeysWith: { first, _ in first })
+            let selectedTasks = taskIdentifiers.compactMap { tasksByIdentifier[$0] }
+            guard !selectedTasks.isEmpty else {
+                completion(nil)
+                return
+            }
+            
+            periodItemFetcher.fetchPeriodItems(
+                for: selectedTasks,
+                in: period,
+                includeSamples: includeSamples
+            ) { periodItems in
+                completion(periodItems)
+            }
+        }
+    }
+    
+    /// 根据标识数组异步批量获取指定日期的习惯记录，一次查询取出全部记录，按传入顺序返回
+    static func fetchPeriodItems(
+        for taskIdentifiers: [String],
+        on date: Date = .now,
+        includeSamples: Bool = false,
+        completion: @escaping ([HabitPeriodItem]?) -> Void
+    ) {
+        let period = HabitDatePeriod(date: date, mode: .day)
+        fetchPeriodItems(for: taskIdentifiers,
+                         in: period,
+                         includeSamples: includeSamples,
+                         completion: completion)
+    }
 
     static func fetchPeriodItem(
         for task: HabitTask,

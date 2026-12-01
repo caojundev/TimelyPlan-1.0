@@ -11,7 +11,7 @@ import Foundation
 
 /// 习惯任务组件的内容交互器。
 ///
-/// 与习惯首页一致，读取今日排期的习惯任务（当日记录一并取出），
+/// 按配置中选择的顺序异步读取今日的习惯记录（未选择的习惯不展示），
 /// 换算成行数据后下发；任务与记录变化时重新取数，跨天刷新由基类的零点监听统一处理。
 class WSHabitTaskContentInteractor: WSHabitPluginContentInteractor {
     
@@ -23,19 +23,24 @@ class WSHabitTaskContentInteractor: WSHabitPluginContentInteractor {
         super.init(plugin: plugin, context: context)
     }
     
+    /// 配置中选择的习惯任务标识，按选择顺序排列
+    private var selectedIdentifiers: [String] {
+        return plugin.configuration(as: WSHabitSelectedTasksConfiguration.self)?.taskIdentifiers ?? []
+    }
+    
     // MARK: - 取数
-    /// 读取今日排期的习惯任务，未完成的优先，取前若干个
+    /// 按选择顺序异步读取今日的习惯记录，最多取 `maximumItemCount` 个
     override func fetchDataItem(completion: @escaping (WSPluginDataItem?) -> Void) {
-        let date = Date()
-        HabitRepository.fetchScheduledPeriodItems(on: date, includeSamples: false) { [weak self] periodItems in
-            guard let self = self else {
-                completion(nil)
-                return
-            }
-            
-            let periodItems = self.sortedPeriodItems(periodItems ?? [], on: date)
+        let identifiers = Array(selectedIdentifiers.prefix(maximumItemCount))
+        guard !identifiers.isEmpty else {
+            /// 用户未选择习惯时交给空白内容视图
+            completion(nil)
+            return
+        }
+        
+        HabitRepository.fetchPeriodItems(for: identifiers, on: Date(), includeSamples: false) { periodItems in
+            let periodItems = periodItems ?? []
             guard !periodItems.isEmpty else {
-                /// 没有可展示的任务时交给空白内容视图
                 completion(nil)
                 return
             }

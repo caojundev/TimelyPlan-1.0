@@ -10,7 +10,7 @@ import UIKit
 
 // MARK: - 组件提供者
 
-/// 习惯·小·任务网格。以两列两行展示今日排期的四个习惯图标。
+/// 习惯·小·任务网格。以两列两行展示选中的习惯图标。
 class WSHabitSmallTasksGridPluginProvider: WSHabitTasksPluginProvider {
     
     private enum Metrics {

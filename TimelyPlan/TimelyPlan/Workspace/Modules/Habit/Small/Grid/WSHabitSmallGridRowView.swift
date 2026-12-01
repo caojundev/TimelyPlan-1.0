@@ -31,9 +31,6 @@ class WSHabitSmallGridRowView: WSRowView {
         
         /// 图标与标题的间距
         static let titleSpacing: CGFloat = 2.0
-        
-        /// 骨架块颜色
-        static let skeletonColor = Color(light: 0x000000, 0.12, dark: 0xFFFFFF, 0.22)
     }
     
     /// 图标与进度、状态
@@ -63,30 +60,12 @@ class WSHabitSmallGridRowView: WSRowView {
         
         contentCornerRadius = Metrics.cornerRadius
         
-        var skeletonConfig = Skeleton.config
-        skeletonConfig.baseColor = Metrics.skeletonColor
-        self.skeletonConfig = skeletonConfig
-        
-        setupSkeleton()
         addSubview(iconView)
         addSubview(titleLabel)
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-    
-    // MARK: - 骨架
-    private func setupSkeleton() {
-        iconView.iconView.isSkeletonable = true
-        iconView.iconView.skeletonShape = .circle
-        
-        iconView.progressView.isSkeletonExcluded = true
-        iconView.statusView.isSkeletonExcluded = true
-        
-        titleLabel.isSkeletonable = true
-        titleLabel.skeletonShape = .capsule
-        titleLabel.skeletonWidthRatio = 0.6
     }
     
     // MARK: - 布局
@@ -122,7 +101,7 @@ class WSHabitSmallGridRowView: WSRowView {
     }
     
     // MARK: - 渲染
-    /// 更新展示的习惯任务。传 nil 时清空内容并展示骨架
+    /// 更新展示的习惯任务。传 nil 时清空内容
     func update(with dataItem: WSHabitTaskDataItem?) {
         self.dataItem = dataItem
         
@@ -130,12 +109,9 @@ class WSHabitSmallGridRowView: WSRowView {
             titleLabel.text = nil
             iconView.update(icon: nil, color: nil, progress: 0.0, status: .notStarted)
             setNeedsLayout()
-            layoutIfNeeded()
-            sk.show(config: skeletonConfig)
             return
         }
         
-        sk.hide()
         titleLabel.text = dataItem.title
         iconView.update(icon: dataItem.icon,
                         color: dataItem.color,

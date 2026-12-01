@@ -19,7 +19,7 @@ class WSHabitPeriodContentView: WSPluginContentView {
     /// 布局尺寸
     private enum Metrics {
         /// 内容与组件边缘的间距
-        static let padding = UIEdgeInsets(top: 16.0, left: 16.0, bottom: 8.0, right: 16.0)
+        static let padding = UIEdgeInsets(value: 16.0)
         
         /// 图标与信息视图高度
         static let infoHeight: CGFloat = 50.0

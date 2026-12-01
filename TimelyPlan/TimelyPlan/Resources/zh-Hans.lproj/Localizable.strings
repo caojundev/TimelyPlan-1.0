@@ -142,8 +142,12 @@
 "Shows the selected habit" = "展示选中的习惯";
 "Select Habit" = "选择习惯";
 "No Habit Selected" = "未选择习惯";
-"Shows today's habits in a list" = "以列表展示今日习惯";
-"Shows today's habits in a grid" = "以网格展示今日习惯";
+"Shows selected habits and progress" = "展示选中的习惯与完成进度";
+"Shows selected habits in a list" = "以列表展示选中的习惯";
+"Shows selected habits in a grid" = "以网格展示选中的习惯";
+"Shows this week's progress of selected habits" = "展示选中习惯本周的完成情况";
+"Shows this month's activity of selected habits" = "展示选中习惯本月每天的活动";
+"Select Habits" = "选择习惯";
 "Timer Options" = "计时器选项";
 "Deep Work" = "深度工作";
 "Reading" = "阅读";

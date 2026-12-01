@@ -153,6 +153,7 @@ class WSHabitMonthActivityRowView: WSRowView {
     func update(with dataItem: WSHabitPeriodDataItem?) {
         guard let dataItem = dataItem else {
             infoView.icon = nil
+            infoView.iconView.backColor = .clear
             infoView.title = nil
             infoView.titleView.subtitle = nil
             countLabel.attributedText = nil

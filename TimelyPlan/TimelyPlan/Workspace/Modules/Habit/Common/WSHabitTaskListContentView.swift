@@ -12,8 +12,8 @@ import UIKit
 
 /// 习惯任务列表内容视图。
 ///
-/// 单列纵向排列若干习惯任务行，条数与交互器最多展示的数目保持一致；
-/// 任务不足时，剩余的行展示骨架，与其它组件行的空位保持一致。
+/// 单列纵向排列若干习惯任务行，行高按最多展示条数均分；
+/// 实际条数不足时不创建空白行。
 class WSHabitTaskListContentView: WSRowListView {
     
     /// 布局尺寸
@@ -26,13 +26,23 @@ class WSHabitTaskListContentView: WSRowListView {
         static let rowSpacing: CGFloat = 0.0
     }
     
+    /// 最多展示的习惯任务数目，决定行高
+    private let maximumItemCount: Int
+    
+    /// 最大行数，行高按该数目均分
+    private var maximumRowCount: Int {
+        let columns = max(columnCount, 1)
+        return max(Int(ceil(Double(maximumItemCount) / Double(columns))), 1)
+    }
+    
     // MARK: - 初始化
     init(itemCount: Int) {
+        self.maximumItemCount = max(itemCount, 0)
         super.init(frame: .zero)
         
         self.padding = Metrics.padding
         self.columnCount = 1
-        self.rowCount = max(itemCount, 0)
+        self.rowCount = 0
         self.rowSpacing = Metrics.rowSpacing
     }
     
@@ -61,13 +71,33 @@ class WSHabitTaskListContentView: WSRowListView {
         }
     }
     
+    // MARK: - 布局
+    /// 行高按最大行数均分，实际行数不足时剩余区域留空
+    override func itemLayoutFrame(at index: Int) -> CGRect {
+        let layoutFrame = rowsLayoutFrame
+        let columns = max(columnCount, 1)
+        let rows = maximumRowCount
+        let itemWidth = max((layoutFrame.width - columnSpacing * CGFloat(columns - 1)) / CGFloat(columns), 0.0)
+        let itemHeight = max((layoutFrame.height - rowSpacing * CGFloat(rows - 1)) / CGFloat(rows), 0.0)
+        let column = index % columns
+        let row = index / columns
+        
+        return CGRect(x: layoutFrame.minX + CGFloat(column) * (itemWidth + columnSpacing),
+                      y: layoutFrame.minY + CGFloat(row) * (itemHeight + rowSpacing),
+                      width: itemWidth,
+                      height: itemHeight)
+    }
+    
     // MARK: - 渲染
     override func update(with dataItem: WSPluginDataItem?) {
+        /// 行数取实际条数，不创建空白行
+        let items = (dataItem as? WSHabitTasksDataItem)?.items ?? []
+        let columns = max(columnCount, 1)
+        rowCount = items.isEmpty ? 0 : Int(ceil(Double(items.count) / Double(columns)))
         super.update(with: dataItem)
         
-        let items = (dataItem as? WSHabitTasksDataItem)?.items ?? []
         for (index, rowView) in rowViews.enumerated() {
-            /// 空位传 nil，行视图内部会切换为骨架展示
+            rowView.isHidden = index >= items.count
             (rowView as? WSHabitTaskRowView)?.update(with: items[safe: index])
         }
     }

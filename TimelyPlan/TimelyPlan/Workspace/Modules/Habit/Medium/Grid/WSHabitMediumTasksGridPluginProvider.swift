@@ -10,7 +10,7 @@ import UIKit
 
 // MARK: - 组件提供者
 
-/// 习惯·中·任务网格。以两列两行的卡片展示今日排期的四个习惯任务。
+/// 习惯·中·任务网格。以两列两行的卡片展示选中的习惯任务。
 class WSHabitMediumTasksGridPluginProvider: WSHabitTasksPluginProvider {
     
     private enum Metrics {

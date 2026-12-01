@@ -12,7 +12,7 @@ import Foundation
 /// 习惯组件的内容交互器基类。
 ///
 /// 统一注册习惯数据观察者：任务、记录任意变化都重新取数；
-/// 并收拢列表类组件共用的排序规则。子类只需实现取数与交互。
+/// 子类只需实现取数与交互。
 class WSHabitPluginContentInteractor: WSPluginContentInteractor,
                                      HabitTaskProcessorDelegate,
                                      HabitRecordProcessorDelegate {
@@ -22,30 +22,6 @@ class WSHabitPluginContentInteractor: WSPluginContentInteractor,
         
         /// 观察者由数据仓库弱引用持有，无需手动移除
         HabitRepository.addUpdater(self, for: .all)
-    }
-    
-    // MARK: - 排序
-    /// 排列规则：未完成的任务排在前面，其余按任务顺序排列
-    func sortedPeriodItems(_ periodItems: [HabitPeriodItem], on date: Date) -> [HabitPeriodItem] {
-        return periodItems.sorted { lhs, rhs in
-            let lhsCompleted = isCompleted(lhs, on: date)
-            let rhsCompleted = isCompleted(rhs, on: date)
-            if lhsCompleted != rhsCompleted {
-                /// 未完成的排在前面
-                return !lhsCompleted
-            }
-            
-            return lhs.habitTask.order < rhs.habitTask.order
-        }
-    }
-    
-    /// 指定日期是否已完成
-    func isCompleted(_ periodItem: HabitPeriodItem, on date: Date) -> Bool {
-        if case .completed = periodItem.status(on: date) {
-            return true
-        }
-        
-        return false
     }
     
     // MARK: - HabitTaskProcessorDelegate

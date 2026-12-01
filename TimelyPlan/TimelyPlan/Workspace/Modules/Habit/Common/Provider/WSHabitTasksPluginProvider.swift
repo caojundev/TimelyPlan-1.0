@@ -42,7 +42,8 @@ enum WSHabitTaskItemCount {
 
 /// 习惯任务组件提供者基类。
 ///
-/// 各尺寸组件只需声明「类型 + 展示条数 + 内容视图」，取数与交互由基类统一提供。
+/// 各尺寸组件只需声明「类型 + 展示条数 + 内容视图」，
+/// 取数、交互与配置入口由基类统一提供；展示内容由配置中选择的习惯决定。
 class WSHabitTasksPluginProvider: WSPluginProvider {
     
     /// 插件类型
@@ -72,16 +73,17 @@ class WSHabitTasksPluginProvider: WSPluginProvider {
                                             maximumItemCount: itemCount)
     }
     
-    /// 今日没有排期任务时，沿用习惯模块的空白文案
+    /// 没有选中或选中的习惯均失效时，沿用习惯模块的空白文案
     func makeEmptyPlaceholderConfiguration() -> WSPluginEmptyPlaceholderConfiguration? {
         var configuration = WSPluginEmptyPlaceholderConfiguration()
         configuration.iconName = "plugin_empty_habit_32"
-        configuration.title = resGetString("No Habit")
+        configuration.title = resGetString("No Habit Selected")
         return configuration
     }
     
-    /// 默认不支持配置，需要配置的组件在子类中覆写
+    /// 由用户选择要展示的习惯任务，最多可选择与展示条数相同的数目
     func makeConfigViewController(plugin: WSPlugin) -> (UIViewController & WSPluginConfigurable)? {
-        return nil
+        return WSHabitSelectedTasksConfigViewController(plugin: plugin,
+                                                        maximumSelectionCount: itemCount)
     }
 }

@@ -10,7 +10,7 @@ import UIKit
 
 // MARK: - 组件提供者
 
-/// 习惯·大·任务列表。纵向展示今日排期的六个习惯任务。
+/// 习惯·大·任务列表。纵向展示选中的习惯任务。
 class WSHabitLargeTasksListPluginProvider: WSHabitTasksPluginProvider {
     
     init() {

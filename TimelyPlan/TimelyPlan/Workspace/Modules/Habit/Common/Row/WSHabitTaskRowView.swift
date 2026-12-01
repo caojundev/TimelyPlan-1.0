@@ -42,9 +42,6 @@ class WSHabitTaskRowView: WSRowView {
         
         /// 标题与副标题的间距
         static let subtitleTopMargin: CGFloat = 2.0
-        
-        /// 骨架块颜色。组件底色偏亮，骨架块需要更明显的对比
-        static let skeletonColor = Color(light: 0x000000, 0.12, dark: 0xFFFFFF, 0.22)
     }
     
     /// 任务信息视图，与习惯列表展示的内容一致
@@ -90,36 +87,11 @@ class WSHabitTaskRowView: WSRowView {
         subtitleConfig.alpha = 0.8
         titleView.subtitleConfig = subtitleConfig
         
-        /// 组件底色偏亮，骨架块需要更明显的对比
-        var skeletonConfig = Skeleton.config
-        skeletonConfig.baseColor = Metrics.skeletonColor
-        self.skeletonConfig = skeletonConfig
-        
-        setupSkeleton()
         addSubview(infoView)
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-    
-    // MARK: - 骨架
-    /// 标记骨架块：图标与两行文本；进度圆环与状态角标不参与骨架
-    private func setupSkeleton() {
-        infoView.iconView.isSkeletonable = true
-        infoView.iconView.skeletonShape = .circle
-        
-        infoView.progressView.isSkeletonExcluded = true
-        infoView.statusView.isSkeletonExcluded = true
-        
-        let titleView = infoView.titleView
-        titleView.titleLabel.isSkeletonable = true
-        titleView.titleLabel.skeletonShape = .capsule
-        titleView.titleLabel.skeletonWidthRatio = 0.6
-        
-        titleView.subtitleLabel.isSkeletonable = true
-        titleView.subtitleLabel.skeletonShape = .capsule
-        titleView.subtitleLabel.skeletonWidthRatio = 0.45
     }
     
     // MARK: - 布局
@@ -140,7 +112,7 @@ class WSHabitTaskRowView: WSRowView {
     }
     
     // MARK: - 渲染
-    /// 更新展示的习惯任务。传 nil 时清空内容并展示骨架
+    /// 更新展示的习惯任务。传 nil 时清空内容
     func update(with dataItem: WSHabitTaskDataItem?) {
         self.dataItem = dataItem
         
@@ -151,20 +123,9 @@ class WSHabitTaskRowView: WSRowView {
                           color: nil,
                           progress: 0.0,
                           status: .notStarted)
-            
-            /// 骨架态保留标题 / 副标题一行高度，Skeleton 才能生成文本占位块
-            infoView.titleView.titleMinimumHeight = ceil(infoView.titleView.titleConfig.font.lineHeight)
-            infoView.titleView.subtitleMinimumHeight = ceil(infoView.titleView.subtitleConfig.font.lineHeight)
-            
             setNeedsLayout()
-            layoutIfNeeded()
-            sk.show(config: skeletonConfig)
             return
         }
-        
-        sk.hide()
-        infoView.titleView.titleMinimumHeight = 0.0
-        infoView.titleView.subtitleMinimumHeight = 0.0
         
         updateContent(icon: dataItem.icon,
                       title: dataItem.title,
@@ -190,9 +151,9 @@ class WSHabitTaskRowView: WSRowView {
         infoView.progressView.progressLineColor = color?.lighterColor
         infoView.progressView.backLineColor = Color(0x000000, 0.2)
         
-        let isShowingSkeleton = (icon == nil)
-        infoView.progressView.isHidden = isShowingSkeleton
-        infoView.statusView.isHidden = isShowingSkeleton
+        let isPlaceholder = (icon == nil)
+        infoView.progressView.isHidden = isPlaceholder
+        infoView.statusView.isHidden = isPlaceholder
         
         infoView.setProgress(progress)
         infoView.setStatus(status)
