@@ -60,8 +60,11 @@ class WSHabitMonthActivityListContentView: WSRowListView {
             return
         }
         
-        /// 列表不展示卡片底色
+        /// 列表不展示卡片底色，行本身响应点击
         rowView.normalBackColor = .clear
+        rowView.didSelectTaskHandler = { [weak self] dataItem in
+            self?.interactor?.performAction(with: dataItem)
+        }
     }
     
     // MARK: - 布局

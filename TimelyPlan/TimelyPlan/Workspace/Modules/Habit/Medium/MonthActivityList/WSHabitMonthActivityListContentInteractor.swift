@@ -63,6 +63,16 @@ class WSHabitMonthActivityListContentInteractor: WSHabitPluginContentInteractor 
         }
     }
     
+    // MARK: - 条目操作
+    /// 点击行：打开对应习惯今日的动作菜单
+    override func performAction(with dataItem: WSPluginDataItem) {
+        guard let dataItem = dataItem as? WSHabitPeriodDataItem else {
+            return
+        }
+        
+        showDayMenu(for: dataItem.taskIdentifier)
+    }
+    
     // MARK: - 预览数据
     /// 画廊预览数据：固定展示几个示例习惯的当月活动，行数与真实展示一致
     override func previewDataItem() -> WSPluginDataItem? {

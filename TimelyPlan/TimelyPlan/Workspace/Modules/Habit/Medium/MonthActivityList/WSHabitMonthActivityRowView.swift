@@ -92,12 +92,18 @@ class WSHabitMonthActivityRowView: WSRowView {
     /// 本月每天的活动条
     private let activityBarView = WSHabitMonthActivityBarView()
     
+    /// 当前展示的时间段数据
+    private(set) var dataItem: WSHabitPeriodDataItem?
+    
+    /// 点击行的回调
+    var didSelectTaskHandler: ((WSHabitPeriodDataItem) -> Void)?
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
         contentCornerRadius = Metrics.cornerRadius
-        /// 行不响应点击，避免触发按下高亮与触感反馈
-        isUserInteractionEnabled = false
+        /// 行本身响应点击，但不做按下高亮
+        isHighlightEnabled = false
         
         addSubview(infoView)
         addSubview(countLabel)
@@ -148,9 +154,21 @@ class WSHabitMonthActivityRowView: WSRowView {
                                        height: barHeight)
     }
     
+    // MARK: - 交互
+    /// 点击行：打开对应习惯的动作菜单
+    override func didSelectRow() {
+        guard let dataItem = dataItem else {
+            return
+        }
+        
+        didSelectTaskHandler?(dataItem)
+    }
+    
     // MARK: - 渲染
     /// 更新展示的时间段数据。传 nil 时清空内容
     func update(with dataItem: WSHabitPeriodDataItem?) {
+        self.dataItem = dataItem
+        
         guard let dataItem = dataItem else {
             infoView.icon = nil
             infoView.iconView.backColor = .clear

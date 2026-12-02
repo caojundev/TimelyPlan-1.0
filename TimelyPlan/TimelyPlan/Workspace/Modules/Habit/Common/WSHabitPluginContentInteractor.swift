@@ -24,6 +24,17 @@ class WSHabitPluginContentInteractor: WSPluginContentInteractor,
         HabitRepository.addUpdater(self, for: .all)
     }
     
+    // MARK: - 条目操作
+    /// 打开指定习惯日期对应的动作菜单
+    func showDayMenu(for taskIdentifier: String, on date: Date = .now) {
+        guard let task = HabitRepository.getTask(with: taskIdentifier) else {
+            return
+        }
+        
+        let periodItem = HabitRepository.getPeriodItem(for: task, on: date)
+        HabitDayMenuPresenter.showSheetMenu(for: periodItem, on: date)
+    }
+    
     // MARK: - HabitTaskProcessorDelegate
     /// 远程任务变更无法比对，保守地重新取数
     func didChangeRemoteHabitTask(with results: EntityChangeResults<HabitTask>?) {
