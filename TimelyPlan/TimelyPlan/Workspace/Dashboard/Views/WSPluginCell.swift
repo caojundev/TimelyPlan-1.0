@@ -76,11 +76,7 @@ class WSPluginCell: UICollectionViewCell {
     // MARK: - 外观
     /// 组件圆角半径
     var pluginCornerRadius: CGFloat {
-        guard let size = plugin?.type.size else {
-            return 16.0
-        }
-        
-        return size == .large ? 22.0 : 16.0
+        return 16.0
     }
     
     override init(frame: CGRect) {

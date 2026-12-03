@@ -12,7 +12,7 @@ import UIKit
 class WSCalendarLargeMonthEventBarPluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .Calendar.largeMonthEventBar
+        return .CalendarEventBar.largeMonthEventBar
     }
 
     func makeContentView() -> WSPluginContentView {

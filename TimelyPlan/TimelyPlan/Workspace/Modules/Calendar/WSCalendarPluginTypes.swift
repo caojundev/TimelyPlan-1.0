@@ -1,9 +1,11 @@
 import Foundation
 
+// 日历组件较多，按日期、月历、日程、事项条拆成四个模块，各自对应一个 `WSPluginModule`。
+
 extension WSPluginType {
 
-    /// 日历模块的组件类型。
-    enum Calendar {
+    /// 日历日期模块的组件类型。
+    enum CalendarDate {
 
         /// 日历·小·经典日期：红色月份抬头，日期与星期居中。
         static let smallClassicDate = make("calendarSmallClassicDate", .small)
@@ -14,6 +16,26 @@ extension WSPluginType {
         /// 日历·小·今日事项数目：与极简日期一致，左下角展示今日日程数目。
         static let smallCount = make("calendarSmallCount", .small)
 
+        /// 模块内全部类型，顺序即组件选择器的展示顺序
+        static let all: [WSPluginType] = [
+            smallClassicDate, smallMinimalDate, smallCount,
+        ]
+
+        /// 模块内全部组件配置
+        static let catalog: [WSPluginConfiguration] = [
+            .init(WSCalendarSmallClassicDatePluginProvider(), title: "Classic Date", subtitle: "Shows today's date with a red month banner"),
+            .init(WSCalendarSmallMinimalDatePluginProvider(), title: "Minimal Date", subtitle: "Shows today's date in a minimal layout"),
+            .init(WSCalendarSmallCountPluginProvider(), title: "Today Count", subtitle: "Shows today's date with the number of events"),
+        ]
+
+        private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
+            return WSPluginType(rawValue, module: .calendarDate, size: size)
+        }
+    }
+
+    /// 日历月历模块的组件类型。
+    enum CalendarMonth {
+
         /// 日历·小·单月历：整月网格，日期下方用小圆点展示当天事项。
         static let smallMonth = make("calendarSmallMonth", .small)
 
@@ -22,6 +44,26 @@ extension WSPluginType {
 
         /// 日历·中·月历与事项列表：左侧本月月历，右侧本月的事项列表。
         static let mediumMonthEventList = make("calendarMediumMonthEventList", .medium)
+
+        /// 模块内全部类型，顺序即组件选择器的展示顺序
+        static let all: [WSPluginType] = [
+            smallMonth, mediumMonth, mediumMonthEventList,
+        ]
+
+        /// 模块内全部组件配置
+        static let catalog: [WSPluginConfiguration] = [
+            .init(WSCalendarSingleMonthPluginProvider(), title: "Month Calendar", subtitle: "Shows this month's calendar with event dots"),
+            .init(WSCalendarDoubleMonthPluginProvider(), title: "Two Months", subtitle: "Shows this month and next month side by side"),
+            .init(WSCalendarMediumMonthEventListPluginProvider(), title: "Month & Events", subtitle: "Shows this month's calendar with its events"),
+        ]
+
+        private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
+            return WSPluginType(rawValue, module: .calendarMonth, size: size)
+        }
+    }
+
+    /// 日历日程模块的组件类型。
+    enum CalendarSchedule {
 
         /// 日历·中·时间线：当前整点起 4 个小时的刻度与事项。
         static let mediumTimeline = make("calendarMediumTimeline", .medium)
@@ -46,6 +88,33 @@ extension WSPluginType {
 
         /// 日历·大·今明两天：按今天、明天两列展示事项。
         static let largeTwoDays = make("calendarLargeTwoDays", .large)
+
+        /// 模块内全部类型，顺序即组件选择器的展示顺序
+        static let all: [WSPluginType] = [
+            mediumTimeline, largeTimeline, largeTimelineTwoDays,
+            smallUpcoming, mediumUpcoming, largeUpcoming,
+            mediumTwoDays, largeTwoDays,
+        ]
+
+        /// 模块内全部组件配置
+        static let catalog: [WSPluginConfiguration] = [
+            .init(WSCalendarMediumTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
+            .init(WSCalendarLargeTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
+            .init(WSCalendarLargeTimelineTwoDaysPluginProvider(), title: "2-Day Timeline", subtitle: "Shows upcoming events for today and tomorrow"),
+            .init(WSCalendarSmallUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day"),
+            .init(WSCalendarMediumUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day with their source"),
+            .init(WSCalendarLargeUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day with their source"),
+            .init(WSCalendarMediumTwoDaysPluginProvider(), title: "Today & Tomorrow", subtitle: "Shows events for today and tomorrow"),
+            .init(WSCalendarLargeTwoDaysPluginProvider(), title: "Today & Tomorrow", subtitle: "Shows events for today and tomorrow"),
+        ]
+
+        private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
+            return WSPluginType(rawValue, module: .calendarSchedule, size: size)
+        }
+    }
+
+    /// 日历事项条模块的组件类型。
+    enum CalendarEventBar {
 
         /// 日历·中·事项条（2 天）：展示今天起 2 天的事项条。
         static let mediumEventBar2Days = make("calendarMediumEventBar2Days", .medium)
@@ -79,10 +148,6 @@ extension WSPluginType {
 
         /// 模块内全部类型，顺序即组件选择器的展示顺序
         static let all: [WSPluginType] = [
-            smallClassicDate, smallMinimalDate, smallCount, smallMonth,
-            mediumMonth, mediumMonthEventList, mediumTimeline, largeTimeline, largeTimelineTwoDays,
-            smallUpcoming, mediumUpcoming, largeUpcoming,
-            mediumTwoDays, largeTwoDays,
             mediumEventBar2Days, mediumEventBar3Days, mediumEventBar4Days, mediumEventBar5Days,
             mediumEventBar6Days,
             mediumWeekEventBar, largeWeekEventBar2Weeks, largeWeekEventBar3Weeks, largeWeekEventBar4Weeks,
@@ -91,20 +156,6 @@ extension WSPluginType {
 
         /// 模块内全部组件配置
         static let catalog: [WSPluginConfiguration] = [
-            .init(WSCalendarSmallClassicDatePluginProvider(), title: "Classic Date", subtitle: "Shows today's date with a red month banner"),
-            .init(WSCalendarSmallMinimalDatePluginProvider(), title: "Minimal Date", subtitle: "Shows today's date in a minimal layout"),
-            .init(WSCalendarSmallCountPluginProvider(), title: "Today Count", subtitle: "Shows today's date with the number of events"),
-            .init(WSCalendarSingleMonthPluginProvider(), title: "Month Calendar", subtitle: "Shows this month's calendar with event dots"),
-            .init(WSCalendarDoubleMonthPluginProvider(), title: "Two Months", subtitle: "Shows this month and next month side by side"),
-            .init(WSCalendarMediumMonthEventListPluginProvider(), title: "Month & Events", subtitle: "Shows this month's calendar with its events"),
-            .init(WSCalendarMediumTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
-            .init(WSCalendarLargeTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
-            .init(WSCalendarLargeTimelineTwoDaysPluginProvider(), title: "2-Day Timeline", subtitle: "Shows upcoming events for today and tomorrow"),
-            .init(WSCalendarSmallUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day"),
-            .init(WSCalendarMediumUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day with their source"),
-            .init(WSCalendarLargeUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day with their source"),
-            .init(WSCalendarMediumTwoDaysPluginProvider(), title: "Today & Tomorrow", subtitle: "Shows events for today and tomorrow"),
-            .init(WSCalendarLargeTwoDaysPluginProvider(), title: "Today & Tomorrow", subtitle: "Shows events for today and tomorrow"),
             .init(WSCalendarMediumDayEventBar2DaysPluginProvider(), title: "Next 2 Days", subtitle: "Shows the next 2 days of events as bars"),
             .init(WSCalendarMediumDayEventBar3DaysPluginProvider(), title: "Next 3 Days", subtitle: "Shows the next 3 days of events as bars"),
             .init(WSCalendarMediumDayEventBar4DaysPluginProvider(), title: "Next 4 Days", subtitle: "Shows the next 4 days of events as bars"),
@@ -118,7 +169,7 @@ extension WSPluginType {
         ]
 
         private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
-            return WSPluginType(rawValue, module: .calendar, size: size)
+            return WSPluginType(rawValue, module: .calendarEventBar, size: size)
         }
     }
 }

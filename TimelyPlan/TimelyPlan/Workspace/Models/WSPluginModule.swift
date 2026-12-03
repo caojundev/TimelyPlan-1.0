@@ -13,7 +13,7 @@ import Foundation
 ///
 /// 模块是组件选择器中的最小跳转单位：组件较多的模块对应一张组件画廊，
 /// 只有单个组件的模块则由选择器直接添加，不再进入画廊。
-/// 组件较多的业务可以拆成多个模块（如待办下的清单、标签、过滤器），
+/// 组件较多的业务可以拆成多个模块（如待办下的清单、标签、过滤器，日历下的日期、月历、日程、事项条），
 /// 拆分出的模块通过 `group` 归属到同一个 `WSPluginModuleGroup`。
 public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     case todoListGroup   /// 待办清单组
@@ -31,7 +31,11 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     case quadrants  /// 四象限
     case focus      /// 专注
     
-    case calendar   /// 日历
+    case calendarDate     /// 日历日期
+    case calendarMonth    /// 日历月历
+    case calendarSchedule /// 日历日程
+    case calendarEventBar /// 日历事项条
+
     case goal       /// 目标
     
     case habit      /// 习惯
@@ -44,7 +48,10 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     var title: String {
         switch self {
         case .myDay: return resGetString("My Day")
-        case .calendar: return resGetString("Calendar")
+        case .calendarDate: return resGetString("Dates")
+        case .calendarMonth: return resGetString("Month(Calendar)")
+        case .calendarSchedule: return resGetString("Events")
+        case .calendarEventBar: return resGetString("Event Bars")
     
         case .todoListGroup: return resGetString("Lists")
         case .todoTagGroup: return resGetString("Tags")
@@ -75,6 +82,9 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         switch self {
         case .text:
             return .empty
+        case .calendarDate, .calendarMonth, .calendarSchedule, .calendarEventBar:
+            // 日历拆分出的模块暂沿用日历原图标，独立图标待设计补齐
+            return WSPluginIcon(name: "plugin_calendar_48")
         default:
             return WSPluginIcon(name: "plugin_\(rawValue)_48")
         }
@@ -94,7 +104,9 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
             return .todoTask
         case .text, .separator, .action:
             return .basic
-        case .myDay, .calendar, .timeline, .quadrants, .goal, .focus, .habit, .countdown:
+        case .calendarDate, .calendarMonth, .calendarSchedule, .calendarEventBar:
+            return .calendarGroup
+        case .myDay, .timeline, .quadrants, .goal, .focus, .habit, .countdown:
             return .others
         }
     }
@@ -103,7 +115,10 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     var types: [WSPluginType] {
         switch self {
         case .myDay: return WSPluginType.MyDay.all
-        case .calendar: return WSPluginType.Calendar.all
+        case .calendarDate: return WSPluginType.CalendarDate.all
+        case .calendarMonth: return WSPluginType.CalendarMonth.all
+        case .calendarSchedule: return WSPluginType.CalendarSchedule.all
+        case .calendarEventBar: return WSPluginType.CalendarEventBar.all
         case .todoListGroup: return WSPluginType.TodoList.all
         case .todoUserListTask: return WSPluginType.TodoUserListTask.all
         case .todoSmartListTask: return WSPluginType.TodoSmartListTask.all
@@ -194,13 +209,15 @@ enum WSPluginModulePickerStyle {
 /// 组件模块组。
 ///
 /// 一个组对应选择器中的一个 section，组内模块逐行展示。
-/// 待办按「清单/标签/过滤器」与「任务」拆成两个组，文本、分割线与动作等基础组件归入 `basic`，
-/// 其余模块统一归入 `others`；后续需要单独成组时，新增 case 并把对应模块的 `group` 指过来即可。
+/// 待办按「清单/标签/过滤器」与「任务」拆成两个组，日历按「日期/月历/日程/事项条」拆成四个模块归入 `calendarGroup`，
+/// 文本、分割线与动作等基础组件归入 `basic`，其余模块统一归入 `others`；
+/// 后续需要单独成组时，新增 case 并把对应模块的 `group` 指过来即可。
 public enum WSPluginModuleGroup: String, CaseIterable {
-    case basic      /// 基础
-    case todoGroup  /// 待办
-    case todoTask   /// 待办任务
-    case others    /// 其它
+    case basic         /// 基础
+    case todoGroup     /// 待办
+    case todoTask      /// 待办任务
+    case calendarGroup /// 日历
+    case others        /// 其它
 
     /// 组标题
     var title: String {
@@ -208,6 +225,7 @@ public enum WSPluginModuleGroup: String, CaseIterable {
         case .basic: return resGetString("Basic")
         case .todoGroup: return resGetString("Todo Groups")
         case .todoTask: return resGetString("Todo Tasks")
+        case .calendarGroup: return resGetString("Calendar")
         case .others: return resGetString("Others")
         }
     }

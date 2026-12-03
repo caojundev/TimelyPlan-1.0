@@ -12,6 +12,6 @@ import UIKit
 class WSCalendarLargeWeekEventBar3WeeksPluginProvider: WSCalendarWeekEventBarPluginProvider {
 
     init() {
-        super.init(type: .Calendar.largeWeekEventBar3Weeks, weekCount: 3)
+        super.init(type: .CalendarEventBar.largeWeekEventBar3Weeks, weekCount: 3)
     }
 }

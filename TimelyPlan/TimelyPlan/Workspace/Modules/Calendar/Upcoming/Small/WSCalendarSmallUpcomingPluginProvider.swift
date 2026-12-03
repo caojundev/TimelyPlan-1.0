@@ -12,7 +12,7 @@ import UIKit
 class WSCalendarSmallUpcomingPluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .Calendar.smallUpcoming
+        return .CalendarSchedule.smallUpcoming
     }
 
     func makeContentView() -> WSPluginContentView {

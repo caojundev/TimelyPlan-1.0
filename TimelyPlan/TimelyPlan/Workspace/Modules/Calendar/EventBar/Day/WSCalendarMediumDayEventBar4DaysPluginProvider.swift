@@ -12,6 +12,6 @@ import UIKit
 class WSCalendarMediumDayEventBar4DaysPluginProvider: WSCalendarDayEventBarPluginProvider {
 
     init() {
-        super.init(type: .Calendar.mediumEventBar4Days, dayCount: 4)
+        super.init(type: .CalendarEventBar.mediumEventBar4Days, dayCount: 4)
     }
 }

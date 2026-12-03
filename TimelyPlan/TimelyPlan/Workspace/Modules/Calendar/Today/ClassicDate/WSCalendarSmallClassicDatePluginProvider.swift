@@ -12,7 +12,7 @@ import UIKit
 class WSCalendarSmallClassicDatePluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .Calendar.smallClassicDate
+        return .CalendarDate.smallClassicDate
     }
 
     func makeContentView() -> WSPluginContentView {

@@ -14,7 +14,7 @@ import UIKit
 class WSCalendarMediumMonthEventListPluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .Calendar.mediumMonthEventList
+        return .CalendarMonth.mediumMonthEventList
     }
 
     func makeContentView() -> WSPluginContentView {

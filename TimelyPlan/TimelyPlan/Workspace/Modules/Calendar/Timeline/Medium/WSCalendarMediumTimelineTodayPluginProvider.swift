@@ -15,7 +15,7 @@ class WSCalendarMediumTimelineTodayPluginProvider: WSPluginProvider {
     private let hourCount = 4
 
     var type: WSPluginType {
-        return .Calendar.mediumTimeline
+        return .CalendarSchedule.mediumTimeline
     }
 
     func makeContentView() -> WSPluginContentView {

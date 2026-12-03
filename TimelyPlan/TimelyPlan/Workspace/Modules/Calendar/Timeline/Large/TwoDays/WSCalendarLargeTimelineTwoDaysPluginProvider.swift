@@ -12,7 +12,7 @@ import UIKit
 class WSCalendarLargeTimelineTwoDaysPluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .Calendar.largeTimelineTwoDays
+        return .CalendarSchedule.largeTimelineTwoDays
     }
 
     func makeContentView() -> WSPluginContentView {

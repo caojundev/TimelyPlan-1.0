@@ -14,7 +14,7 @@ import UIKit
 class WSCalendarMediumTwoDaysPluginProvider: WSCalendarTwoDaysPluginProvider {
 
     init() {
-        super.init(type: .Calendar.mediumTwoDays,
+        super.init(type: .CalendarSchedule.mediumTwoDays,
                    itemCount: WSCalendarTwoDaysLayout.mediumRowCount)
     }
 }

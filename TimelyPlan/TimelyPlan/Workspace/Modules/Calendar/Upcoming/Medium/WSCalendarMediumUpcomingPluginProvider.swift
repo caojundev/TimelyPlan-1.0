@@ -12,7 +12,7 @@ import UIKit
 class WSCalendarMediumUpcomingPluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .Calendar.mediumUpcoming
+        return .CalendarSchedule.mediumUpcoming
     }
 
     func makeContentView() -> WSPluginContentView {

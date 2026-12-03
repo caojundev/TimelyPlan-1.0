@@ -12,6 +12,6 @@ import UIKit
 class WSCalendarMediumWeekEventBarPluginProvider: WSCalendarWeekEventBarPluginProvider {
 
     init() {
-        super.init(type: .Calendar.mediumWeekEventBar, weekCount: 1)
+        super.init(type: .CalendarEventBar.mediumWeekEventBar, weekCount: 1)
     }
 }
