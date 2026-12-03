@@ -71,7 +71,7 @@ class WSDashboardGridLayout {
     }
     
     // MARK: - 布局结果
-    /// 实际行条目数。始终为 2 ~ 6 之间的偶数
+    /// 实际行条目数 2 或 4
     var itemsCountPerRow: Int {
         layoutIfNeeded()
         return _itemsCountPerRow
@@ -189,9 +189,9 @@ class WSDashboardGridLayout {
         case .small:
             return CGSize(width: gridWidth, height: gridWidth)
         case .medium:
-            return CGSize(width: contentWidth, height: gridWidth)
+            return CGSize(width: doubleGridWidth, height: gridWidth)
         case .large:
-            return CGSize(width: contentWidth, height: doubleGridWidth)
+            return CGSize(width: doubleGridWidth, height: doubleGridWidth)
         case .flexible:
             /// 缺少插件信息时无法计算高度，按整行宽度与一个网格单元高度返回
             return CGSize(width: contentWidth, height: gridWidth)

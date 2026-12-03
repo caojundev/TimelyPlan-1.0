@@ -82,9 +82,11 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         switch self {
         case .text:
             return .empty
-        case .calendarDate, .calendarMonth, .calendarSchedule, .calendarEventBar:
-            // 日历拆分出的模块暂沿用日历原图标，独立图标待设计补齐
-            return WSPluginIcon(name: "plugin_calendar_48")
+//        case .calendarDate,
+//                .calendarMonth,
+//                .calendarSchedule,
+//                .calendarEventBar:
+//            return nil
         default:
             return WSPluginIcon(name: "plugin_\(rawValue)_48")
         }
