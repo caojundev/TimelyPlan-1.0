@@ -82,11 +82,6 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         switch self {
         case .text:
             return .empty
-//        case .calendarDate,
-//                .calendarMonth,
-//                .calendarSchedule,
-//                .calendarEventBar:
-//            return nil
         default:
             return WSPluginIcon(name: "plugin_\(rawValue)_48")
         }
