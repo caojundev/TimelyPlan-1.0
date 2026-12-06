@@ -13,7 +13,8 @@ import UIKit
 /// 复用年份视图的事项取数器按月取数，按天汇总颜色后交给月历视图绘制指示点；
 /// 点击某天打开该天的事项列表，添加事项沿用日历事项交互器基类。
 class WSCalendarMonthContentInteractor: WSCalendarEventContentInteractor,
-                                        CalendarEventChangeDelegate {
+                                        CalendarEventChangeDelegate,
+                                        SettingAgentObserver {
 
     /// 事项取数器。仅仪表盘取数时创建，画廊只渲染预览数据
     private var eventsFetcher: CalendarYearEventsFetcher?
@@ -34,6 +35,8 @@ class WSCalendarMonthContentInteractor: WSCalendarEventContentInteractor,
         self.eventsFetcher = eventsFetcher
         /// 观察者由数据仓库弱引用持有，无需手动移除
         eventsFetcher.addEventChangeDelegate(self)
+        /// 观察者由设置中心弱引用持有，无需手动移除
+        CalendarSetting.shared.addObserver(self, forKey: .firstWeekday)
     }
 
     // MARK: - 交互
@@ -51,6 +54,16 @@ class WSCalendarMonthContentInteractor: WSCalendarEventContentInteractor,
         guard ranges.contains(where: { range in
             return monthRanges.contains { $0.intersects(range) }
         }) else {
+            return
+        }
+
+        pluginDataDidChange()
+    }
+
+    // MARK: - SettingAgentObserver
+    /// 周开始日决定日期在网格中的列位置，变化后重新取数，由内容视图按最新设置重建网格
+    func settingAgentDidChangeValue(for keyName: String) {
+        guard let key = CalendarSetting.Key(name: keyName), key == .firstWeekday else {
             return
         }
 

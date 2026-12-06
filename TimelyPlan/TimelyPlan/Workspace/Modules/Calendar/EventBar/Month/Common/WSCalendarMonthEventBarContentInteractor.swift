@@ -13,7 +13,8 @@ import UIKit
 /// 取当月网格范围内的事项交给内容视图渲染；
 /// 事项变化与跨天时重新取数。
 class WSCalendarMonthEventBarContentInteractor: WSCalendarEventContentInteractor,
-                                               CalendarEventChangeDelegate {
+                                               CalendarEventChangeDelegate,
+                                               SettingAgentObserver {
 
     /// 日历数据仓库。仅仪表盘取数时创建，画廊只渲染预览数据
     private var repository: CalendarRepository?
@@ -29,6 +30,8 @@ class WSCalendarMonthEventBarContentInteractor: WSCalendarEventContentInteractor
         self.repository = repository
         /// 观察者由数据仓库弱引用持有，无需手动移除
         repository.addUpdaterDelegate(self)
+        /// 观察者由设置中心弱引用持有，无需手动移除
+        CalendarSetting.shared.addObserver(self, forKey: .firstWeekday)
     }
 
     // MARK: - 交互
@@ -42,6 +45,16 @@ class WSCalendarMonthEventBarContentInteractor: WSCalendarEventContentInteractor
     func calendarEventsDidChange(in ranges: [DateInterval]) {
         let displayRange = Self.makeDisplayRange()
         guard ranges.contains(where: { $0.intersects(displayRange) }) else {
+            return
+        }
+
+        pluginDataDidChange()
+    }
+
+    // MARK: - SettingAgentObserver
+    /// 周开始日决定当月网格的周划分，变化后重新取数，由内容视图按新的周划分重建网格
+    func settingAgentDidChangeValue(for keyName: String) {
+        guard let key = CalendarSetting.Key(name: keyName), key == .firstWeekday else {
             return
         }
 

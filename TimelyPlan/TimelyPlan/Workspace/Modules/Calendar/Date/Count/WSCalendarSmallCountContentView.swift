@@ -61,7 +61,7 @@ class WSCalendarSmallCountContentView: WSCalendarSmallDateContentView {
     /// 比极简日期整体再小一档，为底部的事项数目留出空间
     override func fontSizes(for contentSize: CGSize) -> (month: CGFloat, weekday: CGFloat, day: CGFloat) {
         let unit = min(contentSize.width, contentSize.height)
-        return (unit * 0.075, unit * 0.10, unit * 0.40)
+        return (unit * 0.08, unit * 0.10, unit * 0.40)
     }
 
     override func layoutDateLabels(in contentFrame: CGRect) {

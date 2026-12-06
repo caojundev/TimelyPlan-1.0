@@ -69,7 +69,7 @@ class WSCalendarSmallDateContentView: WSPluginContentView {
 
     func fontSizes(for contentSize: CGSize) -> (month: CGFloat, weekday: CGFloat, day: CGFloat) {
         let unit = min(contentSize.width, contentSize.height)
-        return (unit * 0.08, unit * 0.10, unit * 0.45)
+        return (unit * 0.08, unit * 0.10, unit * 0.40)
     }
 
     func layoutDateLabels(in contentFrame: CGRect) {
@@ -83,9 +83,9 @@ class WSCalendarSmallDateContentView: WSPluginContentView {
 
         appliedSize = size
         let sizes = fontSizes(for: size)
-        monthLabel.font = UIFont.systemFont(ofSize: sizes.month, weight: .medium)
-        weekdayLabel.font = UIFont.systemFont(ofSize: sizes.weekday, weight: .medium)
-        dayLabel.font = UIFont.systemFont(ofSize: sizes.day, weight: .regular)
+        monthLabel.font = .systemFont(ofSize: sizes.month, weight: .bold)
+        weekdayLabel.font = .systemFont(ofSize: sizes.weekday, weight: .medium)
+        dayLabel.font = .systemFont(ofSize: sizes.day, weight: .regular)
     }
 
     // MARK: - 渲染

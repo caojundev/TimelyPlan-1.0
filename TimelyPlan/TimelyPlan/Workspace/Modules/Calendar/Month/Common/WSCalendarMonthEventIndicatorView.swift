@@ -18,7 +18,10 @@ class WSCalendarMonthEventIndicatorView: UIView {
     private static let maximumDotCount = 3
 
     /// 圆点直径上限
-    private static let maximumDotDiameter: CGFloat = 3.0
+    private static let maximumDotDiameter: CGFloat = 4.0
+
+    /// 圆点直径相对单元格高度的比例
+    private static let dotDiameterRatio: CGFloat = 0.20
 
     /// 每天的事项指示颜色，key 为日
     var dayEventColors: [Int: [UIColor]] = [:] {
@@ -79,7 +82,7 @@ class WSCalendarMonthEventIndicatorView: UIView {
 
     /// 在单元格底部绘制圆点，超过上限时只绘制前几个
     private func drawDots(colors: [UIColor], in cellFrame: CGRect, context: CGContext) {
-        let dotDiameter = min(cellFrame.height * 0.16, Self.maximumDotDiameter)
+        let dotDiameter = min(cellFrame.height * Self.dotDiameterRatio, Self.maximumDotDiameter)
         let dots = Array(colors.prefix(Self.maximumDotCount))
         let step = dotDiameter * 0.8
         let totalWidth = dotDiameter + CGFloat(dots.count - 1) * step

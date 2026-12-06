@@ -15,7 +15,6 @@ class WSCalendarMonthEventListView: WSCalendarUpcomingContentView {
 
     /// 布局尺寸
     private enum Metrics {
-
         /// 日期头高度
         static let sectionHeaderHeight: CGFloat = 16.0
 

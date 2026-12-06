@@ -57,6 +57,9 @@ class WSCalendarMonthEventBarView: WSPluginContentView, UIGestureRecognizerDeleg
     /// 当月网格
     private(set) var grid: WSCalendarMonthGrid?
 
+    /// 构建网格所用的周开始日。设置变化后需要按新的周划分重建网格
+    private var appliedFirstWeekday: Weekday?
+
     /// 日期头高度
     var dayHeaderHeight: CGFloat = Metrics.dayHeaderHeight {
         didSet {
@@ -173,7 +176,9 @@ class WSCalendarMonthEventBarView: WSPluginContentView, UIGestureRecognizerDeleg
             return
         }
 
-        apply(monthDate: dataItem.monthDate)
+        /// 周开始日变化会改变当月网格的周划分，需要强制重建
+        apply(monthDate: dataItem.monthDate,
+              force: CalendarSetting.shared.firstWeekday != appliedFirstWeekday)
         /// 月份变化时事项条已被重置，事项未变也需要重新加载
         if events == dataItem.events {
             reloadWeeks()
@@ -191,8 +196,11 @@ class WSCalendarMonthEventBarView: WSPluginContentView, UIGestureRecognizerDeleg
 
         self.monthDate = monthDate
         self.grid = WSCalendarMonthGrid(monthDate: monthDate)
+        self.appliedFirstWeekday = CalendarSetting.shared.firstWeekday
         self.monthLabel.text = monthDate.yearMonthString
 
+        /// 周开始日可能已随设置变化，周符号行需要按新顺序重绘
+        weekdayView.setNeedsDisplay()
         setupWeekRows()
         setNeedsLayout()
     }

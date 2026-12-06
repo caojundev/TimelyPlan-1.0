@@ -37,23 +37,23 @@ extension WSPluginType {
     enum CalendarMonth {
 
         /// 日历·小·单月历：整月网格，日期下方用小圆点展示当天事项。
-        static let smallMonth = make("calendarSmallMonth", .small)
+        static let smallSingleMonth = make("calendarSmallSingleMonth", .small)
 
         /// 日历·中·双月历：本月与下月左右排列，每月占据一半宽度。
-        static let mediumMonth = make("calendarMediumMonth", .medium)
+        static let mediumTwoMonths = make("calendarMediumTwoMonths", .medium)
 
         /// 日历·中·月历与事项列表：左侧本月月历，右侧本月的事项列表。
         static let mediumMonthEventList = make("calendarMediumMonthEventList", .medium)
 
         /// 模块内全部类型，顺序即组件选择器的展示顺序
         static let all: [WSPluginType] = [
-            smallMonth, mediumMonth, mediumMonthEventList,
+            smallSingleMonth, mediumTwoMonths, mediumMonthEventList,
         ]
 
         /// 模块内全部组件配置
         static let catalog: [WSPluginConfiguration] = [
-            .init(WSCalendarSingleMonthPluginProvider(), title: "Month Calendar", subtitle: "Shows this month's calendar with event dots"),
-            .init(WSCalendarDoubleMonthPluginProvider(), title: "Two Months", subtitle: "Shows this month and next month side by side"),
+            .init(WSCalendarSmallSingleMonthPluginProvider(), title: "Month Calendar", subtitle: "Shows this month's calendar with event dots"),
+            .init(WSCalendarMediumTwoMonthsPluginProvider(), title: "Two Months", subtitle: "Shows this month and next month side by side"),
             .init(WSCalendarMediumMonthEventListPluginProvider(), title: "Month & Events", subtitle: "Shows this month's calendar with its events"),
         ]
 

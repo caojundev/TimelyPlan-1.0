@@ -33,7 +33,8 @@ class WSCalendarMediumMonthEventListPluginProvider: WSPluginProvider {
 /// 一次取本月事项：一部分汇总成每天的事项指示颜色给左侧月历，
 /// 另一部分从今天起按天分组给右侧列表。
 class WSCalendarMonthEventListContentInteractor: WSCalendarEventContentInteractor,
-                                                 CalendarEventChangeDelegate {
+                                                 CalendarEventChangeDelegate,
+                                                 SettingAgentObserver {
 
     /// 每天最多保留的指示颜色数量，与指示层的绘制上限一致
     private static let maximumDayColorCount = 3
@@ -52,6 +53,8 @@ class WSCalendarMonthEventListContentInteractor: WSCalendarEventContentInteracto
         self.repository = repository
         /// 观察者由数据仓库弱引用持有，无需手动移除
         repository.addUpdaterDelegate(self)
+        /// 观察者由设置中心弱引用持有，无需手动移除
+        CalendarSetting.shared.addObserver(self, forKey: .firstWeekday)
     }
 
     // MARK: - 交互
@@ -65,6 +68,16 @@ class WSCalendarMonthEventListContentInteractor: WSCalendarEventContentInteracto
     func calendarEventsDidChange(in ranges: [DateInterval]) {
         let monthRange = DateInterval.rangeOfMonth(containing: Date())
         guard ranges.contains(where: { $0.intersects(monthRange) }) else {
+            return
+        }
+
+        pluginDataDidChange()
+    }
+
+    // MARK: - SettingAgentObserver
+    /// 周开始日决定日期在网格中的列位置，变化后重新取数，由内容视图按最新设置重建网格
+    func settingAgentDidChangeValue(for keyName: String) {
+        guard let key = CalendarSetting.Key(name: keyName), key == .firstWeekday else {
             return
         }
 

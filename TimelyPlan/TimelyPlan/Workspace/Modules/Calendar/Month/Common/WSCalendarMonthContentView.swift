@@ -75,8 +75,11 @@ class WSCalendarMonthContentView: WSPluginContentView {
         super.update(with: dataItem)
 
         let monthDataItem = dataItem as? WSCalendarMonthDataItem
+        /// 周开始日可能已在设置中修改，每次刷新都按最新设置还原网格
+        let firstWeekday = CalendarSetting.shared.firstWeekday.rawValue
         for (index, monthSection) in monthSections.enumerated() {
             let month = monthDataItem?.months[safe: index]
+            monthSection.firstWeekday = firstWeekday
             monthSection.monthDate = month?.monthDate
             monthSection.today = monthDataItem?.today ?? Date()
             monthSection.dayEventColors = month?.dayEventColors ?? [:]

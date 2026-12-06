@@ -2359,10 +2359,10 @@
 		E5CD20000000000000000002 /* WSCalendarMonthContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000002 /* WSCalendarMonthContentView.swift */; };
 		E5CD20000000000000000003 /* WSCalendarMonthDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000003 /* WSCalendarMonthDataItem.swift */; };
 		E5CD20000000000000000004 /* WSCalendarMonthContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000004 /* WSCalendarMonthContentInteractor.swift */; };
-		E5CD20000000000000000005 /* WSCalendarSingleMonthContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000005 /* WSCalendarSingleMonthContentView.swift */; };
-		E5CD20000000000000000006 /* WSCalendarSingleMonthPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000006 /* WSCalendarSingleMonthPluginProvider.swift */; };
-		E5CD20000000000000000007 /* WSCalendarDoubleMonthContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000007 /* WSCalendarDoubleMonthContentView.swift */; };
-		E5CD20000000000000000008 /* WSCalendarDoubleMonthPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000008 /* WSCalendarDoubleMonthPluginProvider.swift */; };
+		E5CD20000000000000000005 /* WSCalendarSmallSingleMonthContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000005 /* WSCalendarSmallSingleMonthContentView.swift */; };
+		E5CD20000000000000000006 /* WSCalendarSmallSingleMonthPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000006 /* WSCalendarSmallSingleMonthPluginProvider.swift */; };
+		E5CD20000000000000000007 /* WSCalendarMediumTwoMonthsContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000007 /* WSCalendarMediumTwoMonthsContentView.swift */; };
+		E5CD20000000000000000008 /* WSCalendarMediumTwoMonthsPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000008 /* WSCalendarMediumTwoMonthsPluginProvider.swift */; };
 		E5CD20000000000000000009 /* WSCalendarMonthEventIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000009 /* WSCalendarMonthEventIndicatorView.swift */; };
 		E5CD20000000000000000010 /* WSCalendarMonthSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000010 /* WSCalendarMonthSectionView.swift */; };
 		E5CD20000000000000000011 /* WSCalendarMonthEventListDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5CD10000000000000000011 /* WSCalendarMonthEventListDataItem.swift */; };
@@ -5555,10 +5555,10 @@
 		E5CD10000000000000000002 /* WSCalendarMonthContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMonthContentView.swift; sourceTree = "<group>"; };
 		E5CD10000000000000000003 /* WSCalendarMonthDataItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMonthDataItem.swift; sourceTree = "<group>"; };
 		E5CD10000000000000000004 /* WSCalendarMonthContentInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMonthContentInteractor.swift; sourceTree = "<group>"; };
-		E5CD10000000000000000005 /* WSCalendarSingleMonthContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarSingleMonthContentView.swift; sourceTree = "<group>"; };
-		E5CD10000000000000000006 /* WSCalendarSingleMonthPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarSingleMonthPluginProvider.swift; sourceTree = "<group>"; };
-		E5CD10000000000000000007 /* WSCalendarDoubleMonthContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarDoubleMonthContentView.swift; sourceTree = "<group>"; };
-		E5CD10000000000000000008 /* WSCalendarDoubleMonthPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarDoubleMonthPluginProvider.swift; sourceTree = "<group>"; };
+		E5CD10000000000000000005 /* WSCalendarSmallSingleMonthContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarSmallSingleMonthContentView.swift; sourceTree = "<group>"; };
+		E5CD10000000000000000006 /* WSCalendarSmallSingleMonthPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarSmallSingleMonthPluginProvider.swift; sourceTree = "<group>"; };
+		E5CD10000000000000000007 /* WSCalendarMediumTwoMonthsContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMediumTwoMonthsContentView.swift; sourceTree = "<group>"; };
+		E5CD10000000000000000008 /* WSCalendarMediumTwoMonthsPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMediumTwoMonthsPluginProvider.swift; sourceTree = "<group>"; };
 		E5CD10000000000000000009 /* WSCalendarMonthEventIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMonthEventIndicatorView.swift; sourceTree = "<group>"; };
 		E5CD10000000000000000010 /* WSCalendarMonthSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMonthSectionView.swift; sourceTree = "<group>"; };
 		E5CD10000000000000000011 /* WSCalendarMonthEventListDataItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarMonthEventListDataItem.swift; sourceTree = "<group>"; };
@@ -6619,6 +6619,15 @@
 				E501E88130C2ADDD00C6379A /* plugin_calendarSchedule_48@2x.png */,
 			);
 			path = calendar;
+			sourceTree = "<group>";
+		};
+		E501E88A30C54D1D00C6379A /* Schedule */ = {
+			isa = PBXGroup;
+			children = (
+				E5AC723F309F3FC5004042F8 /* Upcoming */,
+				E5AC724730A00E48004042F8 /* TwoDays */,
+			);
+			path = Schedule;
 			sourceTree = "<group>";
 		};
 		E503CA3630B188FF0013A17D /* Setting */ = {
@@ -8065,13 +8074,11 @@
 			children = (
 				E5AC723C309F1AED004042F8 /* Common */,
 				E5C41D0000000000000000A1 /* WSCalendarPluginTypes.swift */,
-				E5AC726B30A1FE16004042F8 /* Timeline */,
-				E5AC726430A08297004042F8 /* EventBar */,
-				E5AC726030A05DA9004042F8 /* MonthEventList */,
-				E5AC725D30A01B7F004042F8 /* Month */,
-				E5AC724730A00E48004042F8 /* TwoDays */,
-				E5AC723F309F3FC5004042F8 /* Upcoming */,
 				E5AC7240309F4050004042F8 /* Date */,
+				E5AC725D30A01B7F004042F8 /* Month */,
+				E5AC726B30A1FE16004042F8 /* Timeline */,
+				E501E88A30C54D1D00C6379A /* Schedule */,
+				E5AC726430A08297004042F8 /* EventBar */,
 			);
 			path = Calendar;
 			sourceTree = "<group>";
@@ -12268,7 +12275,8 @@
 			children = (
 				E5AC725E30A01B8E004042F8 /* Common */,
 				E5AC726230A06556004042F8 /* Single */,
-				E5CD30000000000000000001 /* Double */,
+				E5CD30000000000000000001 /* TwoMonths */,
+				E5AC726030A05DA9004042F8 /* MonthEventList */,
 			);
 			path = Month;
 			sourceTree = "<group>";
@@ -12308,8 +12316,8 @@
 		E5AC726230A06556004042F8 /* Single */ = {
 			isa = PBXGroup;
 			children = (
-				E5CD10000000000000000005 /* WSCalendarSingleMonthContentView.swift */,
-				E5CD10000000000000000006 /* WSCalendarSingleMonthPluginProvider.swift */,
+				E5CD10000000000000000005 /* WSCalendarSmallSingleMonthContentView.swift */,
+				E5CD10000000000000000006 /* WSCalendarSmallSingleMonthPluginProvider.swift */,
 			);
 			path = Single;
 			sourceTree = "<group>";
@@ -15070,13 +15078,13 @@
 			path = Common;
 			sourceTree = "<group>";
 		};
-		E5CD30000000000000000001 /* Double */ = {
+		E5CD30000000000000000001 /* TwoMonths */ = {
 			isa = PBXGroup;
 			children = (
-				E5CD10000000000000000007 /* WSCalendarDoubleMonthContentView.swift */,
-				E5CD10000000000000000008 /* WSCalendarDoubleMonthPluginProvider.swift */,
+				E5CD10000000000000000007 /* WSCalendarMediumTwoMonthsContentView.swift */,
+				E5CD10000000000000000008 /* WSCalendarMediumTwoMonthsPluginProvider.swift */,
 			);
-			path = Double;
+			path = TwoMonths;
 			sourceTree = "<group>";
 		};
 		E5CFD2612F585D5200A898CB /* Cell */ = {
@@ -20212,10 +20220,10 @@
 				E5CD20000000000000000012 /* WSCalendarMonthEventListView.swift in Sources */,
 				E5CD20000000000000000013 /* WSCalendarMediumMonthEventListContentView.swift in Sources */,
 				E5CD20000000000000000014 /* WSCalendarMediumMonthEventListPluginProvider.swift in Sources */,
-				E5CD20000000000000000005 /* WSCalendarSingleMonthContentView.swift in Sources */,
-				E5CD20000000000000000006 /* WSCalendarSingleMonthPluginProvider.swift in Sources */,
-				E5CD20000000000000000007 /* WSCalendarDoubleMonthContentView.swift in Sources */,
-				E5CD20000000000000000008 /* WSCalendarDoubleMonthPluginProvider.swift in Sources */,
+				E5CD20000000000000000005 /* WSCalendarSmallSingleMonthContentView.swift in Sources */,
+				E5CD20000000000000000006 /* WSCalendarSmallSingleMonthPluginProvider.swift in Sources */,
+				E5CD20000000000000000007 /* WSCalendarMediumTwoMonthsContentView.swift in Sources */,
+				E5CD20000000000000000008 /* WSCalendarMediumTwoMonthsPluginProvider.swift in Sources */,
 				E53632A52FACD2270095DFEC /* TodoQuickAddTask+FilterRule.swift in Sources */,
 				E53352BB2FFA94C300546986 /* CalendarQuarterDayView.swift in Sources */,
 				E53480132F605B6300CFBF26 /* HabitTaskFilterButton.swift in Sources */,

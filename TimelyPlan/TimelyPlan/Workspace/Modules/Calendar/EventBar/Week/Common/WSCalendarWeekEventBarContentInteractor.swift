@@ -13,7 +13,8 @@ import UIKit
 /// 取本周开始若干周的事项交给内容视图渲染，周数由创建时传入；
 /// 事项变化与跨天时重新取数。
 class WSCalendarWeekEventBarContentInteractor: WSCalendarEventContentInteractor,
-                                               CalendarEventChangeDelegate {
+                                               CalendarEventChangeDelegate,
+                                               SettingAgentObserver {
 
     /// 显示周数
     let weekCount: Int
@@ -33,6 +34,8 @@ class WSCalendarWeekEventBarContentInteractor: WSCalendarEventContentInteractor,
         self.repository = repository
         /// 观察者由数据仓库弱引用持有，无需手动移除
         repository.addUpdaterDelegate(self)
+        /// 观察者由设置中心弱引用持有，无需手动移除
+        CalendarSetting.shared.addObserver(self, forKey: .firstWeekday)
     }
 
     // MARK: - 交互
@@ -46,6 +49,16 @@ class WSCalendarWeekEventBarContentInteractor: WSCalendarEventContentInteractor,
     func calendarEventsDidChange(in ranges: [DateInterval]) {
         let displayRange = Self.makeDisplayRange(weekCount: weekCount)
         guard ranges.contains(where: { $0.intersects(displayRange) }) else {
+            return
+        }
+
+        pluginDataDidChange()
+    }
+
+    // MARK: - SettingAgentObserver
+    /// 周开始日决定每周的起止日期，变化后重新取数，由内容视图按新的周划分重建
+    func settingAgentDidChangeValue(for keyName: String) {
+        guard let key = CalendarSetting.Key(name: keyName), key == .firstWeekday else {
             return
         }
 

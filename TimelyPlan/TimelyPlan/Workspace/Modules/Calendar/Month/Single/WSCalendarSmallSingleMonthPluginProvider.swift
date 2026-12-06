@@ -1,5 +1,5 @@
 //
-//  WSCalendarSingleMonthPluginProvider.swift
+//  WSCalendarSmallSingleMonthPluginProvider.swift
 //  TimelyPlan
 //
 //  Created by caojun on 2026/11/8.
@@ -8,15 +8,15 @@
 import Foundation
 import UIKit
 
-/// 日历·单月历（小尺寸）的组件提供者。
-class WSCalendarSingleMonthPluginProvider: WSPluginProvider {
+/// 日历·小·单月历的组件提供者。
+class WSCalendarSmallSingleMonthPluginProvider: WSPluginProvider {
 
     var type: WSPluginType {
-        return .CalendarMonth.smallMonth
+        return .CalendarMonth.smallSingleMonth
     }
 
     func makeContentView() -> WSPluginContentView {
-        return WSCalendarSingleMonthContentView()
+        return WSCalendarSmallSingleMonthContentView()
     }
 
     func makeContentInteractor(plugin: WSPlugin, context: WSPluginContext) -> WSPluginContentInteractor {

@@ -42,7 +42,7 @@ struct WSCalendarMonthViewAppearance {
     var todayBackgroundColor = WSCalendarMonthAppearance.todayBackColor
     var todayTextColor = WSCalendarMonthAppearance.todayTextColor
 
-    /// 字号相对单元格宽度的比例
+    /// 字号相对单元格宽、高较小值的比例
     var titleFontRatio: CGFloat = 0.60
     var weekdayFontRatio: CGFloat = 0.42
     var dayFontRatio: CGFloat = 0.52
@@ -411,16 +411,39 @@ class WSCalendarMonthView: UIView {
         let rowsCount = max(minimumRowCount, Int(ceil(Double(firstColumn + daysCount) / 7.0)))
 
         let cellWidth = contentFrame.width / 7.0
-        let titleFont = UIFont.systemFont(ofSize: cellWidth * appearance.titleFontRatio, weight: .medium)
-        let weekdayFont = UIFont.systemFont(ofSize: cellWidth * appearance.weekdayFontRatio, weight: .medium)
-        let titleHeight = ceil(titleFont.lineHeight)
-        let weekdayHeight = ceil(weekdayFont.lineHeight)
 
-        let dateAreaTop = contentFrame.minY + titleHeight + appearance.titleSpacing
+        /// 标题与星期头各占约一行，先按「行数 + 两行表头」估算单元格高度。
+        /// 字号基准取单元格宽、高的较小值，避免宽而矮时表头字号过大、挤占日期网格
+        let estimatedCellHeight = contentFrame.height / CGFloat(rowsCount + 2)
+        let fontReferenceSize = min(cellWidth, estimatedCellHeight)
+
+        var titleFont = UIFont.systemFont(ofSize: fontReferenceSize * appearance.titleFontRatio,
+                                          weight: .medium)
+        var weekdayFont = UIFont.systemFont(ofSize: fontReferenceSize * appearance.weekdayFontRatio,
+                                            weight: .medium)
+        var titleHeight = ceil(titleFont.lineHeight)
+        var weekdayHeight = ceil(weekdayFont.lineHeight)
+
+        var dateAreaTop = contentFrame.minY + titleHeight + appearance.titleSpacing
             + weekdayHeight + appearance.weekdaySpacing
-        let cellHeight = max((contentFrame.maxY - dateAreaTop) / CGFloat(max(rowsCount, 1)), 1.0)
+        var cellHeight = max((contentFrame.maxY - dateAreaTop) / CGFloat(max(rowsCount, 1)), 1.0)
 
-        let dayFontSize = max(min(cellWidth * appearance.dayFontRatio, cellHeight * 0.62), 5.0)
+        /// 扣掉表头后单元格可能更矮，再按实际单元格高度收敛一次字号。
+        /// 字号只在此处缩小，表头随之变矮，单元格高度只会变大，不会来回振荡
+        let fittedReferenceSize = min(fontReferenceSize, cellHeight)
+        if fittedReferenceSize < fontReferenceSize {
+            titleFont = UIFont.systemFont(ofSize: fittedReferenceSize * appearance.titleFontRatio,
+                                          weight: .medium)
+            weekdayFont = UIFont.systemFont(ofSize: fittedReferenceSize * appearance.weekdayFontRatio,
+                                            weight: .medium)
+            titleHeight = ceil(titleFont.lineHeight)
+            weekdayHeight = ceil(weekdayFont.lineHeight)
+            dateAreaTop = contentFrame.minY + titleHeight + appearance.titleSpacing
+                + weekdayHeight + appearance.weekdaySpacing
+            cellHeight = max((contentFrame.maxY - dateAreaTop) / CGFloat(max(rowsCount, 1)), 1.0)
+        }
+
+        let dayFontSize = max(min(cellWidth, cellHeight) * appearance.dayFontRatio, 5.0)
         let dayFont = UIFont.systemFont(ofSize: dayFontSize)
 
         let grid = Grid(monthStart: monthStart,

@@ -178,6 +178,8 @@ class WSCalendarWeekEventBarView: WSPluginContentView, UIGestureRecognizerDelega
             setupWeekRows()
         }
 
+        /// 周开始日可能已随设置变化，周符号行需要按新顺序重绘
+        weekdayView.setNeedsDisplay()
         reloadDayConfigs()
         setNeedsLayout()
     }

@@ -32,7 +32,7 @@ class WSCalendarSmallClassicDateContentView: WSCalendarSmallDateContentView {
     // MARK: - 布局
     override func fontSizes(for contentSize: CGSize) -> (month: CGFloat, weekday: CGFloat, day: CGFloat) {
         let unit = min(contentSize.width, contentSize.height)
-        return (unit * 0.14, unit * 0.11, unit * 0.50)
+        return (unit * 0.10, unit * 0.10, unit * 0.45)
     }
 
     override func layoutDateLabels(in contentFrame: CGRect) {
