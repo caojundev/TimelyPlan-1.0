@@ -184,7 +184,8 @@ class WSCalendarTimelineRulerView: UIView {
         let lineHeight = 1.0 / scale
         let hourHeight = resolvedHourHeight(in: frame)
 
-        context.setFillColor(appearance.separatorColor.resolvedColor(with: traitCollection).cgColor)
+        /// 文字绘制会改写上下文的填充色，横线的填充色必须在每次填充前单独设置
+        let separatorColor = appearance.separatorColor.resolvedColor(with: traitCollection).cgColor
 
         for offset in 0...count {
             let centerY = frame.minY + CGFloat(offset) * hourHeight
@@ -197,6 +198,7 @@ class WSCalendarTimelineRulerView: UIView {
 
             /// 横线按屏幕像素对齐，避免发虚
             let lineTop = ((centerY - lineHeight / 2.0) * scale).rounded() / scale
+            context.setFillColor(separatorColor)
             context.fill(CGRect(x: lineLeft, y: lineTop, width: lineWidth, height: lineHeight))
         }
     }

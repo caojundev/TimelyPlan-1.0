@@ -15,7 +15,7 @@ class WSCalendarLargeTimelineTodayPluginProvider: WSPluginProvider {
     private let hourCount = 6
 
     var type: WSPluginType {
-        return .CalendarSchedule.largeTimeline
+        return .CalendarTimeline.largeTimeline
     }
 
     func makeContentView() -> WSPluginContentView {

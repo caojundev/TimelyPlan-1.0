@@ -77,4 +77,14 @@ extension CDPlugin: SortableIdentifiable {
                                           in: .defaultContext)
         return plugins
     }
+    
+    /// 异步获取面板下的所有插件
+    static func fetchPlugins(in dashboard: WSDashboard,
+                             completion: @escaping ([CDPlugin]?) -> Void) {
+        fetchAll(matching: pluginPredicate(in: dashboard),
+                 sortBy: ElementOrderKey,
+                 ascending: true) { results in
+            completion(results as? [CDPlugin])
+        }
+    }
 }

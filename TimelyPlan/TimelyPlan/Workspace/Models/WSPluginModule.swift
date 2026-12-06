@@ -13,7 +13,7 @@ import Foundation
 ///
 /// 模块是组件选择器中的最小跳转单位：组件较多的模块对应一张组件画廊，
 /// 只有单个组件的模块则由选择器直接添加，不再进入画廊。
-/// 组件较多的业务可以拆成多个模块（如待办下的清单、标签、过滤器，日历下的日期、月历、日程、事项条），
+/// 组件较多的业务可以拆成多个模块（如待办下的清单、标签、过滤器，日历下的日期、月历、时间线、日程列表、事项条），
 /// 拆分出的模块通过 `group` 归属到同一个 `WSPluginModuleGroup`。
 public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     case todoListGroup   /// 待办清单组
@@ -31,10 +31,11 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     case quadrants  /// 四象限
     case focus      /// 专注
     
-    case calendarDate     /// 日历日期
-    case calendarMonth    /// 日历月历
-    case calendarSchedule /// 日历日程
-    case calendarEventBar /// 日历事项条
+    case calendarDate      /// 日历日期
+    case calendarMonth     /// 日历月历
+    case calendarTimeline  /// 日历时间线
+    case calendarEventList /// 日历日程列表
+    case calendarEventBar  /// 日历事项条
 
     case goal       /// 目标
     
@@ -50,7 +51,8 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         case .myDay: return resGetString("My Day")
         case .calendarDate: return resGetString("Dates")
         case .calendarMonth: return resGetString("Month(Calendar)")
-        case .calendarSchedule: return resGetString("Events")
+        case .calendarTimeline: return resGetString("Timeline")
+        case .calendarEventList: return resGetString("Event List")
         case .calendarEventBar: return resGetString("Event Bars")
     
         case .todoListGroup: return resGetString("Lists")
@@ -101,7 +103,7 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
             return .todoTask
         case .text, .separator, .action:
             return .basic
-        case .calendarDate, .calendarMonth, .calendarSchedule, .calendarEventBar:
+        case .calendarDate, .calendarMonth, .calendarTimeline, .calendarEventList, .calendarEventBar:
             return .calendarGroup
         case .myDay, .timeline, .quadrants, .goal, .focus, .habit, .countdown:
             return .others
@@ -114,7 +116,8 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         case .myDay: return WSPluginType.MyDay.all
         case .calendarDate: return WSPluginType.CalendarDate.all
         case .calendarMonth: return WSPluginType.CalendarMonth.all
-        case .calendarSchedule: return WSPluginType.CalendarSchedule.all
+        case .calendarTimeline: return WSPluginType.CalendarTimeline.all
+        case .calendarEventList: return WSPluginType.CalendarEventList.all
         case .calendarEventBar: return WSPluginType.CalendarEventBar.all
         case .todoListGroup: return WSPluginType.TodoList.all
         case .todoUserListTask: return WSPluginType.TodoUserListTask.all
@@ -206,7 +209,7 @@ enum WSPluginModulePickerStyle {
 /// 组件模块组。
 ///
 /// 一个组对应选择器中的一个 section，组内模块逐行展示。
-/// 待办按「清单/标签/过滤器」与「任务」拆成两个组，日历按「日期/月历/日程/事项条」拆成四个模块归入 `calendarGroup`，
+/// 待办按「清单/标签/过滤器」与「任务」拆成两个组，日历按「日期/月历/时间线/日程列表/事项条」拆成五个模块归入 `calendarGroup`，
 /// 文本、分割线与动作等基础组件归入 `basic`，其余模块统一归入 `others`；
 /// 后续需要单独成组时，新增 case 并把对应模块的 `group` 指过来即可。
 public enum WSPluginModuleGroup: String, CaseIterable {

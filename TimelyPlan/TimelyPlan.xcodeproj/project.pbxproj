@@ -71,14 +71,6 @@
 		E501795C2FD6A12D00DC544D /* TodoTaskMoveSearchResultsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E501795B2FD6A12D00DC544D /* TodoTaskMoveSearchResultsViewController.swift */; };
 		E501795E2FD6AAF500DC544D /* TodoTaskMoveSearchResultsSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E501795D2FD6AAF500DC544D /* TodoTaskMoveSearchResultsSectionController.swift */; };
 		E50179602FD6B75900DC544D /* TodoTaskMoveSectionSearchResultCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E501795F2FD6B75900DC544D /* TodoTaskMoveSectionSearchResultCell.swift */; };
-		E501E88230C2ADDD00C6379A /* plugin_calendarEventBar_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E87A30C2ADDD00C6379A /* plugin_calendarEventBar_48@3x.png */; };
-		E501E88330C2ADDD00C6379A /* plugin_calendarEventBar_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E87B30C2ADDD00C6379A /* plugin_calendarEventBar_48@2x.png */; };
-		E501E88430C2ADDD00C6379A /* plugin_calendarMonth_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E87C30C2ADDD00C6379A /* plugin_calendarMonth_48@3x.png */; };
-		E501E88530C2ADDD00C6379A /* plugin_calendarDate_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E87D30C2ADDD00C6379A /* plugin_calendarDate_48@3x.png */; };
-		E501E88630C2ADDD00C6379A /* plugin_calendarDate_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E87E30C2ADDD00C6379A /* plugin_calendarDate_48@2x.png */; };
-		E501E88730C2ADDD00C6379A /* plugin_calendarMonth_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E87F30C2ADDD00C6379A /* plugin_calendarMonth_48@2x.png */; };
-		E501E88830C2ADDD00C6379A /* plugin_calendarSchedule_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E88030C2ADDD00C6379A /* plugin_calendarSchedule_48@3x.png */; };
-		E501E88930C2ADDD00C6379A /* plugin_calendarSchedule_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E501E88130C2ADDD00C6379A /* plugin_calendarSchedule_48@2x.png */; };
 		E503CA3830B1896C0013A17D /* WorkspaceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E503CA3730B1896B0013A17D /* WorkspaceState.swift */; };
 		E505A14E2DA7717F00595B5D /* Date+Year.swift in Sources */ = {isa = PBXBuildFile; fileRef = E505A14D2DA7717F00595B5D /* Date+Year.swift */; };
 		E505A1502DA771F200595B5D /* Date+Hour.swift in Sources */ = {isa = PBXBuildFile; fileRef = E505A14F2DA771F200595B5D /* Date+Hour.swift */; };
@@ -993,6 +985,16 @@
 		E552FBB22DBD20A40072703F /* CalendarStripMoreTextLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E552FBB12DBD20A40072703F /* CalendarStripMoreTextLayer.swift */; };
 		E552FBB42DBDDCA70072703F /* CalendarMonthWeekBackgroundLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E552FBB32DBDDCA10072703F /* CalendarMonthWeekBackgroundLayer.swift */; };
 		E552FBB62DBE30630072703F /* CalendarMonthViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E552FBB52DBE30630072703F /* CalendarMonthViewController.swift */; };
+		E55344EA30C59177007EC384 /* plugin_calendarTimeline_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E030C59176007EC384 /* plugin_calendarTimeline_48@3x.png */; };
+		E55344EB30C59177007EC384 /* plugin_calendarEventBar_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E130C59176007EC384 /* plugin_calendarEventBar_48@3x.png */; };
+		E55344EC30C59177007EC384 /* plugin_calendarEventBar_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E230C59176007EC384 /* plugin_calendarEventBar_48@2x.png */; };
+		E55344ED30C59177007EC384 /* plugin_calendarTimeline_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E330C59176007EC384 /* plugin_calendarTimeline_48@2x.png */; };
+		E55344EE30C59177007EC384 /* plugin_calendarEventList_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E430C59176007EC384 /* plugin_calendarEventList_48@2x.png */; };
+		E55344EF30C59177007EC384 /* plugin_calendarEventList_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E530C59176007EC384 /* plugin_calendarEventList_48@3x.png */; };
+		E55344F030C59177007EC384 /* plugin_calendarMonth_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E630C59176007EC384 /* plugin_calendarMonth_48@3x.png */; };
+		E55344F130C59177007EC384 /* plugin_calendarDate_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E730C59176007EC384 /* plugin_calendarDate_48@3x.png */; };
+		E55344F230C59177007EC384 /* plugin_calendarDate_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E830C59176007EC384 /* plugin_calendarDate_48@2x.png */; };
+		E55344F330C59177007EC384 /* plugin_calendarMonth_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E55344E930C59176007EC384 /* plugin_calendarMonth_48@2x.png */; };
 		E554308830AD4E04004C4AC1 /* plugin_todoTagTask_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E554308430AD4E03004C4AC1 /* plugin_todoTagTask_48@2x.png */; };
 		E554308930AD4E04004C4AC1 /* plugin_todoFilterTask_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E554308530AD4E03004C4AC1 /* plugin_todoFilterTask_48@3x.png */; };
 		E554308A30AD4E04004C4AC1 /* plugin_todoFilterTask_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E554308630AD4E04004C4AC1 /* plugin_todoFilterTask_48@2x.png */; };
@@ -3246,14 +3248,6 @@
 		E501795B2FD6A12D00DC544D /* TodoTaskMoveSearchResultsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskMoveSearchResultsViewController.swift; sourceTree = "<group>"; };
 		E501795D2FD6AAF500DC544D /* TodoTaskMoveSearchResultsSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskMoveSearchResultsSectionController.swift; sourceTree = "<group>"; };
 		E501795F2FD6B75900DC544D /* TodoTaskMoveSectionSearchResultCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskMoveSectionSearchResultCell.swift; sourceTree = "<group>"; };
-		E501E87A30C2ADDD00C6379A /* plugin_calendarEventBar_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarEventBar_48@3x.png"; sourceTree = "<group>"; };
-		E501E87B30C2ADDD00C6379A /* plugin_calendarEventBar_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarEventBar_48@2x.png"; sourceTree = "<group>"; };
-		E501E87C30C2ADDD00C6379A /* plugin_calendarMonth_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarMonth_48@3x.png"; sourceTree = "<group>"; };
-		E501E87D30C2ADDD00C6379A /* plugin_calendarDate_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarDate_48@3x.png"; sourceTree = "<group>"; };
-		E501E87E30C2ADDD00C6379A /* plugin_calendarDate_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarDate_48@2x.png"; sourceTree = "<group>"; };
-		E501E87F30C2ADDD00C6379A /* plugin_calendarMonth_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarMonth_48@2x.png"; sourceTree = "<group>"; };
-		E501E88030C2ADDD00C6379A /* plugin_calendarSchedule_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarSchedule_48@3x.png"; sourceTree = "<group>"; };
-		E501E88130C2ADDD00C6379A /* plugin_calendarSchedule_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarSchedule_48@2x.png"; sourceTree = "<group>"; };
 		E503CA3730B1896B0013A17D /* WorkspaceState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceState.swift; sourceTree = "<group>"; };
 		E505A14D2DA7717F00595B5D /* Date+Year.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Year.swift"; sourceTree = "<group>"; };
 		E505A14F2DA771F200595B5D /* Date+Hour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Hour.swift"; sourceTree = "<group>"; };
@@ -4172,6 +4166,16 @@
 		E552FBB12DBD20A40072703F /* CalendarStripMoreTextLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarStripMoreTextLayer.swift; sourceTree = "<group>"; };
 		E552FBB32DBDDCA10072703F /* CalendarMonthWeekBackgroundLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonthWeekBackgroundLayer.swift; sourceTree = "<group>"; };
 		E552FBB52DBE30630072703F /* CalendarMonthViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonthViewController.swift; sourceTree = "<group>"; };
+		E55344E030C59176007EC384 /* plugin_calendarTimeline_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarTimeline_48@3x.png"; sourceTree = "<group>"; };
+		E55344E130C59176007EC384 /* plugin_calendarEventBar_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarEventBar_48@3x.png"; sourceTree = "<group>"; };
+		E55344E230C59176007EC384 /* plugin_calendarEventBar_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarEventBar_48@2x.png"; sourceTree = "<group>"; };
+		E55344E330C59176007EC384 /* plugin_calendarTimeline_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarTimeline_48@2x.png"; sourceTree = "<group>"; };
+		E55344E430C59176007EC384 /* plugin_calendarEventList_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarEventList_48@2x.png"; sourceTree = "<group>"; };
+		E55344E530C59176007EC384 /* plugin_calendarEventList_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarEventList_48@3x.png"; sourceTree = "<group>"; };
+		E55344E630C59176007EC384 /* plugin_calendarMonth_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarMonth_48@3x.png"; sourceTree = "<group>"; };
+		E55344E730C59176007EC384 /* plugin_calendarDate_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarDate_48@3x.png"; sourceTree = "<group>"; };
+		E55344E830C59176007EC384 /* plugin_calendarDate_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarDate_48@2x.png"; sourceTree = "<group>"; };
+		E55344E930C59176007EC384 /* plugin_calendarMonth_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_calendarMonth_48@2x.png"; sourceTree = "<group>"; };
 		E554308430AD4E03004C4AC1 /* plugin_todoTagTask_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_todoTagTask_48@2x.png"; sourceTree = "<group>"; };
 		E554308530AD4E03004C4AC1 /* plugin_todoFilterTask_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_todoFilterTask_48@3x.png"; sourceTree = "<group>"; };
 		E554308630AD4E04004C4AC1 /* plugin_todoFilterTask_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_todoFilterTask_48@2x.png"; sourceTree = "<group>"; };
@@ -6606,28 +6610,13 @@
 			path = Search;
 			sourceTree = "<group>";
 		};
-		E501E87930C2ADDD00C6379A /* calendar */ = {
-			isa = PBXGroup;
-			children = (
-				E501E87A30C2ADDD00C6379A /* plugin_calendarEventBar_48@3x.png */,
-				E501E87B30C2ADDD00C6379A /* plugin_calendarEventBar_48@2x.png */,
-				E501E87C30C2ADDD00C6379A /* plugin_calendarMonth_48@3x.png */,
-				E501E87D30C2ADDD00C6379A /* plugin_calendarDate_48@3x.png */,
-				E501E87E30C2ADDD00C6379A /* plugin_calendarDate_48@2x.png */,
-				E501E87F30C2ADDD00C6379A /* plugin_calendarMonth_48@2x.png */,
-				E501E88030C2ADDD00C6379A /* plugin_calendarSchedule_48@3x.png */,
-				E501E88130C2ADDD00C6379A /* plugin_calendarSchedule_48@2x.png */,
-			);
-			path = calendar;
-			sourceTree = "<group>";
-		};
-		E501E88A30C54D1D00C6379A /* Schedule */ = {
+		E501E88A30C54D1D00C6379A /* EventList */ = {
 			isa = PBXGroup;
 			children = (
 				E5AC723F309F3FC5004042F8 /* Upcoming */,
 				E5AC724730A00E48004042F8 /* TwoDays */,
 			);
-			path = Schedule;
+			path = EventList;
 			sourceTree = "<group>";
 		};
 		E503CA3630B188FF0013A17D /* Setting */ = {
@@ -8077,7 +8066,7 @@
 				E5AC7240309F4050004042F8 /* Date */,
 				E5AC725D30A01B7F004042F8 /* Month */,
 				E5AC726B30A1FE16004042F8 /* Timeline */,
-				E501E88A30C54D1D00C6379A /* Schedule */,
+				E501E88A30C54D1D00C6379A /* EventList */,
 				E5AC726430A08297004042F8 /* EventBar */,
 			);
 			path = Calendar;
@@ -9944,6 +9933,23 @@
 				E52EF61B2FB153E6002CF355 /* PageView */,
 			);
 			path = Week;
+			sourceTree = "<group>";
+		};
+		E55344DF30C59176007EC384 /* calendar */ = {
+			isa = PBXGroup;
+			children = (
+				E55344E030C59176007EC384 /* plugin_calendarTimeline_48@3x.png */,
+				E55344E130C59176007EC384 /* plugin_calendarEventBar_48@3x.png */,
+				E55344E230C59176007EC384 /* plugin_calendarEventBar_48@2x.png */,
+				E55344E330C59176007EC384 /* plugin_calendarTimeline_48@2x.png */,
+				E55344E430C59176007EC384 /* plugin_calendarEventList_48@2x.png */,
+				E55344E530C59176007EC384 /* plugin_calendarEventList_48@3x.png */,
+				E55344E630C59176007EC384 /* plugin_calendarMonth_48@3x.png */,
+				E55344E730C59176007EC384 /* plugin_calendarDate_48@3x.png */,
+				E55344E830C59176007EC384 /* plugin_calendarDate_48@2x.png */,
+				E55344E930C59176007EC384 /* plugin_calendarMonth_48@2x.png */,
+			);
+			path = calendar;
 			sourceTree = "<group>";
 		};
 		E554308C30AD52FF004C4AC1 /* placeholder */ = {
@@ -12203,9 +12209,9 @@
 		E5AC724730A00E48004042F8 /* TwoDays */ = {
 			isa = PBXGroup;
 			children = (
+				E5AC724C30A00E48004042F8 /* Common */,
 				E5AC724830A00E48004042F8 /* Large */,
 				E5AC724A30A00E48004042F8 /* Medium */,
-				E5AC724C30A00E48004042F8 /* Common */,
 			);
 			path = TwoDays;
 			sourceTree = "<group>";
@@ -17654,7 +17660,7 @@
 				E549437630B000BE006EC04B /* action */,
 				E554308C30AD52FF004C4AC1 /* placeholder */,
 				E5DC6E5830AC8BA200581B10 /* todo */,
-				E501E87930C2ADDD00C6379A /* calendar */,
+				E55344DF30C59176007EC384 /* calendar */,
 				E5FEC5F530AC082400138DBF /* plugin_title_48@2x.png */,
 				E5FEC5F630AC082400138DBF /* plugin_body_48@2x.png */,
 				E5FEC5F730AC082400138DBF /* plugin_title_48@3x.png */,
@@ -17965,13 +17971,13 @@
 				E50D02592F55860B00E93977 /* habit_time_afternoon_24@3x.png in Resources */,
 				E5BA9A8A3052431C0044106F /* goal_task_action_move_24@2x.png in Resources */,
 				E50CC61C3066B4C000D1BD3E /* countdown_includesStartDate_24@2x.png in Resources */,
+				E55344F330C59177007EC384 /* plugin_calendarMonth_48@2x.png in Resources */,
 				E555281C2FB5C3200093DD7E /* todo_smartlist_inbox_80@3x.png in Resources */,
 				E5371DDE2FF1FD1C00BA9DEF /* notification_sound_24@2x.png in Resources */,
 				E56B94662F8CD6D0001E488B /* todo_group_type_dueDate_24@3x.png in Resources */,
 				E5BB9E452D3BF0C70089667A /* StepperNegative@3x.png in Resources */,
 				E583896F2F774E5F003C30A4 /* task_type_habit_24@3x.png in Resources */,
 				E55E4C032F9336170068E032 /* calendar_26_24@2x.png in Resources */,
-				E501E88730C2ADDD00C6379A /* plugin_calendarMonth_48@2x.png in Resources */,
 				E56B945F2F8CD6D0001E488B /* todo_group_type_priority_24@2x.png in Resources */,
 				E5093B6130BEEA8E00FFDCC2 /* plugin_empty_habit_32@2x.png in Resources */,
 				E5FEC62430AC4B3700138DBF /* plugin_habit_48@2x.png in Resources */,
@@ -18006,6 +18012,7 @@
 				E524C7902F9C5A02005CCEBD /* eye_slash_24@2x.png in Resources */,
 				E500DE5A2DB09D4500EAEAF7 /* todo_filter_indicator_myDay_12@3x.png in Resources */,
 				E5BB9AB82D3BEF0D0089667A /* todo_task_action_shred_24@2x.png in Resources */,
+				E55344EA30C59177007EC384 /* plugin_calendarTimeline_48@3x.png in Resources */,
 				E5E9F7922FC03FCA00717004 /* todo_step_deleteCompleted_24@2x.png in Resources */,
 				E563F1DB2FE9184300DF86BB /* setting_abount_32@3x.png in Resources */,
 				E5C18FBC2DB4FE1F008FAA13 /* todo_task_change_new_16@3x.png in Resources */,
@@ -18033,6 +18040,7 @@
 				E5320C252FCA878C001DFE98 /* search_24@3x.png in Resources */,
 				E54E633C2F5B1BFD00FCBCAE /* habit_menu_reset_24@2x.png in Resources */,
 				E5BB9AC82D3BEF0D0089667A /* todo_task_date_24@2x.png in Resources */,
+				E55344F130C59177007EC384 /* plugin_calendarDate_48@3x.png in Resources */,
 				E55E4BDA2F9336170068E032 /* calendar_25_24@2x.png in Resources */,
 				E5BB9ADE2D3BEF0D0089667A /* xmark_circle_fill_24@3x.png in Resources */,
 				E53ABEC53007C37600EB8632 /* myDay_remove_24@3x.png in Resources */,
@@ -18063,6 +18071,7 @@
 				E54E63412F5B1BFD00FCBCAE /* habit_menu_completeAll_24@3x.png in Resources */,
 				E5BEC284307B3E770050E01B /* upgrade_service_16@2x.png in Resources */,
 				E5FC73CE30BC5413001D16C9 /* plugin_empty_todo_list_32@3x.png in Resources */,
+				E55344F230C59177007EC384 /* plugin_calendarDate_48@2x.png in Resources */,
 				E55E4C042F9336170068E032 /* calendar_1_24@3x.png in Resources */,
 				E55E4BF62F9336170068E032 /* calendar_27_24@2x.png in Resources */,
 				E5A307AC30B99C2E00A279A8 /* sideMenu_focus_40@2x.png in Resources */,
@@ -18149,6 +18158,7 @@
 				E555493C2F75590100C9460D /* focus_timer_pomodoro_24@3x.png in Resources */,
 				E5D7D9852D43E35000EC877A /* focus_timer_stepMode_break_24@3x.png in Resources */,
 				E5E2771A2D3E099C004EC522 /* todo_list_option_group_24@2x.png in Resources */,
+				E55344ED30C59177007EC384 /* plugin_calendarTimeline_48@2x.png in Resources */,
 				E50D94F22D452DD700F57957 /* focus_record_timeline_paused_24@2x.png in Resources */,
 				E5146C9730305F54007A8BCB /* todo_task_step_convertToTask_24@2x.png in Resources */,
 				E55528212FB5C4BF0093DD7E /* todo_smartlist_trash_80@2x.png in Resources */,
@@ -18326,6 +18336,7 @@
 				E5BB9ADF2D3BEF0D0089667A /* moveToBottom_24@3x.png in Resources */,
 				E55E4BF02F9336170068E032 /* calendar_14_24@2x.png in Resources */,
 				E522FE2F3067B64100C6B581 /* todo_step_24@2x.png in Resources */,
+				E55344EC30C59177007EC384 /* plugin_calendarEventBar_48@2x.png in Resources */,
 				E5BB9AAA2D3BEF0D0089667A /* todo_task_checkbox_plus_20@2x.png in Resources */,
 				E55528402FB5D37C0093DD7E /* todo_tag_80@2x.png in Resources */,
 				E51350A0302B1A2E000E9871 /* calendar_24@2x.png in Resources */,
@@ -18342,7 +18353,6 @@
 				E549437D30B000BE006EC04B /* plugin_action_addNext_24@2x.png in Resources */,
 				E56B94602F8CD6D0001E488B /* todo_group_type_default_24@3x.png in Resources */,
 				E500DE572DB09D4500EAEAF7 /* todo_filter_indicator_tag_12@2x.png in Resources */,
-				E501E88430C2ADDD00C6379A /* plugin_calendarMonth_48@3x.png in Resources */,
 				E56B947E2F8CDB42001E488B /* todo_sort_order_descending_24@3x.png in Resources */,
 				E50D94F32D452DD700F57957 /* focus_record_timeline_paused_24@3x.png in Resources */,
 				E55CE3652D8BC4BB0083316E /* quadrant_circle_IV@3x.png in Resources */,
@@ -18419,6 +18429,7 @@
 				E55CE34C2D8BBFE50083316E /* quadrant_I_32@3x.png in Resources */,
 				E5A307BA30B99C2E00A279A8 /* sideMenu_countdown_40@3x.png in Resources */,
 				E5A307AE30B99C2E00A279A8 /* sideMenu_settings_40@3x.png in Resources */,
+				E55344F030C59177007EC384 /* plugin_calendarMonth_48@3x.png in Resources */,
 				E534800D2F604ACF00CFBF26 /* habit_status_completed_24@2x.png in Resources */,
 				E55E4BE42F9336170068E032 /* calendar_17_24@3x.png in Resources */,
 				E55E4BF52F9336170068E032 /* calendar_14_24@3x.png in Resources */,
@@ -18477,7 +18488,6 @@
 				E5BB9AE52D3BEF0D0089667A /* checkmark_12@2x.png in Resources */,
 				E55E4BDB2F9336170068E032 /* calendar_30_24@3x.png in Resources */,
 				E55CE3442D8BBE0E0083316E /* quadrant_layout_titlePosition_bottom_24@2x.png in Resources */,
-				E501E88830C2ADDD00C6379A /* plugin_calendarSchedule_48@3x.png in Resources */,
 				E55E4BC92F9336160068E032 /* calendar_25_24@3x.png in Resources */,
 				E52C000A30BD73FF0043E97E /* plugin_empty_goal_32@2x.png in Resources */,
 				E5320C262FCA878C001DFE98 /* search_24@2x.png in Resources */,
@@ -18487,6 +18497,7 @@
 				E55E78022D8ABB09005E3DED /* quadrant_option_showCompleted_24@3x.png in Resources */,
 				E5B926CE2D3F97F30065FA79 /* plus_32@2x.png in Resources */,
 				E5BB9A842D3BEF0D0089667A /* schedule_duration_24@2x.png in Resources */,
+				E55344EE30C59177007EC384 /* plugin_calendarEventList_48@2x.png in Resources */,
 				E54A06BD303EA549001FF4A1 /* triangle_left_12@3x.png in Resources */,
 				E5BB9AE92D3BEF0D0089667A /* copy_24@2x.png in Resources */,
 				E522FE343067BAB800C6B581 /* gantt_timeline_24@3x.png in Resources */,
@@ -18555,7 +18566,6 @@
 				E55A7B932D46361D000D224C /* chevron_upDown_16@3x.png in Resources */,
 				E55E4BFF2F9336170068E032 /* calendar_7_24@3x.png in Resources */,
 				E50D94E32D452DBF00F57957 /* checkmark_circle_fill_24@3x.png in Resources */,
-				E501E88530C2ADDD00C6379A /* plugin_calendarDate_48@3x.png in Resources */,
 				E5BB9AD92D3BEF0D0089667A /* xmark_24@2x.png in Resources */,
 				E5A307B030B99C2E00A279A8 /* sideMenu_24@2x.png in Resources */,
 				E5E276F72D3DF2F3004EC522 /* todo_list_add_24@2x.png in Resources */,
@@ -18565,7 +18575,6 @@
 				E53F32C52F699AC900B85B65 /* habit_report_failed_20@3x.png in Resources */,
 				E55E4BF72F9336170068E032 /* calendar_19_24@3x.png in Resources */,
 				E5259B0F30184EA600A6D253 /* myDay_repeat_24@3x.png in Resources */,
-				E501E88330C2ADDD00C6379A /* plugin_calendarEventBar_48@2x.png in Resources */,
 				E5E4D14B2D92AF2C00813B6C /* todo_filter_tag_36@2x.png in Resources */,
 				E53352992FF8C9CC00546986 /* calendar_week_24@2x.png in Resources */,
 				E5E58CEC307C780E00121283 /* memberBanner_crown_46@3x.png in Resources */,
@@ -18647,7 +18656,6 @@
 				E556BCD52F5D746400CA20D9 /* HabitRecordTypeCheckin@2x.png in Resources */,
 				E54A06BC303EA549001FF4A1 /* triangle_left_12@2x.png in Resources */,
 				E53ABEC43007C37600EB8632 /* myDay_add_24@2x.png in Resources */,
-				E501E88930C2ADDD00C6379A /* plugin_calendarSchedule_48@2x.png in Resources */,
 				E5E277062D3DF8E3004EC522 /* edit_24@2x.png in Resources */,
 				E5BB9AC12D3BEF0D0089667A /* todo_task_action_undone_24@2x.png in Resources */,
 				E5168BD12F545B400000A760 /* dateRange_background_end@2x.png in Resources */,
@@ -18665,7 +18673,6 @@
 				E515AD622D3CC04A00AA9AF2 /* chevron_down_24@3x.png in Resources */,
 				E56B94802F8CDB42001E488B /* todo_sort_type_creationDate_24@2x.png in Resources */,
 				E549437E30B000BE006EC04B /* plugin_action_addNext_24@3x.png in Resources */,
-				E501E88630C2ADDD00C6379A /* plugin_calendarDate_48@2x.png in Resources */,
 				E58D47942F911F0A00CF8C9E /* task_type_todo_24@3x.png in Resources */,
 				E5D7D9662D43DBE000EC877A /* focus_timer_stopwatch_32@2x.png in Resources */,
 				E56B945D2F8CD6D0001E488B /* todo_group_type_default_24@2x.png in Resources */,
@@ -18697,7 +18704,6 @@
 				E50CC61D3066B4C000D1BD3E /* countdown_type_24@3x.png in Resources */,
 				E5BB9A782D3BEF0D0089667A /* todo_home_setting_24@3x.png in Resources */,
 				E563F1D22FE8E97400DF86BB /* setting_hapticFeedback_32@2x.png in Resources */,
-				E501E88230C2ADDD00C6379A /* plugin_calendarEventBar_48@3x.png in Resources */,
 				E5E277072D3DF8E3004EC522 /* edit_24@3x.png in Resources */,
 				E54A06B5303DCF19001FF4A1 /* gantt_taskList_toggle_active_24@2x.png in Resources */,
 				E5BB9A9E2D3BEF0D0089667A /* todo_task_priority_fill_24@3x.png in Resources */,
@@ -18713,6 +18719,7 @@
 				E556BCD42F5D746400CA20D9 /* HabitRecordTypeCheckin@3x.png in Resources */,
 				E55A7B8C2D45FDC7000D224C /* bind_16@3x.png in Resources */,
 				E5B926D42D3FEF830065FA79 /* chevron_right_24@2x.png in Resources */,
+				E55344EB30C59177007EC384 /* plugin_calendarEventBar_48@3x.png in Resources */,
 				E55CE3472D8BBE0E0083316E /* quadrant_layout_titlePosition_top_24@2x.png in Resources */,
 				E518507A300F6DFD00112DFC /* todo_circle_completed_24@3x.png in Resources */,
 				E55A7B982D463779000D224C /* bell_badge_fill_80@3x.png in Resources */,
@@ -18833,6 +18840,7 @@
 				E55528312FB5C81E0093DD7E /* todo_smartlist_upcoming_80@3x.png in Resources */,
 				E53480092F604ACF00CFBF26 /* habit_status_completed_24@3x.png in Resources */,
 				E56B947D2F8CDB42001E488B /* todo_sort_order_descending_24@2x.png in Resources */,
+				E55344EF30C59177007EC384 /* plugin_calendarEventList_48@3x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

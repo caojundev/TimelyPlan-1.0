@@ -62,8 +62,8 @@ extension WSPluginType {
         }
     }
 
-    /// 日历日程模块的组件类型。
-    enum CalendarSchedule {
+    /// 日历时间线的组件类型。
+    enum CalendarTimeline {
 
         /// 日历·中·时间线：当前整点起 4 个小时的刻度与事项。
         static let mediumTimeline = make("calendarMediumTimeline", .medium)
@@ -73,6 +73,26 @@ extension WSPluginType {
 
         /// 日历·大·两天时间线：左侧今天，右侧明天的固定时间段。
         static let largeTimelineTwoDays = make("calendarLargeTimelineTwoDays", .large)
+
+        /// 时间线的全部类型，顺序即组件选择器的展示顺序
+        static let all: [WSPluginType] = [
+            mediumTimeline, largeTimeline, largeTimelineTwoDays,
+        ]
+
+        /// 时间线的全部组件配置
+        static let catalog: [WSPluginConfiguration] = [
+            .init(WSCalendarMediumTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
+            .init(WSCalendarLargeTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
+            .init(WSCalendarLargeTimelineTwoDaysPluginProvider(), title: "2-Day Timeline", subtitle: "Shows upcoming events for today and tomorrow"),
+        ]
+
+        private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
+            return WSPluginType(rawValue, module: .calendarTimeline, size: size)
+        }
+    }
+
+    /// 日历日程列表的组件类型。
+    enum CalendarEventList {
 
         /// 日历·小·最近事项：按天分组列出最近的事项，只展示时间。
         static let smallUpcoming = make("calendarSmallUpcoming", .small)
@@ -89,18 +109,14 @@ extension WSPluginType {
         /// 日历·大·今明两天：按今天、明天两列展示事项。
         static let largeTwoDays = make("calendarLargeTwoDays", .large)
 
-        /// 模块内全部类型，顺序即组件选择器的展示顺序
+        /// 日程列表的全部类型，顺序即组件选择器的展示顺序
         static let all: [WSPluginType] = [
-            mediumTimeline, largeTimeline, largeTimelineTwoDays,
             smallUpcoming, mediumUpcoming, largeUpcoming,
             mediumTwoDays, largeTwoDays,
         ]
 
-        /// 模块内全部组件配置
+        /// 日程列表的全部组件配置
         static let catalog: [WSPluginConfiguration] = [
-            .init(WSCalendarMediumTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
-            .init(WSCalendarLargeTimelineTodayPluginProvider(), title: "Timeline", subtitle: "Shows upcoming events"),
-            .init(WSCalendarLargeTimelineTwoDaysPluginProvider(), title: "2-Day Timeline", subtitle: "Shows upcoming events for today and tomorrow"),
             .init(WSCalendarSmallUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day"),
             .init(WSCalendarMediumUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day with their source"),
             .init(WSCalendarLargeUpcomingPluginProvider(), title: "Upcoming Events", subtitle: "Lists upcoming events grouped by day with their source"),
@@ -109,7 +125,7 @@ extension WSPluginType {
         ]
 
         private static func make(_ rawValue: String, _ size: WSPluginSize) -> WSPluginType {
-            return WSPluginType(rawValue, module: .calendarSchedule, size: size)
+            return WSPluginType(rawValue, module: .calendarEventList, size: size)
         }
     }
 

@@ -108,6 +108,12 @@ class WorkspaceRepository {
         return pluginManager.getPlugins(in: dashboard)
     }
     
+    /// 异步获取面板下的所有插件，按排序因子升序返回
+    static func fetchPlugins(in dashboard: WSDashboard,
+                             completion: @escaping ([WSPlugin]?) -> Void) {
+        pluginManager.fetchPlugins(in: dashboard, completion: completion)
+    }
+    
     // MARK: - 处理插件
     /// 创建插件
     /// - Parameter index: 插入位置。为 nil 时追加到末尾

@@ -389,4 +389,8 @@ extension WSDashboardViewController {
         /// 选择器展示后，新组件插入到点击空白的前一个组件之后
         insertPlugin(around: plugin, isNext: true)
     }
+
+    func dashboardViewDidTriggerRefresh(_ dashboardView: WSDashboardView) {
+        reloadPlugins()
+    }
 }

@@ -86,7 +86,7 @@ class WSPluginContentInteractor: NSObject, TPMidnightUpdatable {
     }
     
     /// 标记数据已过期并立即重新加载。外部数据变化时调用。
-    func setNeedsReload() {
+    func forceReload() {
         needsReload = true
         loadData()
     }
@@ -162,7 +162,7 @@ class WSPluginContentInteractor: NSObject, TPMidnightUpdatable {
         }
         
         dispatchToMain { [weak self] in
-            self?.setNeedsReload()
+            self?.forceReload()
         }
     }
     
@@ -174,7 +174,7 @@ class WSPluginContentInteractor: NSObject, TPMidnightUpdatable {
         }
         
         dispatchToMain { [weak self] in
-            self?.setNeedsReload()
+            self?.forceReload()
         }
     }
 }

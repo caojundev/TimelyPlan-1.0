@@ -24,6 +24,14 @@ class WorkspacePluginManager {
         return CDPlugin.getPlugins(in: dashboard)?.toWSPlugins ?? []
     }
     
+    /// 异步获取面板下的所有插件，按排序因子升序返回。收件箱面板返回未归属任何面板的插件
+    func fetchPlugins(in dashboard: WSDashboard,
+                      completion: @escaping ([WSPlugin]?) -> Void) {
+        CDPlugin.fetchPlugins(in: dashboard) { results in
+            completion(results?.toWSPlugins)
+        }
+    }
+    
     // MARK: - 处理插件
     /// 创建插件
     /// - Parameter index: 插入位置。为 nil 时追加到末尾

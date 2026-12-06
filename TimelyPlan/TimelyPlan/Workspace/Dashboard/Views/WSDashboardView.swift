@@ -26,6 +26,9 @@ protocol WSDashboardViewDelegate: AnyObject {
     
     /// 点击了指定插件之后的空白占位区域
     func dashboardView(_ dashboardView: WSDashboardView, didSelectGapAfter plugin: WSPlugin)
+
+    /// 下拉刷新。由外部重新读取数据并在完成后调用 `endRefreshing()`
+    func dashboardViewDidTriggerRefresh(_ dashboardView: WSDashboardView)
 }
 
 extension WSDashboardViewDelegate {
@@ -50,6 +53,10 @@ extension WSDashboardViewDelegate {
     
     func dashboardView(_ dashboardView: WSDashboardView, didSelectGapAfter plugin: WSPlugin) {
         
+    }
+
+    func dashboardViewDidTriggerRefresh(_ dashboardView: WSDashboardView) {
+
     }
 }
 
@@ -148,6 +155,8 @@ class WSDashboardView: UIView,
         collectionViewLayout.gapDecorationTapHandler = { [weak self] indexPath in
             self?.handleGapDecorationTap(after: indexPath)
         }
+
+        addRefreshControl()
     }
     
     private func setupReorder() {
@@ -175,13 +184,41 @@ class WSDashboardView: UIView,
         refreshControl?.endRefreshing()
     }
     
+    /// 设置下拉刷新的可用状态。禁用时直接摘除刷新控件，编辑模式下下拉不再出现刷新指示器
+    private func setRefreshControlEnabled(_ isEnabled: Bool) {
+        guard let refreshControl = refreshControl else {
+            return
+        }
+        
+        if isEnabled {
+            guard collectionView.refreshControl !== refreshControl else {
+                return
+            }
+            
+            collectionView.refreshControl = refreshControl
+        } else {
+            refreshControl.endRefreshing()
+            guard collectionView.refreshControl === refreshControl else {
+                return
+            }
+            
+            collectionView.refreshControl = nil
+        }
+    }
+    
     @objc private func handleRefresh(_ sender: UIRefreshControl) {
         handleRefresh()
     }
     
     /// 处理下拉刷新
     func handleRefresh() {
+        /// 编辑模式下不刷新，避免与拖动排序、选中操作冲突
+        guard !isEditing else {
+            endRefreshing()
+            return
+        }
 
+        delegate?.dashboardViewDidTriggerRefresh(self)
     }
     
     override func layoutSubviews() {
@@ -214,12 +251,14 @@ class WSDashboardView: UIView,
     
     /// 重新加载数据
     func reloadData() {
+        refreshControl?.endRefreshing()
         updatePlaceholderView()
         adapter.reloadData()
     }
     
     func reloadDataIfNeeded() {
         if adapter.needsReload {
+            refreshControl?.endRefreshing()
             reloadData()
         }
     }
@@ -227,6 +266,7 @@ class WSDashboardView: UIView,
     /// 更新列表
     /// - Parameter completion: 更新动画结束回调，参数表示是否正常完成
     func performUpdate(completion: ((Bool) -> Void)? = nil) {
+        refreshControl?.endRefreshing()
         updatePlaceholderView()
         adapter.performUpdate(completion: completion)
     }
@@ -253,13 +293,13 @@ class WSDashboardView: UIView,
         }
         
         self.isEditing = isEditing
+        /// 编辑模式下摘除下拉刷新控件，下拉不再出现刷新指示器
+        setRefreshControlEnabled(!isEditing)
         /// 同步单元格编辑状态，编辑模式下内容视图不响应手势
         collectionView.visibleCells.forEach {
             ($0 as? WSPluginCell)?.isEditing = isEditing
         }
-        /// 仅在编辑模式下开启拖动排序
-//        reorder?.isEnabled = isEditing
-        
+ 
         /// 退出编辑模式时清空选择并兜底恢复空白占位视图
         if !isEditing {
             clearSelection()

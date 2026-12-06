@@ -21,6 +21,9 @@ class WSDashboardInteractor {
     /// 是否需要重新获取插件
     private var needsReload = true
     
+    /// 请求管理，用于丢弃过期请求的结果
+    private let requestManager = TPRequestManager()
+    
     /// 占位视图
     private(set) var placeholderProvider = TPLoadableListPlaceholderProvider()
     
@@ -62,15 +65,39 @@ class WSDashboardInteractor {
     /// 重新加载插件
     func loadPlugins() {
         loadingState = .loading
-        plugins = WorkspaceRepository.getPlugins(in: dashboard)
-        needsReload = false
-        loadingState = .loaded
-        didChangePlugins?()
+        let requestID = requestManager.executeRequest()
+        
+        WorkspaceRepository.fetchPlugins(in: dashboard) { [weak self] plugins in
+            self?.handleLoadedPlugins(plugins, requestID: requestID)
+        }
     }
     
     /// 标记插件已过期，下次加载时重新获取
     func setNeedsReload() {
         needsReload = true
+    }
+    
+    // MARK: - 数据回调
+    private func handleLoadedPlugins(_ plugins: [WSPlugin]?, requestID: UUID) {
+        dispatchToMain { [weak self] in
+            /// 等待期间又发起了新的请求，丢弃当前结果
+            guard let self = self, self.requestManager.shouldProceed(with: requestID) else {
+                return
+            }
+            
+            self.needsReload = false
+            self.plugins = plugins
+            self.loadingState = .loaded
+            self.didChangePlugins?()
+        }
+    }
+    
+    private func dispatchToMain(_ block: @escaping () -> Void) {
+        if Thread.isMainThread {
+            block()
+        } else {
+            DispatchQueue.main.async(execute: block)
+        }
     }
     
     // MARK: - 处理插件

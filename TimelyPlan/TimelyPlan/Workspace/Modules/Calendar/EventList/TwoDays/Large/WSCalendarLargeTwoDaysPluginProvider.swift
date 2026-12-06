@@ -14,7 +14,7 @@ import UIKit
 class WSCalendarLargeTwoDaysPluginProvider: WSCalendarTwoDaysPluginProvider {
 
     init() {
-        super.init(type: .CalendarSchedule.largeTwoDays,
+        super.init(type: .CalendarEventList.largeTwoDays,
                    itemCount: WSCalendarTwoDaysLayout.largeRowCount)
     }
 }
