@@ -97,7 +97,7 @@ class WSCalendarEventRowView: WSRowView {
         static let titleFont = UIFont.systemFont(ofSize: 14.0, weight: .semibold)
 
         /// 时间字号
-        static let subtitleFont = UIFont.systemFont(ofSize: 12.0)
+        static let subtitleFont = UIFont.systemFont(ofSize: 11.0)
 
         /// 名称与时间的间距
         static let subtitleTopMargin: CGFloat = 2.0

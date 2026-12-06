@@ -11,7 +11,8 @@ import UIKit
 /// 日历组件通用的事项列表视图。
 ///
 /// 按天分 section：每个 section 一个日期头视图，其下排布当天的事项行；
-/// 可用高度不足时截断，并紧接在最后一行之后用「更多 x 个」提示被截断 section 剩余的事项。
+/// 按天依次完整展示，某天放不下时才在该天最后一行之后（空间不足时让出该行）用
+/// 「更多 x 个」提示这一天剩余的事项，已完整展示的日期不受后面还有日期的影响。
 /// 子类只需提供分组数、行数、视图工厂与数据绑定；数据变化后调用 `reloadData()`
 /// （覆写 `update(with:)` 时调用 `super` 即可）。
 /// 布局结果按 `layoutFrame()` 缓存，只有布局区域变化或 `reloadData()` 才重新排布。
@@ -49,13 +50,13 @@ class WSCalendarEventListView: WSPluginContentView {
     var headerRowSpacing: CGFloat = 4.0 { didSet { reloadData() } }
 
     /// 事项行高度
-    var rowHeight: CGFloat = 28.0 { didSet { reloadData() } }
+    var rowHeight: CGFloat = 36.0 { didSet { reloadData() } }
 
     /// 事项行间距
-    var rowSpacing: CGFloat = 2.0 { didSet { reloadData() } }
+    var rowSpacing: CGFloat = 0.0 { didSet { reloadData() } }
 
     /// 相邻两天的间距
-    var sectionSpacing: CGFloat = 8.0 { didSet { reloadData() } }
+    var sectionSpacing: CGFloat = 4.0 { didSet { reloadData() } }
 
     /// 「更多」入口高度
     var moreEntryHeight: CGFloat = 18.0 { didSet { reloadData() } }
@@ -224,7 +225,8 @@ class WSCalendarEventListView: WSPluginContentView {
         return header + headerSpacing + CGFloat(rows) * row + CGFloat(rows - 1) * max(rowSpacing, 0.0)
     }
 
-    /// 先算出完整高度，超出时为「更多」入口预留位置，再一次遍历生成所有可见视图的坐标
+    /// 按可用高度自上而下依次排布各天。只有某天放不下时才为「更多」入口腾位置：
+    /// 已完整展示的日期不会被后面还有的日期挤掉最后一行，因此不会凭空出现「更多」。
     private func makeLayout(in frame: CGRect) -> Layout {
         var result = Layout(frame: frame)
         let sections = contentSections()
@@ -232,12 +234,12 @@ class WSCalendarEventListView: WSPluginContentView {
             return result
         }
 
-        let requiredHeight = sections.reduce(0.0) { $0 + sectionHeight(forRows: $1.rows) }
-            + CGFloat(sections.count - 1) * max(sectionSpacing, 0.0)
-        let showsMore = requiredHeight > frame.height + 0.001
-        let moreHeight = min(max(moreEntryHeight, 0.0), frame.height)
-        let bottom = frame.maxY - (showsMore ? moreHeight : 0.0)
         let epsilon: CGFloat = 0.001
+        let headerSize = max(sectionHeaderHeight, 0.0)
+        let firstRowSpacing = headerSize > 0.0 ? max(headerRowSpacing, 0.0) : 0.0
+        let rowSize = max(rowHeight, 0.0)
+        let rowSpacing = max(self.rowSpacing, 0.0)
+        let moreHeight = min(max(moreEntryHeight, 0.0), frame.height)
 
         var y = frame.minY
         for (index, item) in sections.enumerated() {
@@ -245,11 +247,15 @@ class WSCalendarEventListView: WSPluginContentView {
                 y += max(sectionSpacing, 0.0)
             }
 
-            let header = max(sectionHeaderHeight, 0.0)
-            if header > 0.0 {
-                guard y + header <= bottom + epsilon else {
-                    setMore(&result, section: item.section, hiddenRows: item.rows,
-                            frame: frame, moreHeight: moreHeight, top: y)
+            /// 日期头放不下时直接结束：不再展示后面的日期，也不出现「更多」
+            if headerSize > 0.0 {
+                guard y + headerSize <= frame.maxY + epsilon else {
+                    /// 什么都放不下时至少要给出「更多」入口，避免只显示空白提示
+                    if result.isEmpty, y + moreHeight <= frame.maxY + epsilon {
+                        _ = placeMore(&result, section: item.section, hiddenRowCount: item.rows,
+                                      frame: frame, top: y, height: moreHeight)
+                    }
+
                     return result
                 }
 
@@ -257,55 +263,76 @@ class WSCalendarEventListView: WSPluginContentView {
                                                    frame: CGRect(x: frame.minX,
                                                                  y: y,
                                                                  width: frame.width,
-                                                                 height: header)))
-                y += header
+                                                                 height: headerSize)))
+                y += headerSize
             }
 
-            let firstRowSpacing = header > 0.0 ? max(headerRowSpacing, 0.0) : 0.0
-            var visibleRows = 0
-            while visibleRows < item.rows {
-                let top = y + (visibleRows == 0 ? firstRowSpacing : max(rowSpacing, 0.0))
-                let row = max(rowHeight, 0.0)
-                guard top + row <= bottom + epsilon else {
+            var visibleRows: [RowLayout] = []
+            while visibleRows.count < item.rows {
+                let top = y + (visibleRows.isEmpty ? firstRowSpacing : rowSpacing)
+                guard top + rowSize <= frame.maxY + epsilon else {
                     break
                 }
 
-                result.rows.append(RowLayout(indexPath: IndexPath(row: visibleRows, section: item.section),
+                visibleRows.append(RowLayout(indexPath: IndexPath(row: visibleRows.count, section: item.section),
                                              frame: CGRect(x: frame.minX, y: top,
-                                                           width: frame.width, height: row)))
-                y = top + row
-                visibleRows += 1
+                                                           width: frame.width, height: rowSize)))
+                y = top + rowSize
             }
 
-            if visibleRows < item.rows {
-                /// 紧接在最后一行（或首行位置）之后
-                let moreSpacing = visibleRows == 0 ? firstRowSpacing : max(rowSpacing, 0.0)
-                setMore(&result, section: item.section, hiddenRows: item.rows - visibleRows,
-                        frame: frame, moreHeight: moreHeight, top: y + moreSpacing)
-                return result
+            /// 当天事项全部放得下，继续排下一天
+            if visibleRows.count >= item.rows {
+                result.rows.append(contentsOf: visibleRows)
+                continue
             }
+
+            /// 当天放不下：入口紧接在最后一行（或首行位置）之后，空间不够时让出当天最后一行给入口占位
+            let showsMore = moreHeight > 0.0
+                && moreItemCount(in: item.section, hiddenRowCount: item.rows - visibleRows.count) > 0
+            var moreTop = visibleRows.isEmpty ? y + firstRowSpacing : y + rowSpacing
+            if showsMore {
+                while moreTop + moreHeight > frame.maxY + epsilon, !visibleRows.isEmpty {
+                    moreTop = visibleRows.removeLast().frame.minY
+                }
+            }
+
+            let morePlaced = showsMore && placeMore(&result,
+                                                    section: item.section,
+                                                    hiddenRowCount: item.rows - visibleRows.count,
+                                                    frame: frame,
+                                                    top: moreTop,
+                                                    height: moreHeight)
+            result.rows.append(contentsOf: visibleRows)
+
+            /// 入口都放不下时不留只有日期头的空 section
+            if !morePlaced, visibleRows.isEmpty {
+                result.headers.removeAll { $0.section == item.section }
+            }
+
+            return result
         }
 
         return result
     }
 
-    private func setMore(_ layout: inout Layout, section: Int, hiddenRows: Int,
-                         frame: CGRect, moreHeight: CGFloat, top: CGFloat) {
-        let count = moreItemCount(in: section, hiddenRowCount: hiddenRows)
-        guard count > 0 else {
-            return
+    /// 记录「更多」入口。放不下或被关闭时返回 false，由调用方决定是否保留当天内容
+    private func placeMore(_ layout: inout Layout, section: Int, hiddenRowCount: Int,
+                           frame: CGRect, top: CGFloat, height: CGFloat) -> Bool {
+        let count = moreItemCount(in: section, hiddenRowCount: hiddenRowCount)
+        guard count > 0, height > 0.0,
+              top >= frame.minY - 0.001,
+              top + height <= frame.maxY + 0.001 else {
+            return false
         }
 
         layout.moreSection = section
         layout.moreCount = count
         let leading = min(max(moreLeadingInset, 0.0), frame.width)
-        /// 入口紧接在最后一行之后，剩余空间不足时贴底，避免超出布局区域
-        let bottom = max(frame.maxY - moreHeight, frame.minY)
-        let moreTop = min(max(top, frame.minY), bottom)
         layout.moreFrame = CGRect(x: frame.minX + leading,
-                                  y: moreTop,
+                                  y: top,
                                   width: max(frame.width - leading, 0.0),
-                                  height: moreHeight)
+                                  height: height)
+        return true
     }
 
     // MARK: - 视图
@@ -343,6 +370,8 @@ class WSCalendarEventListView: WSPluginContentView {
         if let moreFrame = layout.moreFrame {
             moreLabel.frame = moreFrame
             moreLabel.text = String(format: resGetString("More %ld"), layout.moreCount)
+            /// 入口紧跟在事项行之后，需保持在行视图之上才能点击
+            bringSubviewToFront(moreLabel)
         }
     }
 

@@ -112,13 +112,13 @@ class WSCalendarUpcomingContentView: WSCalendarEventListView {
 
     /// 日期头文案：今天与明天用相对日期，其余展示月日与星期
     private func headerText(for date: Date) -> String {
-        if date.isToday {
-            return resGetString("Today")
-        }
+        // if date.isToday {
+        //     return resGetString("Today")
+        // }
 
-        if date.isTomorrow {
-            return resGetString("Tomorrow")
-        }
+        // if date.isTomorrow {
+        //     return resGetString("Tomorrow")
+        // }
 
         return date.monthDayShortWeekdaySymbolString
     }

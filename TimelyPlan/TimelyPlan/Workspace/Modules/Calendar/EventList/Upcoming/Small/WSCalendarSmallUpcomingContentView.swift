@@ -24,13 +24,13 @@ class WSCalendarSmallUpcomingContentView: WSCalendarUpcomingContentView {
         static let headerRowSpacing: CGFloat = 4.0
 
         /// 事项行高度，容纳名称与时间两行
-        static let rowHeight: CGFloat = 36.0
+        static let rowHeight: CGFloat = 38.0
 
         /// 事项行间距
-        static let rowSpacing: CGFloat = 2.0
+        static let rowSpacing: CGFloat = 0.0
 
         /// 相邻两天的间距
-        static let sectionSpacing: CGFloat = 6.0
+        static let sectionSpacing: CGFloat = 4.0
 
         /// 「更多」入口高度
         static let moreEntryHeight: CGFloat = 16.0
