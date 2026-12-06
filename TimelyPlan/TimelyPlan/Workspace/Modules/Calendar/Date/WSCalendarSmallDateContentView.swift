@@ -10,8 +10,9 @@ import UIKit
 
 /// 两款日期组件共用的配色
 enum WSCalendarSmallDateAppearance {
-    /// 组件底色：浅色为白卡片，深色为近黑卡片
-    static let backColor = Color(light: 0xFFFFFF, dark: 0x17171A)
+    
+    /// 组件底色
+    static let backColor = UIColor.secondarySystemGroupedBackground
 
     /// 主要文字：与底色形成对比
     static let textColor = Color(light: 0x17171A, dark: 0xFFFFFF)

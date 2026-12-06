@@ -179,7 +179,19 @@ class GoalTaskListView: UIView,
     
     override func layoutSubviews() {
         super.layoutSubviews()
+        
+        /// 宽度变化会改变单元格尺寸（iPad 分屏 / 旋转 / 窗口尺寸变化），
+        /// 必须让列表重新计算并刷新可见单元格，否则会沿用旧宽度导致内容错乱
+        let widthDidChange = abs(collectionView.frame.width - bounds.width) > 0.5
         collectionView.frame = bounds
+        
+        guard widthDidChange else {
+            return
+        }
+        
+        /// 清空按旧宽度计算出来的布局缓存
+        layoutManager.removeAllLayouts()
+        collectionViewLayout.invalidateLayout()
     }
     
     // MARK: - Public Methods

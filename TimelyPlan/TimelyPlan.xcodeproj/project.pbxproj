@@ -8071,7 +8071,7 @@
 				E5AC725D30A01B7F004042F8 /* Month */,
 				E5AC724730A00E48004042F8 /* TwoDays */,
 				E5AC723F309F3FC5004042F8 /* Upcoming */,
-				E5AC7240309F4050004042F8 /* Today */,
+				E5AC7240309F4050004042F8 /* Date */,
 			);
 			path = Calendar;
 			sourceTree = "<group>";
@@ -12094,6 +12094,7 @@
 				E5A50C8D30A357AB009B24D2 /* Text */,
 				E5097C2030A413750080ECCF /* Separator */,
 				E52628623097711300B87016 /* Todo */,
+				E52628633097711A00B87016 /* Calendar */,
 				E5F7E6353098208300C72E55 /* MyDay */,
 				E5E5380130946DF00096EBAC /* Quadrant */,
 				E584C7E8308C459A00A38690 /* Focus */,
@@ -12101,7 +12102,6 @@
 				E5C0AEAA30933D3B00E487FC /* Gantt */,
 				E5BBCAD030919CF700E35B41 /* Goal */,
 				E537BC7C308B4B5800C308E3 /* Countdown */,
-				E52628633097711A00B87016 /* Calendar */,
 				E5F002AB308F089100D70600 /* Habit */,
 			);
 			path = Modules;
@@ -12143,17 +12143,17 @@
 			path = Upcoming;
 			sourceTree = "<group>";
 		};
-		E5AC7240309F4050004042F8 /* Today */ = {
+		E5AC7240309F4050004042F8 /* Date */ = {
 			isa = PBXGroup;
 			children = (
 				E5C41D0000000000000000A2 /* WSCalendarTodayDateDataItem.swift */,
 				E5C41D0000000000000000A3 /* WSCalendarTodayDateContentInteractor.swift */,
 				E5C41D0000000000000000A4 /* WSCalendarSmallDateContentView.swift */,
-				E5C41D0000000000000000C2 /* ClassicDate */,
-				E5C41D0000000000000000C3 /* MinimalDate */,
+				E5C41D0000000000000000C2 /* Classic */,
+				E5C41D0000000000000000C3 /* Minimal */,
 				E5AC7244309F730B004042F8 /* Count */,
 			);
-			path = Today;
+			path = Date;
 			sourceTree = "<group>";
 		};
 		E5AC7241309F40C3004042F8 /* Small */ = {
@@ -14839,22 +14839,22 @@
 			path = change;
 			sourceTree = "<group>";
 		};
-		E5C41D0000000000000000C2 /* ClassicDate */ = {
+		E5C41D0000000000000000C2 /* Classic */ = {
 			isa = PBXGroup;
 			children = (
 				E5C41D0000000000000000A5 /* WSCalendarSmallClassicDatePluginProvider.swift */,
 				E5C41D0000000000000000A6 /* WSCalendarSmallClassicDateContentView.swift */,
 			);
-			path = ClassicDate;
+			path = Classic;
 			sourceTree = "<group>";
 		};
-		E5C41D0000000000000000C3 /* MinimalDate */ = {
+		E5C41D0000000000000000C3 /* Minimal */ = {
 			isa = PBXGroup;
 			children = (
 				E5C41D0000000000000000A7 /* WSCalendarSmallMinimalDatePluginProvider.swift */,
 				E5C41D0000000000000000A8 /* WSCalendarSmallMinimalDateContentView.swift */,
 			);
-			path = MinimalDate;
+			path = Minimal;
 			sourceTree = "<group>";
 		};
 		E5C74359308DA10000D396A3 /* Row */ = {
