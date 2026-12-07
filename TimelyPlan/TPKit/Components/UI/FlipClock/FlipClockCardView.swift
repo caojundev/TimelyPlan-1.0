@@ -14,8 +14,7 @@ class FlipClockCardView: UIView {
     
     /// 文本字体
     var font: UIFont? = .robotoMonoBoldFont(size: 300.0)
-//        .barlowCondensedFont(size: 300.0)
-    
+
     /// 文本颜色
     var textColor: UIColor = Color(0xFFFFFF, 0.8)
     
@@ -41,7 +40,7 @@ class FlipClockCardView: UIView {
     var contentPadding: UIEdgeInsets = .zero
     
     /// 当前文本
-    private var text: String?
+    private var text: String? = "00"
     
     /// 内容视图
     private let contentView = UIView()
@@ -62,6 +61,7 @@ class FlipClockCardView: UIView {
         self.addSubview(self.separator)
         self.contentView.clipsToBounds = false
         for cardView in elementViews {
+            cardView.text = text
             contentView.addSubview(cardView)
         }
     }
@@ -105,7 +105,10 @@ class FlipClockCardView: UIView {
         guard self.text != text else {
             return
         }
-        
+
+        /// 记录当前文本，文本未变化时不再触发翻页
+        self.text = text
+
         if !animated {
             elementViews.last?.text = text
             return

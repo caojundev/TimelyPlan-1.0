@@ -99,11 +99,7 @@ class WSFlipClockSmallDateContentView: WSPluginContentView {
         guard contentFrame.width > 0.0, contentFrame.height > 0.0 else {
             return
         }
-
-        if currentDate == nil {
-            refreshDate(Date(), animated: false)
-        }
-
+        
         let unit = min(contentFrame.width, contentFrame.height)
         applyFontsIfNeeded(for: unit)
 
@@ -163,7 +159,8 @@ class WSFlipClockSmallDateContentView: WSPluginContentView {
     // MARK: - 渲染
     override func update(with dataItem: WSPluginDataItem?) {
         super.update(with: dataItem)
-        refreshDate(.now, animated: true)
+        /// 首次展示直接落到最终画面，避免从空白卡片翻页；日期变化时才做翻页动画
+        refreshDate(.now, animated: currentDate != nil)
     }
 
     // MARK: - 日期

@@ -185,6 +185,7 @@
 
 /// 翻页时钟组件
 "Shows today's date with flip cards" = "以翻页卡片展示今日日期";
+"Shows the current time with flip cards" = "以翻页卡片展示当前时间";
 
 ///**************************侧边栏**************************///
 "My Day" = "我的一天";

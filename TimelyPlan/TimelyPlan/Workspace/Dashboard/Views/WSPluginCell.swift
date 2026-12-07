@@ -101,6 +101,17 @@ class WSPluginCell: UICollectionViewCell {
         updateAppearance()
     }
     
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+
+        /// 移出屏幕（离开窗口）时停止刷新，回到屏幕内时恢复
+        if window == nil {
+            interactor?.stopUpdating()
+        } else {
+            interactor?.startUpdating()
+        }
+    }
+
     override func prepareForReuse() {
         super.prepareForReuse()
         resetPluginContent()
@@ -176,6 +187,8 @@ class WSPluginCell: UICollectionViewCell {
         showLoadingPlaceholderView()
         setupInteractor()
         interactor?.loadData()
+        /// 通知交互器开启随展示状态生效的资源。重复调用由交互器自行忽略
+        interactor?.startUpdating()
         updateAppearance()
     }
     
