@@ -734,6 +734,11 @@
 		E537BCAD308B4B5900C308E3 /* WSCountdownMediumEventsGridPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537BC8E308B4B5800C308E3 /* WSCountdownMediumEventsGridPluginProvider.swift */; };
 		E537BCAE308B4B5900C308E3 /* WSCountdownSmallSelectedPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537BC91308B4B5800C308E3 /* WSCountdownSmallSelectedPluginProvider.swift */; };
 		E537BCAF308B4B5900C308E3 /* WSCountdownSmallCardContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537BC92308B4B5800C308E3 /* WSCountdownSmallCardContentView.swift */; };
+		E5D1F1E430C66A3A009E8A0C /* WSFlipClockPluginTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1DF30C66A24009E8A0C /* WSFlipClockPluginTypes.swift */; };
+		E5D1F1E530C66A3A009E8A0C /* WSFlipClockDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E030C66A24009E8A0C /* WSFlipClockDataItem.swift */; };
+		E5D1F1E630C66A3A009E8A0C /* WSFlipClockSmallDatePluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E130C66A24009E8A0C /* WSFlipClockSmallDatePluginProvider.swift */; };
+		E5D1F1E730C66A3A009E8A0C /* WSFlipClockSmallDateContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */; };
+		E5D1F1E830C66A3A009E8A0C /* WSFlipClockSmallDateContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */; };
 		E537BCB1308B4B5900C308E3 /* WSCountdownSmallSelectedConfigViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537BC94308B4B5800C308E3 /* WSCountdownSmallSelectedConfigViewController.swift */; };
 		E537BCB3308B4B5900C308E3 /* WSCountdownSmallEventsPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537BC97308B4B5800C308E3 /* WSCountdownSmallEventsPluginProvider.swift */; };
 		E537BCB4308B4B5900C308E3 /* WSCountdownEventsConfigViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E537BC99308B4B5800C308E3 /* WSCountdownEventsConfigViewController.swift */; };
@@ -2532,6 +2537,8 @@
 		E5D0FF890000000000000000 /* WSTodoSmartListLargeTasksListPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0FF090000000000000000 /* WSTodoSmartListLargeTasksListPluginProvider.swift */; };
 		E5D0FF8A0000000000000000 /* WSTodoSmartListLargeTasksGridPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0FF0A0000000000000000 /* WSTodoSmartListLargeTasksGridPluginProvider.swift */; };
 		E5D1F1DC30C64927009E8A0C /* WSCalendarEventHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1DB30C64927009E8A0C /* WSCalendarEventHeaderView.swift */; };
+		E5D1F1E130C66C03009E8A0C /* plugin_flipClock_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D1F1DF30C66C02009E8A0C /* plugin_flipClock_48@2x.png */; };
+		E5D1F1E230C66C03009E8A0C /* plugin_flipClock_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D1F1E030C66C03009E8A0C /* plugin_flipClock_48@3x.png */; };
 		E5D3D4DC2DDC68C700E58EFA /* CalendarPageAutoScroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */; };
 		E5D7D7DA2D43923800EC877A /* FocusStatsDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */; };
 		E5D7D7DB2D43923800EC877A /* FocusStatsDayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */; };
@@ -3911,6 +3918,11 @@
 		E537BC80308B4B5800C308E3 /* WSCountdownLargeEventsListPluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSCountdownLargeEventsListPluginProvider.swift; sourceTree = "<group>"; };
 		E537BC82308B4B5800C308E3 /* WSCountdownLargeEventsGridPluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSCountdownLargeEventsGridPluginProvider.swift; sourceTree = "<group>"; };
 		E537BC84308B4B5800C308E3 /* WSCountdownDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSCountdownDataItem.swift; sourceTree = "<group>"; };
+		E5D1F1DF30C66A24009E8A0C /* WSFlipClockPluginTypes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockPluginTypes.swift; sourceTree = "<group>"; };
+		E5D1F1E030C66A24009E8A0C /* WSFlipClockDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockDataItem.swift; sourceTree = "<group>"; };
+		E5D1F1E130C66A24009E8A0C /* WSFlipClockSmallDatePluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDatePluginProvider.swift; sourceTree = "<group>"; };
+		E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDateContentInteractor.swift; sourceTree = "<group>"; };
+		E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDateContentView.swift; sourceTree = "<group>"; };
 		E537BC87308B4B5800C308E3 /* WSCountdownMediumEventsColumnsPluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSCountdownMediumEventsColumnsPluginProvider.swift; sourceTree = "<group>"; };
 		E537BC8A308B4B5800C308E3 /* WSCountdownMediumEventsListPluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSCountdownMediumEventsListPluginProvider.swift; sourceTree = "<group>"; };
 		E537BC8E308B4B5800C308E3 /* WSCountdownMediumEventsGridPluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSCountdownMediumEventsGridPluginProvider.swift; sourceTree = "<group>"; };
@@ -5731,6 +5743,8 @@
 		E5D0FF090000000000000000 /* WSTodoSmartListLargeTasksListPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTodoSmartListLargeTasksListPluginProvider.swift; sourceTree = "<group>"; };
 		E5D0FF0A0000000000000000 /* WSTodoSmartListLargeTasksGridPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTodoSmartListLargeTasksGridPluginProvider.swift; sourceTree = "<group>"; };
 		E5D1F1DB30C64927009E8A0C /* WSCalendarEventHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarEventHeaderView.swift; sourceTree = "<group>"; };
+		E5D1F1DF30C66C02009E8A0C /* plugin_flipClock_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_flipClock_48@2x.png"; sourceTree = "<group>"; };
+		E5D1F1E030C66C03009E8A0C /* plugin_flipClock_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_flipClock_48@3x.png"; sourceTree = "<group>"; };
 		E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPageAutoScroller.swift; sourceTree = "<group>"; };
 		E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDataItem.swift; sourceTree = "<group>"; };
 		E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDayInfo.swift; sourceTree = "<group>"; };
@@ -12105,6 +12119,7 @@
 			isa = PBXGroup;
 			children = (
 				E5A6259F3089B3CD003EB8BC /* WSPluginType.swift */,
+				E5D1F1DD30C66A11009E8A0C /* FlipClock */,
 				E539C86F308CAE6C0077FE8A /* UIComponents */,
 				E5A50C8D30A357AB009B24D2 /* Text */,
 				E5097C2030A413750080ECCF /* Separator */,
@@ -15672,6 +15687,26 @@
 			path = Large;
 			sourceTree = "<group>";
 		};
+		E5D1F1DD30C66A11009E8A0C /* FlipClock */ = {
+			isa = PBXGroup;
+			children = (
+				E5D1F1DF30C66A24009E8A0C /* WSFlipClockPluginTypes.swift */,
+				E5D1F1E030C66A24009E8A0C /* WSFlipClockDataItem.swift */,
+				E5D1F1DE30C66A1B009E8A0C /* SmallDate */,
+			);
+			path = FlipClock;
+			sourceTree = "<group>";
+		};
+		E5D1F1DE30C66A1B009E8A0C /* SmallDate */ = {
+			isa = PBXGroup;
+			children = (
+				E5D1F1E130C66A24009E8A0C /* WSFlipClockSmallDatePluginProvider.swift */,
+				E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */,
+				E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */,
+			);
+			path = SmallDate;
+			sourceTree = "<group>";
+		};
 		E5D3D4DA2DDC689C00E58EFA /* DragDropManager */ = {
 			isa = PBXGroup;
 			children = (
@@ -17676,7 +17711,6 @@
 				E5FEC60130AC10D800138DBF /* plugin_action_48@3x.png */,
 				E5FEC60730AC3C4C00138DBF /* plugin_myDay_48@2x.png */,
 				E5FEC60830AC3C4D00138DBF /* plugin_myDay_48@3x.png */,
-				E5FEC61C30AC4B3600138DBF /* plugin_timeline_48@3x.png */,
 				E5FEC60C30AC3EEA00138DBF /* plugin_calendar_48@2x.png */,
 				E5FEC60B30AC3EE900138DBF /* plugin_calendar_48@3x.png */,
 				E5FEC61030AC472200138DBF /* plugin_quadrants_48@2x.png */,
@@ -17690,6 +17724,9 @@
 				E5FEC61A30AC4B3500138DBF /* plugin_habit_48@2x.png */,
 				E5FEC61430AC4B3200138DBF /* plugin_habit_48@3x.png */,
 				E5FEC61630AC4B3300138DBF /* plugin_timeline_48@2x.png */,
+				E5FEC61C30AC4B3600138DBF /* plugin_timeline_48@3x.png */,
+				E5D1F1DF30C66C02009E8A0C /* plugin_flipClock_48@2x.png */,
+				E5D1F1E030C66C03009E8A0C /* plugin_flipClock_48@3x.png */,
 			);
 			path = plugin;
 			sourceTree = "<group>";
@@ -18006,6 +18043,7 @@
 				E55528362FB5CB2C0093DD7E /* todo_smartlist_tomorrow_80@2x.png in Resources */,
 				E5E276EF2D3DF0B4004EC522 /* todo_list_inbox_24@3x.png in Resources */,
 				E5BB9AA82D3BEF0D0089667A /* todo_task_note_24@3x.png in Resources */,
+				E5D1F1E230C66C03009E8A0C /* plugin_flipClock_48@3x.png in Resources */,
 				E555493E2F75590100C9460D /* focus_timer_stopwatch_24@3x.png in Resources */,
 				E5BB9ADC2D3BEF0D0089667A /* xmark_16@3x.png in Resources */,
 				E5A307AD30B99C2E00A279A8 /* sideMenu_goal_40@2x.png in Resources */,
@@ -18817,6 +18855,7 @@
 				E5BB9AE72D3BEF0D0089667A /* trash_24@3x.png in Resources */,
 				E500DE592DB09D4500EAEAF7 /* todo_filter_indicator_myDay_12@2x.png in Resources */,
 				E55549502F7629CA00C9460D /* focus_timer_bind_stopwatch_32@3x.png in Resources */,
+				E5D1F1E130C66C03009E8A0C /* plugin_flipClock_48@2x.png in Resources */,
 				E58D47982F91C4B100CF8C9E /* todo_task_quickAdd_continuously_24@2x.png in Resources */,
 				E5FAA9E3304D09AF00C9CCD8 /* task_type_goal_24@3x.png in Resources */,
 				E5C76BA72F74C0DD003FCCE3 /* focus_stats_group_task_24@3x.png in Resources */,
@@ -20894,6 +20933,11 @@
 				E5D7D7E92D43923800EC877A /* FocusSystemTimerManager.swift in Sources */,
 				E53F32BE2F6998F600B85B65 /* HabitReportMonthRender.swift in Sources */,
 				E537BCAE308B4B5900C308E3 /* WSCountdownSmallSelectedPluginProvider.swift in Sources */,
+				E5D1F1E430C66A3A009E8A0C /* WSFlipClockPluginTypes.swift in Sources */,
+				E5D1F1E530C66A3A009E8A0C /* WSFlipClockDataItem.swift in Sources */,
+				E5D1F1E630C66A3A009E8A0C /* WSFlipClockSmallDatePluginProvider.swift in Sources */,
+				E5D1F1E730C66A3A009E8A0C /* WSFlipClockSmallDateContentInteractor.swift in Sources */,
+				E5D1F1E830C66A3A009E8A0C /* WSFlipClockSmallDateContentView.swift in Sources */,
 				E58F46C92F7BF5580046FA96 /* NSSortDescriptor+CoreData.swift in Sources */,
 				E55549522F762E9800C9460D /* TaskBindViewController.swift in Sources */,
 				E5FAA9D5304AC4CF00C9CCD8 /* GoalTaskProcessorUpdater.swift in Sources */,

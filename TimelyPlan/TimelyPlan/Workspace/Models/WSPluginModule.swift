@@ -38,9 +38,10 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
     case calendarEventBar  /// 日历事项条
 
     case goal       /// 目标
-    
     case habit      /// 习惯
     case countdown  /// 倒数日
+    case flipClock  /// 翻页时钟
+    
     case text       /// 文本
     case separator  /// 分割线
     case action     /// 动作
@@ -71,6 +72,8 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         case .focus: return resGetString("Focus")
         case .habit: return resGetString("Habit")
         case .countdown: return resGetString("Countdown")
+        case .flipClock: return resGetString("Flip Clock")
+            
         case .text: return resGetString("Text")
         case .separator: return resGetString("Separator")
         case .action: return resGetString("Action")
@@ -105,7 +108,7 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
             return .basic
         case .calendarDate, .calendarMonth, .calendarTimeline, .calendarEventList, .calendarEventBar:
             return .calendarGroup
-        case .myDay, .timeline, .quadrants, .goal, .focus, .habit, .countdown:
+        case .myDay, .timeline, .quadrants, .goal, .flipClock, .focus, .habit, .countdown:
             return .others
         }
     }
@@ -130,6 +133,7 @@ public enum WSPluginModule: String, Codable, TPMenuRepresentable {
         case .timeline: return WSPluginType.Timeline.all
         case .quadrants: return WSPluginType.Quadrant.all
         case .goal: return WSPluginType.Goal.all
+        case .flipClock: return WSPluginType.FlipClock.all
         case .focus: return WSPluginType.Focus.all
         case .habit: return WSPluginType.Habit.all
         case .countdown: return WSPluginType.Countdown.all
