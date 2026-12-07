@@ -93,9 +93,14 @@ class WSCalendarTwoDaysColumnView: WSMoreRowListView {
     // MARK: - 辅助
     /// 列头文案：今天 / 明天 + 星期，与其它日期标题的格式保持一致
     private func headerTitle(for date: Date?) -> String? {
-        return date?.yearMonthDayWeekdaySymbolString(style: .short,
-                                                     omitYear: true,
-                                                     showRelativeDate: true)
+        guard let date = date else {
+            return nil
+        }
+
+        return date.yearMonthDayWeekdaySymbolString(style: .short,
+                                                    omitYear: true,
+                                                    showRelativeDate: date.isToday,
+                                                    slashFormatted: true)
     }
 
     // MARK: - 空白视图

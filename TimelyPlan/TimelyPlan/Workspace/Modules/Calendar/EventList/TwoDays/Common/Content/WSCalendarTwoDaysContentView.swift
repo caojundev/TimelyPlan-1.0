@@ -12,15 +12,14 @@ import UIKit
 
 /// 日历今明两天组件的内容视图。
 ///
-/// 顶部为图标标题与事项总数，下方按今天、明天分为两列事项列表，中间以分隔线隔开；
-/// 每列自带日期列头与「更多」入口。
-class WSCalendarTwoDaysContentView: WSIconInfoTextValueContentView {
+/// 按今天、明天分为两列事项列表，中间以分隔线隔开；每列自带日期列头与「更多」入口。
+class WSCalendarTwoDaysContentView: WSPluginContentView {
 
     /// 布局尺寸
     private enum Metrics {
 
         /// 内容与组件边缘的间距
-        static let contentInsets = UIEdgeInsets(value: 10.0)
+        static let padding = UIEdgeInsets(value: 10.0)
 
         /// 两列之间的间距
         static let columnSpacing: CGFloat = 8.0
@@ -31,12 +30,6 @@ class WSCalendarTwoDaysContentView: WSIconInfoTextValueContentView {
         /// 分隔线上下内缩
         static let dividerVerticalInset: CGFloat = 2.0
     }
-
-    /// 标题图标
-    private let titleIcon = TPIcon(name: "calendar_24")
-
-    /// 标题与图标背景色：日历红
-    private let titleColor = Color(0xE8362C)
 
     /// 今天、明天的事项列
     private let todayColumnView: WSCalendarTwoDaysColumnView
@@ -54,7 +47,7 @@ class WSCalendarTwoDaysContentView: WSIconInfoTextValueContentView {
         self.tomorrowColumnView = WSCalendarTwoDaysColumnView(maximumRowCount: maximumRowCount)
         super.init(frame: .zero)
 
-        self.contentInsets = Metrics.contentInsets
+        self.padding = Metrics.padding
 
         addSubview(todayColumnView)
         addSubview(dividerView)
@@ -86,25 +79,20 @@ class WSCalendarTwoDaysContentView: WSIconInfoTextValueContentView {
         super.update(with: dataItem)
 
         guard let dataItem = dataItem as? WSCalendarTwoDaysDataItem else {
-            updateHeader(title: resGetString("Today & Tomorrow"),
-                         icon: titleIcon,
-                         iconBackColor: titleColor,
-                         count: 0)
             todayColumnView.update(date: nil, events: [])
             tomorrowColumnView.update(date: nil, events: [])
             return
         }
 
-        updateHeader(title: resGetString("Today & Tomorrow"),
-                     icon: titleIcon,
-                     iconBackColor: titleColor,
-                     count: dataItem.totalCount)
         todayColumnView.update(date: dataItem.today.date, events: dataItem.today.events)
         tomorrowColumnView.update(date: dataItem.tomorrow.date, events: dataItem.tomorrow.events)
     }
 
     // MARK: - 布局
-    override func layoutContent(in frame: CGRect) {
+    override func layoutSubviews() {
+        super.layoutSubviews()
+
+        let frame = layoutFrame()
         guard frame.width > 0.0, frame.height > 0.0 else {
             return
         }

@@ -58,7 +58,7 @@ class WSCalendarEventListView: WSPluginContentView {
     /// 相邻两天的间距
     var sectionSpacing: CGFloat = 4.0 { didSet { reloadData() } }
 
-    /// 「更多」入口高度
+    /// 「更多」入口的最小高度。下方剩余空间更大时入口会撑满到列表底部（最多一个行位），文字在其中垂直居中
     var moreEntryHeight: CGFloat = 18.0 { didSet { reloadData() } }
 
     /// 「更多」入口的左缩进
@@ -74,16 +74,18 @@ class WSCalendarEventListView: WSPluginContentView {
     /// 头视图文案。默认头视图用该文案展示日期
     func headerTitle(at section: Int) -> String? { return nil }
 
+    /// 头视图对应的日期。默认头视图点击时据此打开这一天的事项列表，为空时不响应点击
+    func headerDate(at section: Int) -> Date? { return nil }
+
     // MARK: - 子类视图
-    /// 创建头视图，只在 section 首次可见时调用一次
+    /// 创建头视图，只在 section 首次可见时调用一次。默认使用 `WSCalendarEventHeaderView`，
+    /// 点击时打开该天的事项列表
     func makeHeaderView(at section: Int) -> UIView {
-        let label = TPLabel()
-        label.font = .boldSystemFont(ofSize: 12.0)
-        label.textColor = .secondaryLabel
-        label.adjustsFontSizeToFitWidth = true
-        label.minimumScaleFactor = 0.8
-        label.edgeInsets = UIEdgeInsets(left: 8.0, right: 8.0)
-        return label
+        let headerView = WSCalendarEventHeaderView()
+        headerView.didSelectHandler = { [weak self] date in
+            (self?.interactor as? WSCalendarEventContentInteractor)?.openEventList(on: date)
+        }
+        return headerView
     }
 
     /// 头视图加入层级后调用，用于一次性配置外观
@@ -91,7 +93,12 @@ class WSCalendarEventListView: WSPluginContentView {
 
     /// 绑定头视图数据，自定义头视图时一并覆写
     func updateHeaderView(_ headerView: UIView, at section: Int) {
-        (headerView as? UILabel)?.text = headerTitle(at: section)
+        guard let headerView = headerView as? WSCalendarEventHeaderView else {
+            return
+        }
+
+        headerView.title = headerTitle(at: section)
+        headerView.date = headerDate(at: section)
     }
 
     /// 创建事项行，只在索引首次可见时调用一次。默认使用 `WSCalendarEventRowView`
@@ -239,7 +246,7 @@ class WSCalendarEventListView: WSPluginContentView {
         let firstRowSpacing = headerSize > 0.0 ? max(headerRowSpacing, 0.0) : 0.0
         let rowSize = max(rowHeight, 0.0)
         let rowSpacing = max(self.rowSpacing, 0.0)
-        let moreHeight = min(max(moreEntryHeight, 0.0), frame.height)
+        let moreMinHeight = min(max(moreEntryHeight, 0.0), frame.height)
 
         var y = frame.minY
         for (index, item) in sections.enumerated() {
@@ -251,9 +258,10 @@ class WSCalendarEventListView: WSPluginContentView {
             if headerSize > 0.0 {
                 guard y + headerSize <= frame.maxY + epsilon else {
                     /// 什么都放不下时至少要给出「更多」入口，避免只显示空白提示
-                    if result.isEmpty, y + moreHeight <= frame.maxY + epsilon {
+                    if result.isEmpty, frame.maxY - y >= moreMinHeight - epsilon {
                         _ = placeMore(&result, section: item.section, hiddenRowCount: item.rows,
-                                      frame: frame, top: y, height: moreHeight)
+                                      frame: frame, top: y,
+                                      minHeight: moreMinHeight, maximumHeight: rowSize)
                     }
 
                     return result
@@ -286,12 +294,13 @@ class WSCalendarEventListView: WSPluginContentView {
                 continue
             }
 
-            /// 当天放不下：入口紧接在最后一行（或首行位置）之后，空间不够时让出当天最后一行给入口占位
-            let showsMore = moreHeight > 0.0
+            /// 当天放不下：入口紧接在最后一行（或首行位置）之后并占满其下方的剩余空间，
+            /// 空间不足最小高度时让出当天最后一行给入口占位
+            let showsMore = moreMinHeight > 0.0
                 && moreItemCount(in: item.section, hiddenRowCount: item.rows - visibleRows.count) > 0
             var moreTop = visibleRows.isEmpty ? y + firstRowSpacing : y + rowSpacing
             if showsMore {
-                while moreTop + moreHeight > frame.maxY + epsilon, !visibleRows.isEmpty {
+                while frame.maxY - moreTop < moreMinHeight - epsilon, !visibleRows.isEmpty {
                     moreTop = visibleRows.removeLast().frame.minY
                 }
             }
@@ -301,7 +310,8 @@ class WSCalendarEventListView: WSPluginContentView {
                                                     hiddenRowCount: item.rows - visibleRows.count,
                                                     frame: frame,
                                                     top: moreTop,
-                                                    height: moreHeight)
+                                                    minHeight: moreMinHeight,
+                                                    maximumHeight: rowSize)
             result.rows.append(contentsOf: visibleRows)
 
             /// 入口都放不下时不留只有日期头的空 section
@@ -315,21 +325,27 @@ class WSCalendarEventListView: WSPluginContentView {
         return result
     }
 
-    /// 记录「更多」入口。放不下或被关闭时返回 false，由调用方决定是否保留当天内容
+    /// 记录「更多」入口：高度占满 `top` 以下的剩余空间（最多一个行位），
+    /// 文字在其中垂直居中，既不贴着最后一行，也不会在底部留出大片空白。
+    /// 放不下或被关闭时返回 false，由调用方决定是否保留当天内容
     private func placeMore(_ layout: inout Layout, section: Int, hiddenRowCount: Int,
-                           frame: CGRect, top: CGFloat, height: CGFloat) -> Bool {
+                           frame: CGRect, top: CGFloat,
+                           minHeight: CGFloat, maximumHeight: CGFloat) -> Bool {
         let count = moreItemCount(in: section, hiddenRowCount: hiddenRowCount)
-        guard count > 0, height > 0.0,
-              top >= frame.minY - 0.001,
-              top + height <= frame.maxY + 0.001 else {
+        let available = frame.maxY - top
+        guard count > 0, available >= minHeight - 0.001 else {
             return false
         }
+
+        /// 剩余空间比一个行位更高时封顶到行位，多出来的空间上下均分
+        let height = min(available, max(maximumHeight, minHeight))
+        let originY = top + (available - height) / 2.0
 
         layout.moreSection = section
         layout.moreCount = count
         let leading = min(max(moreLeadingInset, 0.0), frame.width)
         layout.moreFrame = CGRect(x: frame.minX + leading,
-                                  y: top,
+                                  y: originY,
                                   width: max(frame.width - leading, 0.0),
                                   height: height)
         return true

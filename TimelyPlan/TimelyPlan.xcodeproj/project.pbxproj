@@ -2531,6 +2531,7 @@
 		E5D0FF880000000000000000 /* WSTodoSmartListMediumTasksGridPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0FF080000000000000000 /* WSTodoSmartListMediumTasksGridPluginProvider.swift */; };
 		E5D0FF890000000000000000 /* WSTodoSmartListLargeTasksListPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0FF090000000000000000 /* WSTodoSmartListLargeTasksListPluginProvider.swift */; };
 		E5D0FF8A0000000000000000 /* WSTodoSmartListLargeTasksGridPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D0FF0A0000000000000000 /* WSTodoSmartListLargeTasksGridPluginProvider.swift */; };
+		E5D1F1DC30C64927009E8A0C /* WSCalendarEventHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1DB30C64927009E8A0C /* WSCalendarEventHeaderView.swift */; };
 		E5D3D4DC2DDC68C700E58EFA /* CalendarPageAutoScroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */; };
 		E5D7D7DA2D43923800EC877A /* FocusStatsDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */; };
 		E5D7D7DB2D43923800EC877A /* FocusStatsDayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */; };
@@ -5729,6 +5730,7 @@
 		E5D0FF080000000000000000 /* WSTodoSmartListMediumTasksGridPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTodoSmartListMediumTasksGridPluginProvider.swift; sourceTree = "<group>"; };
 		E5D0FF090000000000000000 /* WSTodoSmartListLargeTasksListPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTodoSmartListLargeTasksListPluginProvider.swift; sourceTree = "<group>"; };
 		E5D0FF0A0000000000000000 /* WSTodoSmartListLargeTasksGridPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTodoSmartListLargeTasksGridPluginProvider.swift; sourceTree = "<group>"; };
+		E5D1F1DB30C64927009E8A0C /* WSCalendarEventHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSCalendarEventHeaderView.swift; sourceTree = "<group>"; };
 		E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPageAutoScroller.swift; sourceTree = "<group>"; };
 		E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDataItem.swift; sourceTree = "<group>"; };
 		E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDayInfo.swift; sourceTree = "<group>"; };
@@ -12138,6 +12140,7 @@
 			isa = PBXGroup;
 			children = (
 				E5AC723D309F1B02004042F8 /* WSCalendarEventListView.swift */,
+				E5D1F1DB30C64927009E8A0C /* WSCalendarEventHeaderView.swift */,
 				E5C41D0000000000000000A9 /* WSCalendarEventRowView.swift */,
 				E5C41D000000000000000E01 /* WSCalendarDayEventsDataItem.swift */,
 				E5C41D000000000000000C41 /* WSCalendarEventContentInteractor.swift */,
@@ -21125,6 +21128,7 @@
 				E5C41D0000000000000000B3 /* WSCalendarTodayDateContentInteractor.swift in Sources */,
 				E5C41D0000000000000000B4 /* WSCalendarSmallDateContentView.swift in Sources */,
 				E5C41D0000000000000000B5 /* WSCalendarSmallClassicDatePluginProvider.swift in Sources */,
+				E5D1F1DC30C64927009E8A0C /* WSCalendarEventHeaderView.swift in Sources */,
 				E5C41D0000000000000000B6 /* WSCalendarSmallClassicDateContentView.swift in Sources */,
 				E5C41D0000000000000000B7 /* WSCalendarSmallMinimalDatePluginProvider.swift in Sources */,
 				E5C41D0000000000000000B8 /* WSCalendarSmallMinimalDateContentView.swift in Sources */,

@@ -57,12 +57,8 @@ class WSCalendarUpcomingContentView: WSCalendarEventListView {
         return headerText(for: date)
     }
 
-    override func updateHeaderView(_ headerView: UIView, at section: Int) {
-        super.updateHeaderView(headerView, at: section)
-
-        /// 今天的日期头高亮
-        let isToday = dayEvents?.days[safe: section]?.date.isToday ?? false
-        (headerView as? UILabel)?.textColor = isToday ? .primary : .secondaryLabel
+    override func headerDate(at section: Int) -> Date? {
+        return dayEvents?.days[safe: section]?.date
     }
 
     // MARK: - 行视图
