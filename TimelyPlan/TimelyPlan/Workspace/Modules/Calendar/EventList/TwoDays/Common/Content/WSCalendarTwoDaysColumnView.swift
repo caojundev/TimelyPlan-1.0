@@ -29,7 +29,7 @@ class WSCalendarTwoDaysColumnView: WSMoreRowListView {
 
         /// 事项行高度上限，避免事项较少时行被拉得过高
         static let maximumRowHeight: CGFloat = 44.0
-
+        
         /// 行内容的内边距
         static let rowContentInsets = UIEdgeInsets(horizontal: 4.0, vertical: 2.0)
 

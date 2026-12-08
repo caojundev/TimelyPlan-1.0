@@ -14,10 +14,10 @@ import UIKit
 enum WSCalendarTwoDaysLayout {
 
     /// 中尺寸每列最多展示的事项数目。事项行含时间与来源两行，头部占比固定，故只放两行
-    static let mediumRowCount = 4
+    static let mediumRowCount = 3
 
     /// 大尺寸每列最多展示的事项数目
-    static let largeRowCount = 8
+    static let largeRowCount = 7
 }
 
 // MARK: - 组件提供者基类
