@@ -18,7 +18,7 @@ class CountdownEventListViewController: TPViewController,
         /// 添加视图边界间距
         static let addViewMargins = UIEdgeInsets(top: 10.0, left: 0.0, bottom: 10.0, right: 20.0)
         /// 筛选视图高度
-        static let filterViewHeight: CGFloat = 40.0
+        static let filterViewHeight: CGFloat = 48.0
     }
     
     /// 倒数日事项视图模型
@@ -89,10 +89,11 @@ class CountdownEventListViewController: TPViewController,
     
     private func layoutFilterView() {
         let layoutFrame = view.safeAreaFrame()
-        filterView.frame = CGRect(x: layoutFrame.minX,
-                                  y: layoutFrame.minY,
-                                  width: layoutFrame.width,
-                                  height: Config.filterViewHeight)
+        let filterWidth = min(CountdownConfig.eventListContentMaxWidth, layoutFrame.width)
+        filterView.width = filterWidth
+        filterView.height = Config.filterViewHeight
+        filterView.alignHorizontalCenter()
+        filterView.top = layoutFrame.minY
     }
     
     /// 选择筛选类型

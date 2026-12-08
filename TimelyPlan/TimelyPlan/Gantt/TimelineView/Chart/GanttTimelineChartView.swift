@@ -175,11 +175,11 @@ class TimelineCell: UICollectionViewCell {
     /// 点击 bar 时的回调
     var onBarTapped: ((GanttEvent) -> Void)?
 
-    /// bar 是否使用全圆角。默认 false，宽度不足时按宽度取半径
-    var isBarFullyRounded = false
+    /// bar 是否使用全圆角。默认 true，宽度不足时按宽度取半径
+    var isBarFullyRounded = true
 
-    /// 左右边缘指示器是否使用全圆角（圆形）。默认 false
-    var isIndicatorFullyRounded = false
+    /// 左右边缘指示器是否使用全圆角（圆形）。默认 true
+    var isIndicatorFullyRounded = true
 
     /// 当前 cell 绑定的任务
     private var currentEvent: GanttEvent?
