@@ -102,7 +102,6 @@ class CalendarPanelViewController: CalendarBaseViewController,
     
     func dayPageViewWillEndDragging(_ pageView: TPDayPageView, withTargetDate targetDate: Date) {
         updateTitle(with: targetDate)
-        print(targetDate.yearMonthDayString)
     }
 
     // MARK: - CalendarPanelPageViewDelegate

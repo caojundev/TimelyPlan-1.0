@@ -61,7 +61,7 @@ enum EventAddType: Int, TPMenuRepresentable {
     }
 }
 
-class MyDayEventAddMenuController: TPBaseMenuController<EventAddType> {
+class EventAddMenuController: TPBaseMenuController<EventAddType> {
   
     let addTypes: [EventAddType]
     

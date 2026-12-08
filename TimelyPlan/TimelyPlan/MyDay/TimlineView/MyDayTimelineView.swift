@@ -14,7 +14,7 @@ class MyDayTimelineView: MyDayTimelineBaseView, MyDayTimelineBaseViewDelegate {
     weak var habitRecordProvider: MyDayHabitRecordProvider?
     
     /// 事项
-    weak var eventAddController: EventAddController?
+    weak var eventAddController: MyDayEventAddController?
     
     private let eventViewModel = MyDayTimelineViewModel()
     
@@ -130,7 +130,7 @@ extension MyDayTimelineView: MyDayTimelineDashedConnectionCellDelegate {
     
     func timelineDashedConnectionCellDidClickAdd(_ cell: MyDayTimelineDashedConnectionCell) {
         TPImpactFeedback.impactWithSoftStyle()
-        let menuController = MyDayEventAddMenuController(addTypes: eventAddTypes)
+        let menuController = EventAddMenuController(addTypes: eventAddTypes)
         menuController.didSelectMenuActionType = { [weak self] type in
             self?.selectAddType(type, with: cell.item)
         }

@@ -13,7 +13,7 @@ class MyDayTimelinePageView: TPDayPageView {
     /// 习惯记录供应器
     var habitRecordProvider = MyDayHabitRecordProvider()
     
-    var eventAddController: EventAddController?
+    var eventAddController: MyDayEventAddController?
 
     /// 是否允许左右滑动切换日期
     var allowsDateSwitchByPaging: Bool = true {

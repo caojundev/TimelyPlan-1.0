@@ -20,6 +20,12 @@ class WSCalendarEventContentInteractor: WSPluginContentInteractor {
     /// 事项快速添加管理器。首次添加时按容器视图控制器创建
     private var quickAddManager: TodoTaskQuickAddManager?
 
+    /// 事项添加控制器
+    private(set) lazy var addController: CalendarEventAddController = {
+        let controller = CalendarEventAddController()
+        return controller
+    }()
+    
     // MARK: - 交互
     /// 点击组件：打开今天的事项列表
     override func performPrimaryAction() {
@@ -40,14 +46,13 @@ class WSCalendarEventContentInteractor: WSPluginContentInteractor {
     /// 打开指定日期的事项列表。列表内点击添加按钮时，关闭列表后继续添加事项
     func openEventList(on date: Date) {
         let options = CalendarEventListOptions(date: date)
-        CalendarPresenter.showEventList(with: options) { [weak self] in
-            self?.addEvent(on: date)
+        CalendarPresenter.showEventList(with: options) { [weak self] type in
+            self?.addEvent(for: type, on: date)
         }
     }
 
     // MARK: - 添加事项
-    /// 添加事项：与日历主页的添加按钮一致，按所选日期快速添加一条全天待办
-    private func addEvent(on date: Date) {
+    private func addEvent(for type: EventAddType, on date: Date) {
         guard let viewController = UIViewController.topPresented else {
             return
         }
@@ -59,17 +64,9 @@ class WSCalendarEventContentInteractor: WSPluginContentInteractor {
             quickAddManager = TodoTaskQuickAddManager(containerViewController: viewController,
                                                       options: options)
         }
-
-        quickAddManager?.show(with: Self.makeQuickAddTask(on: date))
+        
+        addController.quickAddManager = quickAddManager
+        addController.performAddMenuAction(with: type, on: date)
     }
 
-    /// 添加内容与日历主页一致：所选日期为全天，提醒取日历设置中的全天提醒
-    private static func makeQuickAddTask(on date: Date) -> TodoQuickAddTask {
-        let schedule = TaskSchedule(dateInfo: TaskDateInfo(date: date),
-                                    reminder: CalendarSetting.shared.allDayEventReminder,
-                                    repeatRule: nil)
-        let task = TodoQuickAddTask()
-        task.schedule = schedule
-        return task
-    }
 }

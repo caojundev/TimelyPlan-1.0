@@ -9,9 +9,8 @@ import Foundation
 import UIKit
 
 class CalendarEventListHeaderView: UIView {
- 
-    /// 点击添加
-    var didClickAdd: (() -> Void)?
+
+    var didSelectAddType: ((EventAddType) -> Void)?
     
     var date: Date? {
         didSet {
@@ -81,6 +80,26 @@ class CalendarEventListHeaderView: UIView {
     
     // MARK: - Event Response
     @objc private func clickAdd(_ button: UIButton) {
-        didClickAdd?()
+        let eventAddTypes: [EventAddType] = [.calendar, .todo]
+        let popoverView = TPMenuListPopoverView()
+        let menuItem = TPMenuItem.item(with: eventAddTypes) { _, action in
+            action.handleBeforeDismiss = true
+        }
+        
+        popoverView.menuItems = [menuItem]
+        popoverView.didSelectMenuAction = { action in
+            guard let type = EventAddType(rawValue: action.tag) else {
+                return
+            }
+            
+            self.didSelectAddType?(type)
+        }
+        
+        popoverView.show(from: self,
+                         sourceRect: self.bounds,
+                         isCovered: false,
+                         preferredPosition: .bottomLeft,
+                         permittedPositions: [.bottomLeft, .topLeft],
+                         animated: true)
     }
 }

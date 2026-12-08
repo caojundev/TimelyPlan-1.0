@@ -47,8 +47,8 @@ class GanttTimelineMainViewController: GanttTimelineListViewController, SettingA
     }()
 
     /// 事项添加控制器
-    private lazy var addController: EventAddController = {
-        let controller = EventAddController()
+    private lazy var addController: MyDayEventAddController = {
+        let controller = MyDayEventAddController()
         controller.quickAddManager = quickAddManager
         return controller
     }()
@@ -173,7 +173,7 @@ class GanttTimelineMainViewController: GanttTimelineListViewController, SettingA
         TPImpactFeedback.impactWithSoftStyle()
         
         // 弹出菜单选择事项类型（待办 / 目标）
-        let menuController = MyDayEventAddMenuController(addTypes: [.todo, .goal])
+        let menuController = EventAddMenuController(addTypes: [.todo, .goal])
         menuController.didSelectMenuActionType = { [weak self] type in
             guard let self = self else { return }
             let dateInfo = self.addTaskDateInfo(for: type)

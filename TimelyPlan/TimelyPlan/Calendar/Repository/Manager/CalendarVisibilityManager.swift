@@ -92,7 +92,7 @@ final class CalendarVisibilityManager {
             
             // 2️⃣ 模糊匹配（identifier 已失效但日历仍存在）
             if let matched = fingerprintMap[snapshot.fingerprint] {
-                print("🔄 隐藏日历迁移: '\(snapshot.calendarTitle)' " +
+                debugPrint("🔄 隐藏日历迁移: '\(snapshot.calendarTitle)' " +
                       "ID从 \(snapshot.identifier.prefix(8))... → \(matched.calendarIdentifier.prefix(8))...")
                 
                 snapshot.identifier = matched.calendarIdentifier

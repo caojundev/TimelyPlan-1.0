@@ -2241,6 +2241,7 @@
 		E5BEC286307B3E770050E01B /* upgrade_privacy_16@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5BEC282307B3E770050E01B /* upgrade_privacy_16@3x.png */; };
 		E5BEC287307B3E770050E01B /* upgrade_privacy_16@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5BEC283307B3E770050E01B /* upgrade_privacy_16@2x.png */; };
 		E5BEC289307B8EE90050E01B /* IAPPaywallConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5BEC288307B8EE90050E01B /* IAPPaywallConfig.swift */; };
+		E5C060A230C837D100751D7D /* CalendarEventAddController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C060A130C837D100751D7D /* CalendarEventAddController.swift */; };
 		E5C0AF023094400000E487FC /* WSTimelineChartConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C0AF013094400000E487FC /* WSTimelineChartConfig.swift */; };
 		E5C0AF043094400000E487FC /* WSTimelineChartTimeRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C0AF033094400000E487FC /* WSTimelineChartTimeRange.swift */; };
 		E5C0AF063094400000E487FC /* WSTimelineChartHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C0AF053094400000E487FC /* WSTimelineChartHeaderView.swift */; };
@@ -3064,7 +3065,7 @@
 		E5F9E3C4301F474100EDC2A5 /* MyDayFocusScheduleEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3C3301F474100EDC2A5 /* MyDayFocusScheduleEditViewController.swift */; };
 		E5F9E3C8301F896D00EDC2A5 /* MyDayTimeEditSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3C7301F896D00EDC2A5 /* MyDayTimeEditSectionController.swift */; };
 		E5F9E3CB301F89D100EDC2A5 /* MyDayTodoScheduleEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3CA301F89D000EDC2A5 /* MyDayTodoScheduleEditViewController.swift */; };
-		E5F9E3CE3020CBE800EDC2A5 /* EventAddController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3CD3020CBE700EDC2A5 /* EventAddController.swift */; };
+		E5F9E3CE3020CBE800EDC2A5 /* MyDayEventAddController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3CD3020CBE700EDC2A5 /* MyDayEventAddController.swift */; };
 		E5F9E3D03021983900EDC2A5 /* MyDayTaskBindViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3CF3021983900EDC2A5 /* MyDayTaskBindViewController.swift */; };
 		E5F9E3D630219D6000EDC2A5 /* MyDayHabitTaskBindViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3D230219D6000EDC2A5 /* MyDayHabitTaskBindViewController.swift */; };
 		E5F9E3D830219D6000EDC2A5 /* MyDayHabitTaskBindCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F9E3D430219D6000EDC2A5 /* MyDayHabitTaskBindCell.swift */; };
@@ -5451,6 +5452,7 @@
 		E5BEC282307B3E770050E01B /* upgrade_privacy_16@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "upgrade_privacy_16@3x.png"; sourceTree = "<group>"; };
 		E5BEC283307B3E770050E01B /* upgrade_privacy_16@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "upgrade_privacy_16@2x.png"; sourceTree = "<group>"; };
 		E5BEC288307B8EE90050E01B /* IAPPaywallConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPPaywallConfig.swift; sourceTree = "<group>"; };
+		E5C060A130C837D100751D7D /* CalendarEventAddController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEventAddController.swift; sourceTree = "<group>"; };
 		E5C0AF013094400000E487FC /* WSTimelineChartConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTimelineChartConfig.swift; sourceTree = "<group>"; };
 		E5C0AF033094400000E487FC /* WSTimelineChartTimeRange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTimelineChartTimeRange.swift; sourceTree = "<group>"; };
 		E5C0AF053094400000E487FC /* WSTimelineChartHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSTimelineChartHeaderView.swift; sourceTree = "<group>"; };
@@ -6274,7 +6276,7 @@
 		E5F9E3C3301F474100EDC2A5 /* MyDayFocusScheduleEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayFocusScheduleEditViewController.swift; sourceTree = "<group>"; };
 		E5F9E3C7301F896D00EDC2A5 /* MyDayTimeEditSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimeEditSectionController.swift; sourceTree = "<group>"; };
 		E5F9E3CA301F89D000EDC2A5 /* MyDayTodoScheduleEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTodoScheduleEditViewController.swift; sourceTree = "<group>"; };
-		E5F9E3CD3020CBE700EDC2A5 /* EventAddController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EventAddController.swift; sourceTree = "<group>"; };
+		E5F9E3CD3020CBE700EDC2A5 /* MyDayEventAddController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyDayEventAddController.swift; sourceTree = "<group>"; };
 		E5F9E3CF3021983900EDC2A5 /* MyDayTaskBindViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyDayTaskBindViewController.swift; sourceTree = "<group>"; };
 		E5F9E3D230219D6000EDC2A5 /* MyDayHabitTaskBindViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyDayHabitTaskBindViewController.swift; sourceTree = "<group>"; };
 		E5F9E3D430219D6000EDC2A5 /* MyDayHabitTaskBindCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MyDayHabitTaskBindCell.swift; sourceTree = "<group>"; };
@@ -8019,7 +8021,8 @@
 			isa = PBXGroup;
 			children = (
 				E5259B0B3017A75600A6D253 /* EventAddType.swift */,
-				E5F9E3CD3020CBE700EDC2A5 /* EventAddController.swift */,
+				E5F9E3CD3020CBE700EDC2A5 /* MyDayEventAddController.swift */,
+				E5C060A130C837D100751D7D /* CalendarEventAddController.swift */,
 			);
 			path = Add;
 			sourceTree = "<group>";
@@ -19699,7 +19702,7 @@
 				E58C9E1B2F4AF0DC0096B842 /* FocusTimelineAddIndicatorView.swift in Sources */,
 				E55549652F76C10A00C9460D /* AppSettingsViewController.swift in Sources */,
 				E549B1772F88E5D20014BE85 /* TodoTaskEditBaseSectionController.swift in Sources */,
-				E5F9E3CE3020CBE800EDC2A5 /* EventAddController.swift in Sources */,
+				E5F9E3CE3020CBE800EDC2A5 /* MyDayEventAddController.swift in Sources */,
 				E5D7D8C02D43933600EC877A /* StopwatchProgressInfoView.swift in Sources */,
 				E51350A7302B532F000E9871 /* TaskDateInfoEditViewController.swift in Sources */,
 				E5F155322F83B6B000116091 /* TodoGroupBaseHeaderView.swift in Sources */,
@@ -19886,6 +19889,7 @@
 				E5BB9EAD2D3BF0C80089667A /* TPMenuListActionCell.swift in Sources */,
 				E57B2B3C3045213200BA4D56 /* GoalPresenter.swift in Sources */,
 				E5139EB0309E191D0026B60C /* WSTodoTagMediumTasksListPluginProvider.swift in Sources */,
+				E5C060A230C837D100751D7D /* CalendarEventAddController.swift in Sources */,
 				E55BDECD307DDFA7002A9986 /* GoalSummaryNoteView.swift in Sources */,
 				E53F32902F68D6D200B85B65 /* HabitReportMonthlyViewController.swift in Sources */,
 				E5BB9D922D3BF0C60089667A /* TPCalendarTableCell.swift in Sources */,

@@ -12,7 +12,7 @@ class MyDayTimelinePageViewController: TPViewController {
 
     struct Config {
         /// 添加视图按钮
-        static let addViewSize = CGSize(width: 40.0, height: 40.0)
+        static let addViewSize = CGSize(width: 50.0, height: 50.0)
         
         /// 添加视图边界间距
         static let addViewMargins = UIEdgeInsets(top: 10.0,
@@ -52,8 +52,8 @@ class MyDayTimelinePageViewController: TPViewController {
     }()
     
     /// 事项添加控制器
-    private(set) lazy var addController: EventAddController = {
-        let controller = EventAddController()
+    private(set) lazy var addController: MyDayEventAddController = {
+        let controller = MyDayEventAddController()
         controller.quickAddManager = quickAddManager
         return controller
     }()
@@ -98,7 +98,7 @@ class MyDayTimelinePageViewController: TPViewController {
     func clickEventAdd() {
         TPImpactFeedback.impactWithSoftStyle()
         
-        let menuController = MyDayEventAddMenuController()
+        let menuController = EventAddMenuController()
         menuController.didSelectMenuActionType = { [weak self] type in
             guard let self = self, let date = self.addEventDate else { return }
             self.addController.performAddMenuAction(with: type, on: date)

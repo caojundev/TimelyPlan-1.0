@@ -37,10 +37,16 @@ class CalendarBaseViewController: TPViewController,
 
     /// 任务快速添加控制器
     private(set) lazy var quickAddManager: TodoTaskQuickAddManager = {
-        let options = TodoQuickAddOptions(showMoreSetting: false,
-                                          forbidContinuousAdd: true)
+        let options = TodoQuickAddOptions(showMoreSetting: false, forbidContinuousAdd: true)
         let manager = TodoTaskQuickAddManager(containerViewController: self, options: options)
         return manager
+    }()
+    
+    /// 事项添加控制器
+    private(set) lazy var addController: CalendarEventAddController = {
+        let controller = CalendarEventAddController()
+        controller.quickAddManager = quickAddManager
+        return controller
     }()
     
     let eventProcessor = CalendarEventProcessor()
@@ -104,35 +110,41 @@ class CalendarBaseViewController: TPViewController,
         
     }
     
-    /// 点击添加
+    /// 点击添加任务
     func clickAddTask() {
-        // 检查并清理过期的草稿任务
-        let date = quickAddTaskDate()
-        showQuickAddTask(on: date)
-    }
-
-    func showQuickAddTask(on date: Date) {
-        // 检查并清理过期的草稿任务
-        if shouldClearDraftTask(with: date) {
-            quickAddManager.clearDraftTask()
+        guard let addView = addView else {
+            return
         }
 
-        let task = quickAddTask(on: date)
-        quickAddManager.show(with: task)
+        let menuController = EventAddMenuController(addTypes: [.calendar, .todo])
+        menuController.didSelectMenuActionType = { [weak self] addType in
+            guard let self = self else { return }
+            let date = self.quickAddTaskDate()
+            self.addController.performAddMenuAction(with: addType, on: date)
+        }
+        
+        let sourceRect = addView.bounds.insetBy(dx: -5.0, dy: -5.0)
+        menuController.showMenu(from: addView,
+                                sourceRect: sourceRect,
+                                isCovered: true)
+    }
+    
+    func showQuickAddTask(on date: Date) {
+        addController.showQuickAddTask(on: date)
     }
     
     func showQuickAddTask(with dateRange: DateInterval) {
-        quickAddManager.clearDraftTask()
-        let task = quickAddTask(with: dateRange)
-        quickAddManager.show(with: task)
+        addController.showQuickAddTask(with: dateRange)
     }
     
     /// 显示事项列表
     func showEventList(on date: Date) {
         let options = CalendarEventListOptions(date: date)
         /// 列表内点击添加按钮，关闭列表后执行添加
-        CalendarPresenter.showEventList(with: options) { [weak self] in
-            self?.showQuickAddTask(on: date)
+        CalendarPresenter.showEventList(with: options) { [weak self] addType in
+            guard let self = self else { return }
+            let date = self.quickAddTaskDate()
+            self.addController.performAddMenuAction(with: addType, on: date)
         }
     }
     
@@ -159,39 +171,5 @@ class CalendarBaseViewController: TPViewController,
     
     func calendarPageViewWillEndDragging(_ pageView: CalendarPageView, withTargetDate date: Date) {
         calendarPageDateChanged(date)
-    }
-    
-    // MARK: - Helpers
-    private func quickAddTask(with dateRange: DateInterval) -> TodoQuickAddTask {
-        let dateInfo = TaskDateInfo(startDate: dateRange.start,
-                                    endDate: dateRange.end,
-                                    isAllDay: false)
-        let reminder = CalendarSetting.shared.timedEventReminder
-        let schedule = TaskSchedule(dateInfo: dateInfo,
-                                    reminder: reminder,
-                                    repeatRule: nil)
-        let task = TodoQuickAddTask()
-        task.schedule = schedule
-        return task
-    }
-    
-    private func quickAddTask(on date: Date) -> TodoQuickAddTask {
-        let dateInfo = TaskDateInfo(date: date)
-        let reminder = CalendarSetting.shared.allDayEventReminder
-        let schedule = TaskSchedule(dateInfo: dateInfo,
-                                    reminder: reminder,
-                                    repeatRule: nil)
-        let task = TodoQuickAddTask()
-        task.schedule = schedule
-        return task
-    }
-    
-    private func shouldClearDraftTask(with date: Date) -> Bool {
-        guard let draftTask = quickAddManager.draftTask,
-              let dateInfo = draftTask.schedule?.dateInfo else {
-            return quickAddManager.draftTask != nil // 无日期信息的草稿需要清理
-        }
-        
-        return !dateInfo.startDate.isInSameDayAs(date)
     }
 }

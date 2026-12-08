@@ -10,8 +10,7 @@ import UIKit
 
 class CalendarEventListViewController: TPViewController {
     
-    /// 点击添加按钮回调（列表已关闭）
-    var didClickAdd: (() -> Void)?
+    var didSelectAddType: ((EventAddType) -> Void)?
     
     let headerViewHeight: CGFloat = 50.0
     
@@ -41,8 +40,8 @@ class CalendarEventListViewController: TPViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         headerView.date = options.date
-        headerView.didClickAdd = { [weak self] in
-            self?.clickAdd()
+        headerView.didSelectAddType = { [weak self] type in
+            self?.selectAddType(type)
         }
         
         view.addSubview(headerView)
@@ -79,14 +78,13 @@ class CalendarEventListViewController: TPViewController {
         eventProcessor.clickEvent(event)
     }
     
+    
     // MARK: - Event Response
-    override func clickAdd() {
-        super.clickAdd()
-        
+    private func selectAddType(_ type: EventAddType) {
         /// 先关闭列表，再执行回调
-        let completion = didClickAdd
+        let completion = didSelectAddType
         dismiss(animated: true) {
-            completion?()
+            completion?(type)
         }
     }
 }
