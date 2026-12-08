@@ -360,10 +360,10 @@ class MyDayTimelineDashedConnectionCell: MyDayTimelineLineConnectionCell {
         let normalColor = Color(light: 0x000000, dark: 0xffffff, alpha: 0.8)
         let selectedColor = Color(light: 0x000000, dark: 0xffffff, alpha: 0.6)
         let button = TPDefaultButton()
-        button.padding = UIEdgeInsets(top: 5.0, left: 4.0, bottom: 5.0, right: 8.0)
+        button.padding = UIEdgeInsets(top: 5.0, left: 8.0, bottom: 5.0, right: 12.0)
         button.preferredTappedScale = 0.9
         button.scaleMaxLength = 2.0
-        button.cornerRadius = 6.0
+        button.cornerRadius = .greatestFiniteMagnitude
         button.image = image
         button.imageConfig.shouldRenderImageWithColor = true
         button.imageConfig.color = normalColor

@@ -409,6 +409,10 @@
 		E51B29052FA77A07006B3352 /* TodoTaskPageBaseCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51B28FC2FA77A07006B3352 /* TodoTaskPageBaseCell.swift */; };
 		E51B29062FA77A08006B3352 /* TodoTaskPageAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51B28FD2FA77A07006B3352 /* TodoTaskPageAddView.swift */; };
 		E51B290B2FA780CF006B3352 /* TodoDetailContentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51B290A2FA780CF006B3352 /* TodoDetailContentViewController.swift */; };
+		E51D397A30C6A40400AD6168 /* WSFlipClockMediumTimePluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397730C6A40400AD6168 /* WSFlipClockMediumTimePluginProvider.swift */; };
+		E51D397B30C6A40400AD6168 /* WSFlipClockMediumTimeContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397830C6A40400AD6168 /* WSFlipClockMediumTimeContentInteractor.swift */; };
+		E51D397C30C6A40400AD6168 /* WSFlipClockMediumTimeContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397930C6A40400AD6168 /* WSFlipClockMediumTimeContentView.swift */; };
+		E51D397E30C6A40400AD6168 /* WSFlipClockTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397D30C6A40400AD6168 /* WSFlipClockTimeView.swift */; };
 		E51DF20B2F84965100D6BCE3 /* TodoTrashTaskListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51DF20A2F84965100D6BCE3 /* TodoTrashTaskListViewController.swift */; };
 		E51DF20E2F84AF7B00D6BCE3 /* focus_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E51DF20C2F84AF7A00D6BCE3 /* focus_24@3x.png */; };
 		E51DF20F2F84AF7B00D6BCE3 /* focus_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E51DF20D2F84AF7B00D6BCE3 /* focus_24@2x.png */; };
@@ -2536,13 +2540,9 @@
 		E5D1F1E230C66C03009E8A0C /* plugin_flipClock_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D1F1E030C66C03009E8A0C /* plugin_flipClock_48@3x.png */; };
 		E5D1F1E430C66A3A009E8A0C /* WSFlipClockPluginTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1DF30C66A24009E8A0C /* WSFlipClockPluginTypes.swift */; };
 		E5D1F1E530C66A3A009E8A0C /* WSFlipClockDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E030C66A24009E8A0C /* WSFlipClockDataItem.swift */; };
-		E51D397E30C6A40400AD6168 /* WSFlipClockTimeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397D30C6A40400AD6168 /* WSFlipClockTimeView.swift */; };
 		E5D1F1E630C66A3A009E8A0C /* WSFlipClockSmallDatePluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E130C66A24009E8A0C /* WSFlipClockSmallDatePluginProvider.swift */; };
 		E5D1F1E730C66A3A009E8A0C /* WSFlipClockSmallDateContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */; };
 		E5D1F1E830C66A3A009E8A0C /* WSFlipClockSmallDateContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */; };
-		E51D397A30C6A40400AD6168 /* WSFlipClockMediumTimePluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397730C6A40400AD6168 /* WSFlipClockMediumTimePluginProvider.swift */; };
-		E51D397B30C6A40400AD6168 /* WSFlipClockMediumTimeContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397830C6A40400AD6168 /* WSFlipClockMediumTimeContentInteractor.swift */; };
-		E51D397C30C6A40400AD6168 /* WSFlipClockMediumTimeContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E51D397930C6A40400AD6168 /* WSFlipClockMediumTimeContentView.swift */; };
 		E5D3D4DC2DDC68C700E58EFA /* CalendarPageAutoScroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */; };
 		E5D7D7DA2D43923800EC877A /* FocusStatsDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */; };
 		E5D7D7DB2D43923800EC877A /* FocusStatsDayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */; };
@@ -3602,6 +3602,10 @@
 		E51B28FC2FA77A07006B3352 /* TodoTaskPageBaseCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoTaskPageBaseCell.swift; sourceTree = "<group>"; };
 		E51B28FD2FA77A07006B3352 /* TodoTaskPageAddView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoTaskPageAddView.swift; sourceTree = "<group>"; };
 		E51B290A2FA780CF006B3352 /* TodoDetailContentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoDetailContentViewController.swift; sourceTree = "<group>"; };
+		E51D397730C6A40400AD6168 /* WSFlipClockMediumTimePluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockMediumTimePluginProvider.swift; sourceTree = "<group>"; };
+		E51D397830C6A40400AD6168 /* WSFlipClockMediumTimeContentInteractor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockMediumTimeContentInteractor.swift; sourceTree = "<group>"; };
+		E51D397930C6A40400AD6168 /* WSFlipClockMediumTimeContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockMediumTimeContentView.swift; sourceTree = "<group>"; };
+		E51D397D30C6A40400AD6168 /* WSFlipClockTimeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockTimeView.swift; sourceTree = "<group>"; };
 		E51DF20A2F84965100D6BCE3 /* TodoTrashTaskListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTrashTaskListViewController.swift; sourceTree = "<group>"; };
 		E51DF20C2F84AF7A00D6BCE3 /* focus_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_24@3x.png"; sourceTree = "<group>"; };
 		E51DF20D2F84AF7B00D6BCE3 /* focus_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_24@2x.png"; sourceTree = "<group>"; };
@@ -5745,14 +5749,10 @@
 		E5D1F1DF30C66A24009E8A0C /* WSFlipClockPluginTypes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockPluginTypes.swift; sourceTree = "<group>"; };
 		E5D1F1DF30C66C02009E8A0C /* plugin_flipClock_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_flipClock_48@2x.png"; sourceTree = "<group>"; };
 		E5D1F1E030C66A24009E8A0C /* WSFlipClockDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockDataItem.swift; sourceTree = "<group>"; };
-		E51D397D30C6A40400AD6168 /* WSFlipClockTimeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockTimeView.swift; sourceTree = "<group>"; };
 		E5D1F1E030C66C03009E8A0C /* plugin_flipClock_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_flipClock_48@3x.png"; sourceTree = "<group>"; };
 		E5D1F1E130C66A24009E8A0C /* WSFlipClockSmallDatePluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDatePluginProvider.swift; sourceTree = "<group>"; };
 		E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDateContentInteractor.swift; sourceTree = "<group>"; };
 		E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDateContentView.swift; sourceTree = "<group>"; };
-		E51D397730C6A40400AD6168 /* WSFlipClockMediumTimePluginProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockMediumTimePluginProvider.swift; sourceTree = "<group>"; };
-		E51D397830C6A40400AD6168 /* WSFlipClockMediumTimeContentInteractor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockMediumTimeContentInteractor.swift; sourceTree = "<group>"; };
-		E51D397930C6A40400AD6168 /* WSFlipClockMediumTimeContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockMediumTimeContentView.swift; sourceTree = "<group>"; };
 		E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPageAutoScroller.swift; sourceTree = "<group>"; };
 		E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDataItem.swift; sourceTree = "<group>"; };
 		E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDayInfo.swift; sourceTree = "<group>"; };
@@ -7617,11 +7617,11 @@
 		E518505D300F039F00112DFC /* Base */ = {
 			isa = PBXGroup;
 			children = (
+				E5185066300F12B100112DFC /* MyDayTimelineEventConverter.swift */,
 				E518506C300F152300112DFC /* MyDayTimelineStyle.swift */,
 				E5185062300F11E100112DFC /* MyDayTimelineItem.swift */,
 				E518506A300F138A00112DFC /* MyDayTimelineBaseView.swift */,
 				E51E5F8C303833C000ACF30C /* AllDay */,
-				E5185066300F12B100112DFC /* MyDayTimelineEventConverter.swift */,
 				E54410673031B5F300E398BE /* EventCell */,
 				E5185068300F132200112DFC /* MyDayTimelineConnectionCell.swift */,
 				E5146C9330300D58007A8BCB /* MyDayTimelineProgressUpdatable.swift */,

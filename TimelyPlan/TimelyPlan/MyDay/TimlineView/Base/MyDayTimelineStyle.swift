@@ -49,11 +49,9 @@ struct MyDayTimelineStyle {
     static let timeFont = UIFont.systemFont(ofSize: 12, weight: .medium)
     static let timeColor = UIColor.lightGray
     
-    static let durationFont = UIFont.systemFont(ofSize: 11, weight: .regular)
+    static let durationFont = UIFont.systemFont(ofSize: 12, weight: .medium)
     static let durationColor = Color(light: 0x000000, dark: 0xffffff, alpha: 0.8)
-    static let durationBackgroundColor = Color(light: 0x000000, dark: 0xffffff, alpha: 0.1)
-    static let durationCornerRadius: CGFloat = 4
-    
+
     /// 未来日期节点颜色
     ///
     /// 浅色模式同样使用深色：连接线与节点写入 `CALayer` 时不随主题重新解析，

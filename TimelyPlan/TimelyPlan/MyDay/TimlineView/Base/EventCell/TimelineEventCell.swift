@@ -32,15 +32,13 @@ class MyDayTimelineEventCell: UICollectionViewCell, MyDayTimelineProgressUpdatab
     
     var nodeView: MyDayTimelineNodeView!
     
+    /// 时间范围与时长（如：20:00 - 21:00 · 1小时），无圆角、无背景色
     private lazy var durationLabel: TPLabel = {
         let durationLabel = TPLabel()
-        durationLabel.edgeInsets = UIEdgeInsets(horizontal: 6.0, vertical: 2.0)
         durationLabel.font = MyDayTimelineStyle.durationFont
         durationLabel.textColor = MyDayTimelineStyle.durationColor
         durationLabel.textAlignment = .center
-        durationLabel.layer.cornerRadius = MyDayTimelineStyle.durationCornerRadius
-        durationLabel.layer.masksToBounds = true
-        durationLabel.backgroundColor = MyDayTimelineStyle.durationBackgroundColor
+        durationLabel.backgroundColor = .clear
         return durationLabel
     }()
 
@@ -84,17 +82,27 @@ class MyDayTimelineEventCell: UICollectionViewCell, MyDayTimelineProgressUpdatab
         setNeedsLayout()
     }
     
+    /// 配置时间信息（时间范围 + 时长，如：20:00 - 21:00 · 1小时）
     func configureDurationLabel(for event: MyDayEvent) {
         if event.isAllDay {
             durationLabel.text = nil
             durationLabel.isHidden = true
             return
         }
-    
+        
         durationLabel.isHidden = false
         
+        var infos = [ASAttributedString]()
+        let dateRange = DateRange(startDate: event.startDate, endDate: event.endDate)
+        if let rangeInfo = dateRange.attributedTimeRange() {
+            infos.append(rangeInfo)
+        }
+        
         let interval = event.endDate.timeIntervalSince(event.startDate)
-        durationLabel.text = Duration(interval).localizedTitle
+        let durationString = Duration(interval).localizedTitle
+        infos.append(durationString.attributedString)
+        let attributedInfo = infos.joined(separator: " • ")
+        durationLabel.update(with: attributedInfo)
     }
     
     override func layoutSubviews() {
@@ -121,17 +129,22 @@ class MyDayTimelineEventCell: UICollectionViewCell, MyDayTimelineProgressUpdatab
         let eventContentHeight = eventContentHeight()
         let eventContentX = bounds.width - MyDayTimelineStyle.margin - eventContentWidth
         
+        let contentSpacing: CGFloat = 8.0
+        
         let eventContentY: CGFloat
         if !durationLabel.isHidden {
             durationLabel.sizeToFit()
-            durationLabel.top = (bounds.height - durationLabel.height - eventContentHeight) / 2.0
-            eventContentY = durationLabel.bottom + 8.0
+            durationLabel.width = min(durationLabel.width, eventContentWidth)
+            
+            let stackHeight = durationLabel.height + contentSpacing + eventContentHeight
+            durationLabel.top = (bounds.height - stackHeight) / 2.0
+            durationLabel.left = eventContentX
+            
+            eventContentY = durationLabel.bottom + contentSpacing
         } else {
             durationLabel.size = .zero
             eventContentY = (bounds.height - eventContentHeight ) / 2.0
         }
-        
-        durationLabel.left = eventContentX
         
         eventContentView.frame = CGRect(
             x: eventContentX,
