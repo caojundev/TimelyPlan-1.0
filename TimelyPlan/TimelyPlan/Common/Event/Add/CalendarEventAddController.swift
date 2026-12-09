@@ -51,7 +51,6 @@ class CalendarEventAddController {
         
         let task = TodoQuickAddTask()
         task.schedule = TaskSchedule(dateInfo: dateInfo, reminder: nil, repeatRule: nil)
-        task.isAddedToMyDay = true
         quickAddManager.show(with: task)
     }
     
