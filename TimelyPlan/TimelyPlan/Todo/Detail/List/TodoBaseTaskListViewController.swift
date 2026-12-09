@@ -170,6 +170,7 @@ extension TodoBaseTaskListViewController: TPTableDragInsertReorderDelegate {
     
     func tableDragReorder(_ reorder: TPTableDragReorder, willBeginAt indexPath: IndexPath) {
         listView.endEditing()
+        
     }
     
     func tableDragReorder(_ reorder: TPTableDragReorder, canMoveRowAt indexPath: IndexPath) -> Bool {
@@ -178,10 +179,18 @@ extension TodoBaseTaskListViewController: TPTableDragInsertReorderDelegate {
         }
         
         guard interactor is TodoUserListInteractor || interactor is TodoInboxListInteractor else {
+            TPFeedbackQueue.common.postFeedback(text: resGetString("This list does not support manual sorting"),
+                                                position: .top)
             return false
         }
         
-        return self.interactor.sort.type == .manually
+        guard interactor.sort.type == .manually else {
+            TPFeedbackQueue.common.postFeedback(text: resGetString("This sort order does not support manual sorting"),
+                                                position: .top)
+            return false
+        }
+        
+        return true
     }
 
     func tableDragInsertReorder(_ reorder: TPTableDragInsertReorder, canInsertRowTo targetIndexPath: IndexPath, from sourceIndexPath: IndexPath) -> Bool {

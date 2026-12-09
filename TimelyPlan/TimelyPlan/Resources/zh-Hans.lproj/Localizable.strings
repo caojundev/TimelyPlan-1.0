@@ -645,6 +645,8 @@
 "Sort" = "排序";
 "Sort Type" = "排序";
 "Sort Order" = "顺序";
+"This list does not support manual sorting" = "该列表不支持手动排序";
+"This sort order does not support manual sorting" = "当前排序方式不支持手动排序";
 "Show Completed" = "显示已完成";
 "Show Detail" = "显示详情";
 "Manage Section" = "管理板块";
