@@ -53,7 +53,7 @@ extension HabitTask {
         
         let event = CalendarEvent(identifier: identifier,
                                   source: .habit,
-                                  name: displayTitle,
+                                  name: displayName,
                                   color: color,
                                   startDate: interval.start,
                                   endDate: interval.end,

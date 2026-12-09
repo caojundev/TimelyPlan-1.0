@@ -19,6 +19,12 @@ class CalendarStripEventView: UIView {
         static let minimumContentWidth = 40.0
         
         static let nameLabelFont = UIFont.systemFont(ofSize: 10, weight: .bold)
+        
+        /// 来源图标尺寸
+        static let sourceIconSize = CGSize(width: 12.0, height: 12.0)
+        
+        /// 来源图标与名称之间的间距
+        static let sourceIconSpacing = 2.0
     }
     
     var contentOffset: CGPoint = .zero {
@@ -46,21 +52,16 @@ class CalendarStripEventView: UIView {
     /// 线条图层
     private let lineLayer = CALayer()
     
+    /// 事项来源图标
+    private let sourceIconView: TPImageView = {
+        let imageView = TPImageView()
+        imageView.contentMode = .scaleAspectFit
+        return imageView
+    }()
+    
     /// 名称标签
     private let nameLabel = UILabel()
     
-    
-    
-//    private let textLayer: CATextLayer = {
-//        let textLayer = CATextLayer()
-//        let font = CTFontCreateWithName("Helvetica-Bold" as CFString, 10.0, nil)
-//        textLayer.font = font
-//        textLayer.fontSize = 10.0
-//        textLayer.alignmentMode = .left
-//        textLayer.contentsScale = UIScreen.main.scale
-//        return textLayer
-//    }()
-
     let foregroundColor: UIColor
     
     init(event: CalendarEvent, path: CalendarEventPath) {
@@ -73,6 +74,10 @@ class CalendarStripEventView: UIView {
         layer.masksToBounds = true
         layer.addSublayer(lineLayer)
         lineLayer.backgroundColor = event.color.cgColor
+        
+        sourceIconView.image = resGetImage(event.sourceIconName)
+        sourceIconView.updateImage(withColor: foregroundColor)
+        addSubview(sourceIconView)
         
         nameLabel.lineBreakMode = .byClipping
         nameLabel.textColor = foregroundColor
@@ -112,6 +117,28 @@ class CalendarStripEventView: UIView {
         let layoutFrame = bounds.inset(by: UIEdgeInsets(horizontal: 5.0))
         var originX = contentOffset.x + 5.0
         clampValue(&originX, layoutFrame.minX, layoutFrame.maxX - Constants.minimumContentWidth)
-        nameLabel.frame = CGRect(x: originX, y: 0.0, width: layoutFrame.maxX - originX, height: bounds.height)
+        
+        /// 来源图标与名称文本垂直居中对齐
+        let iconSize = Constants.sourceIconSize
+        sourceIconView.isHidden = sourceIconView.image == nil
+        sourceIconView.frame = CGRect(x: originX,
+                                      y: (bounds.height - iconSize.height) / 2.0,
+                                      width: iconSize.width,
+                                      height: iconSize.height)
+        
+        let nameLabelX = originX + sourceIconAdvance
+        nameLabel.frame = CGRect(x: nameLabelX,
+                                 y: 0.0,
+                                 width: max(0.0, layoutFrame.maxX - nameLabelX),
+                                 height: bounds.height)
+    }
+    
+    /// 来源图标占用的横向宽度（无图标时不占用）
+    private var sourceIconAdvance: CGFloat {
+        guard !sourceIconView.isHidden else {
+            return 0.0
+        }
+        
+        return Constants.sourceIconSize.width + Constants.sourceIconSpacing
     }
 }

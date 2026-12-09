@@ -92,6 +92,25 @@ class CalendarEvent: NSObject {
         self.isCompleted = isCompleted
     }
     
+    /// 事项来源图标名称
+    var sourceIconName: String {
+        switch source {
+        case .system:
+            return "calendar_event_source_system_24"
+        case .todo:
+            /// 待办事项区分未完成与已完成
+            return isCompleted ? "calendar_event_source_todo_completed_24" : "calendar_event_source_todo_uncompleted_24"
+        case .habit:
+            return "calendar_event_source_habit_24"
+        case .goal:
+            return "calendar_event_source_goal_24"
+        case .countdown:
+            return "calendar_event_source_countdown_24"
+        case .focus:
+            return "calendar_event_source_focus_24"
+        }
+    }
+    
     /// 日期范围
     var dateRange: DateInterval {
         return DateInterval(start: startDate, end: endDate)

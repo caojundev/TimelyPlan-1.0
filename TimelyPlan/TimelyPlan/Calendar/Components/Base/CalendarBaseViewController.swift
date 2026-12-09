@@ -142,9 +142,7 @@ class CalendarBaseViewController: TPViewController,
         let options = CalendarEventListOptions(date: date)
         /// 列表内点击添加按钮，关闭列表后执行添加
         CalendarPresenter.showEventList(with: options) { [weak self] addType in
-            guard let self = self else { return }
-            let date = self.quickAddTaskDate()
-            self.addController.performAddMenuAction(with: addType, on: date)
+            self?.addController.performAddMenuAction(with: addType, on: date)
         }
     }
     
