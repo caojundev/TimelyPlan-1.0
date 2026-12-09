@@ -38,10 +38,35 @@ class TodoSettingViewController: BaseSettingViewController {
         sectionController.headerItem.padding = titleHeaderPadding
          sectionController.cellItems = [homeDisplayCellItem,
                                         smartListDisplayCellItem]
-         return sectionController
-     }()
+          return sectionController
+         }()
     
-    // MARK: - 添加位置
+         // MARK: - 任务分组
+         lazy var groupCompletedTasksCellItem: TPSwitchTableCellItem = { [weak self] in
+         let cellItem = TPSwitchTableCellItem()
+         cellItem.title = resGetString("Group Completed Tasks")
+         cellItem.updater = {
+             let isOn = TodoSetting.shared.groupCompletedTasks
+             self?.groupCompletedTasksCellItem.isOn = isOn
+         }
+        
+         cellItem.valueChanged = { isOn in
+             TodoSetting.shared.groupCompletedTasks = isOn
+         }
+        
+         return cellItem
+         }()
+    
+         lazy var groupingSectionController: TPTableItemSectionController = {
+         let sectionController = TPTableItemSectionController()
+         sectionController.headerItem.title = resGetString("Task Grouping")
+         sectionController.headerItem.height = titleHeaderHeight
+         sectionController.headerItem.padding = titleHeaderPadding
+         sectionController.cellItems = [groupCompletedTasksCellItem]
+         return sectionController
+         }()
+    
+         // MARK: - 添加位置
     /// 添加列表到顶部
     lazy var addListOnTopCellItem: TPSwitchTableCellItem = { [weak self] in
         let cellItem = TPSwitchTableCellItem()
@@ -261,6 +286,7 @@ class TodoSettingViewController: BaseSettingViewController {
         super.viewDidLoad()
         title = resGetString("Todo Settings")
         sectionControllers = [displaySectionController,
+                              groupingSectionController,
                               notificationSectionController,
                               insertLocationSectionController,
                               quickAddSectionController,

@@ -14,7 +14,8 @@ enum TodoTaskListChange {
 class TodoListInteractor: TodoTaskProcessorDelegate,
                           TodoListProcessorDelegate,
                           TodoSectionProcessorDelegate,
-                          TodoTagProcessorDelegate {
+                          TodoTagProcessorDelegate,
+                          SettingAgentObserver {
 
     /// 布局改变
     var didChangeLayoutType: (() -> Void)?
@@ -71,6 +72,7 @@ class TodoListInteractor: TodoTaskProcessorDelegate,
         self.listOptionState = TodoState.shared.listOptionState(for: configuration) ?? TodoListOptionState()
         self.placeholderProvider.state = self.loadingState
         TodoRepository.addUpdater(self, for: [.list, .section, .task, .tag])
+        TodoSetting.shared.addObserver(self, forKey: .groupCompletedTasks)
     }
     
     /// 是否匹配分组
@@ -169,7 +171,10 @@ class TodoListInteractor: TodoTaskProcessorDelegate,
             }
 
             DispatchQueue.global(qos: .userInitiated).async {
-                let groups = self.groups(for: tasks, groupType: groupType, sort: sort)
+                let groups = self.groups(for: tasks,
+                                         groupType: groupType,
+                                         sort: sort,
+                                         groupCompleted: TodoSetting.shared.groupCompletedTasks)
                 DispatchQueue.main.async {
                     guard self.requestManager.shouldProceed(with: requestID) else {
                         return
@@ -200,8 +205,14 @@ class TodoListInteractor: TodoTaskProcessorDelegate,
     }
     
     /// 将任务根据分组类型和排序方式分组
-    func groups(for tasks: [TodoTask]?, groupType: TodoGroupType, sort: TodoSort) -> [TodoGroup]? {
-        return TodoListInteractor.groups(for: tasks, groupType: groupType, sort: sort)
+    func groups(for tasks: [TodoTask]?,
+                groupType: TodoGroupType,
+                sort: TodoSort,
+                groupCompleted: Bool = true) -> [TodoGroup]? {
+        return TodoListInteractor.groups(for: tasks,
+                                         groupType: groupType,
+                                         sort: sort,
+                                         groupCompleted: groupCompleted)
     }
     
     
@@ -399,6 +410,16 @@ class TodoListInteractor: TodoTaskProcessorDelegate,
             loadGroups()
         }
     }
+    
+    // MARK: - SettingAgentObserver
+    func settingAgentDidChangeValue(for keyName: String) {
+        guard keyName == TodoSetting.Key.groupCompletedTasks.name else {
+            return
+        }
+        
+        setNeedsRefresh()
+        loadGroups()
+    }
 }
 
 
@@ -419,13 +440,18 @@ extension TodoListInteractor {
         }
     }
 
-    static func groups(for tasks: [TodoTask]?, groupType: TodoGroupType, sort: TodoSort) -> [TodoGroup]? {
+    static func groups(for tasks: [TodoTask]?,
+                       groupType: TodoGroupType,
+                       sort: TodoSort,
+                       groupCompleted: Bool = true) -> [TodoGroup]? {
         guard let tasks = tasks, tasks.count > 0 else {
             return nil
         }
 
         let orderedTasks = sortedTasks(tasks, sort: sort)
-        let groups = groupTasks(orderedTasks, groupType: groupType)
+        let groups = groupTasks(orderedTasks,
+                                groupType: groupType,
+                                groupCompleted: groupCompleted)
         return groups
     }
     
@@ -457,7 +483,10 @@ extension TodoListInteractor {
     }
     
     /// 任务分组
-    static func groupTasks(_ tasks: [TodoTask]?, groupType: TodoGroupType) -> [TodoGroup]? {
+    /// - Parameter groupCompleted: 是否将已完成任务独立到末尾分组，默认 true；none/default 分组不需要
+    static func groupTasks(_ tasks: [TodoTask]?,
+                           groupType: TodoGroupType,
+                           groupCompleted: Bool = true) -> [TodoGroup]? {
         guard let tasks = tasks, tasks.count > 0 else {
             return nil
         }
@@ -466,19 +495,20 @@ extension TodoListInteractor {
         case .none:
             return tasks.noneClassifiedTaskGroups()
         case .list:
-            return tasks.listClassifiedTaskGroups()
+            return tasks.listClassifiedTaskGroups(groupCompleted: groupCompleted)
         case .default:
             return tasks.statusClassifiedTaskGroups()
         case .startDate:
-            return tasks.startDateClassifiedTaskGroups()
+            return tasks.startDateClassifiedTaskGroups(groupCompleted: groupCompleted)
         case .dueDate:
-            return tasks.dueDateClassifiedTaskGroups()
+            return tasks.dueDateClassifiedTaskGroups(groupCompleted: groupCompleted)
         case .completionDate:
-            return tasks.completionDateClassifiedTaskGroups()
+            return tasks.completionDateClassifiedTaskGroups(groupCompleted: groupCompleted)
         case .priority:
-            return tasks.priorityClassifiedTaskGroups()
+            return tasks.priorityClassifiedTaskGroups(groupCompleted: groupCompleted)
         case .custom:
-            return tasks.customSectionClassifiedTaskGroups()
+            return tasks.customSectionClassifiedTaskGroups(groupCompleted: groupCompleted)
         }
     }
 }
+

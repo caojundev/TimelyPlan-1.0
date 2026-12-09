@@ -35,6 +35,7 @@ class TodoSetting {
         case addFilterOnTop /// 添加过滤器到顶部
         
         case listLayoutTypes /// 列表布局
+        case groupCompletedTasks /// 已完成任务独立分组
         
         static func keyPrefix() -> String? {
             return "TodoSetting"
@@ -79,6 +80,9 @@ class TodoSetting {
 
     @CloudStored(key: Key.listLayoutTypes.name, defaultValue: nil)
     private var listLayoutTypes: [String: TodoListLayoutType]?
+    
+    @CloudStored(key: Key.groupCompletedTasks.name, defaultValue: true)
+    var groupCompletedTasks: Bool
     
     static let shared = TodoSetting()
     

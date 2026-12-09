@@ -7,8 +7,7 @@
 
 import Foundation
 
-class QuadrantHomeListInteractor: QuadrantListInteractor,
-                                    SettingAgentObserver {
+class QuadrantHomeListInteractor: QuadrantListInteractor {
 
     var didChangeSetting: ((QuadrantSetting.Key) -> Void)?
     
@@ -43,7 +42,7 @@ class QuadrantHomeListInteractor: QuadrantListInteractor,
     }
     
     // MARK: - SettingAgentObserver
-    func settingAgentDidChangeValue(for keyName: String) {
+    override func settingAgentDidChangeValue(for keyName: String) {
         guard let settingKey = QuadrantSetting.Key(name: keyName) else {
             return
         }

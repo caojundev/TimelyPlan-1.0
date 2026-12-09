@@ -46,39 +46,33 @@ extension Array where Element == TodoTask {
     }
     
     /// 按列表归类分组
-    func listClassifiedTaskGroups() -> [TodoGroup] {
-        var result = self.listClassifiedTasks()
-        var groups = [TodoGroup]()
-        
-        /// 收件箱
+    func listClassifiedTaskGroups(groupCompleted: Bool = true) -> [TodoGroup] {
         let inboxList = TodoSmartList.inbox.feature
-        if let inboxTasks = result[inboxList], inboxTasks.count > 0 {
-            let group = TodoGroup(identifier: inboxList.identifier)
-            group.title = inboxList.name
-            group.tasks = inboxTasks
-            groups.append(group)
+        let (result, completedTasks) = classifiedTasks(groupCompleted: groupCompleted) { task -> TodoListFeature? in
+            return task.list ?? inboxList
         }
-        
-        result[inboxList] = nil
-        
-        /// 用户列表
-        let sortedLists = result.keys.sorted { lList, rList in
+        let orderedLists = result.keys.filter { $0 != inboxList }.sorted { lList, rList in
             let lName = lList.name ?? ""
             let rName = rList.name ?? ""
             return lName.localizedStandardCompare(rName) == .orderedAscending
         }
-
-        for list in sortedLists {
-            if let tasks = result[list], tasks.count > 0 {
-                let group = TodoGroup(identifier: list.identifier)
-                group.title = list.name ?? resGetString("Untitled")
-                group.tasks = tasks
-                group.dataItem = list
-                groups.append(group)
-            }
-        }
-
-        return groups
+        
+        let groups = taskGroups(from: result,
+                                orderedBy: [inboxList] + orderedLists,
+                                identifier: { $0.identifier },
+                                title: { list in
+                                    if list == inboxList {
+                                        return list.name
+                                    }
+                                    return list.name ?? resGetString("Untitled")
+                                },
+                                dataItem: { list -> Any? in
+                                    if list == inboxList {
+                                        return nil
+                                    }
+                                    return list
+                                })
+        return groupsByAppendingCompletedGroup(groups, completedTasks: completedTasks)
     }
     
     /// 按完成状态归类分组
@@ -93,111 +87,101 @@ extension Array where Element == TodoTask {
                 groups.append(group)
             }
         }
-
+        
         return groups
     }
        
     /// 按开始日期归类分组
-    func startDateClassifiedTaskGroups() -> [TodoGroup] {
-        let dic = startDateClassifiedTasks()
-        var groups = [TodoGroup]()
-        TodoTaskStartDateType.allCases.forEach { type in
-            if let tasks = dic[type], tasks.count > 0 {
-                let group = TodoGroup(identifier: type.identifier)
-                group.title = type.title
-                group.tasks = tasks
-                groups.append(group)
-            }
-        }
-
-        return groups
+    func startDateClassifiedTaskGroups(groupCompleted: Bool = true) -> [TodoGroup] {
+        let (dic, completedTasks) = classifiedTasks(keys: TodoTaskStartDateType.allCases,
+                                                    groupCompleted: groupCompleted) { $0.startDateType }
+        let groups = taskGroups(from: dic,
+                                orderedBy: TodoTaskStartDateType.allCases,
+                                identifier: { $0.identifier },
+                                title: { $0.title })
+        return groupsByAppendingCompletedGroup(groups, completedTasks: completedTasks)
     }
     
     /// 按截止日期归类分组
-    func dueDateClassifiedTaskGroups() -> [TodoGroup] {
-        let dic = dueDateClassifiedTasks()
-        var groups = [TodoGroup]()
-        TodoTaskDueDateType.allCases.forEach { type in
-            if let tasks = dic[type], tasks.count > 0 {
-                let group = TodoGroup(identifier: type.identifier)
-                group.title = type.title
-                group.tasks = tasks
-                groups.append(group)
-            }
-        }
-    
-        return groups
+    func dueDateClassifiedTaskGroups(groupCompleted: Bool = true) -> [TodoGroup] {
+        let (dic, completedTasks) = classifiedTasks(keys: TodoTaskDueDateType.allCases,
+                                                    groupCompleted: groupCompleted) { $0.dueDateType }
+        let groups = taskGroups(from: dic,
+                                orderedBy: TodoTaskDueDateType.allCases,
+                                identifier: { $0.identifier },
+                                title: { $0.title })
+        return groupsByAppendingCompletedGroup(groups, completedTasks: completedTasks)
     }
     
-    func completionDateClassifiedTaskGroups() -> [TodoGroup] {
-        let dic = completionDateClassifiedTasks()
-        var groups = [TodoGroup]()
-        TodoTaskCompletionDateType.allCases.forEach { type in
-            if let tasks = dic[type], tasks.count > 0 {
-                let group = TodoGroup(identifier: type.identifier)
-                group.title = type.title
-                group.tasks = tasks
-                groups.append(group)
-            }
-        }
-    
-        return groups
+    /// 按完成日期归类分组
+    func completionDateClassifiedTaskGroups(groupCompleted: Bool = true) -> [TodoGroup] {
+        let (dic, completedTasks) = classifiedTasks(keys: TodoTaskCompletionDateType.allCases,
+                                                    groupCompleted: groupCompleted) { $0.completionDateType }
+        let groups = taskGroups(from: dic,
+                                orderedBy: TodoTaskCompletionDateType.allCases,
+                                identifier: { $0.identifier },
+                                title: { $0.title })
+        return groupsByAppendingCompletedGroup(groups, completedTasks: completedTasks)
     }
     
     /// 按优先级归类分组
-    func priorityClassifiedTaskGroups() -> [TodoGroup] {
-        let dic = priorityClassifiedTasks()
-        var groups = [TodoGroup]()
-        TodoTaskPriority.priorities.forEach { priority in
-            if let tasks = dic[priority], tasks.count > 0 {
-                let group = TodoGroup(identifier: priority.identifier)
-                group.title = priority.title
-                group.tasks = tasks
-                groups.append(group)
-            }
-        }
-    
-        return groups
+    func priorityClassifiedTaskGroups(groupCompleted: Bool = true) -> [TodoGroup] {
+        let priorities = TodoTaskPriority.priorities
+        let (dic, completedTasks) = classifiedTasks(keys: priorities,
+                                                    groupCompleted: groupCompleted) { $0.priority }
+        let groups = taskGroups(from: dic,
+                                orderedBy: priorities,
+                                identifier: { $0.identifier },
+                                title: { $0.title })
+        return groupsByAppendingCompletedGroup(groups, completedTasks: completedTasks)
     }
     
     /// 按自定义板块归类分组
-    func customSectionClassifiedTaskGroups() -> [TodoGroup] {
-        let dic = customSectionClassifiedTasks()
-        let orderedSectionTasks = dic.sorted {
-            return $0.key.order < $1.key.order
+    func customSectionClassifiedTaskGroups(groupCompleted: Bool = true) -> [TodoGroup] {
+        let (dic, completedTasks) = classifiedTasks(groupCompleted: groupCompleted) { task -> TodoSectionFeature? in
+            return task.section
         }
-        
-        var groups = [TodoGroup]()
-        for (section, sectionTasks) in orderedSectionTasks {
-            let group = TodoGroup(identifier: section.identifier)
-            group.title = section.name ?? resGetString("None Section")
-            group.tasks = sectionTasks
-            group.dataItem = section /// 绑定分组板块信息
-            groups.append(group)
-        }
-    
-        return groups
+        let groups = taskGroups(from: dic,
+                                orderedBy: dic.keys.sorted { $0.order < $1.order },
+                                identifier: { $0.identifier },
+                                title: { $0.name ?? resGetString("None Section") },
+                                dataItem: { $0 as Any? })
+        return groupsByAppendingCompletedGroup(groups, completedTasks: completedTasks)
     }
 
     // MARK: - 归类任务字典
     
-    // 将任务按列表归类并存储在字典中
-    func listClassifiedTasks() -> [TodoListFeature: Array<Element>] {
-        let inboxList = TodoSmartList.inbox.feature
-        var listTasksDic: [TodoListFeature: Array<Element>] = [:]
+    /// 按指定键归类任务；遍历时同步收集已完成任务，避免二次筛选
+    private func classifiedTasks<Key: Hashable>(keys: [Key] = [],
+                                                groupCompleted: Bool,
+                                                category: (Element) -> Key?) -> (tasks: [Key: Array<Element>], completed: [Element]) {
+        var result: [Key: Array<Element>] = [:]
+        keys.forEach { result[$0] = [] }
+        var completedTasks = [Element]()
+        
         for task in self {
-            let list = task.list ?? inboxList
-            if listTasksDic[list] == nil {
-                listTasksDic[list] = []
+            if groupCompleted && task.isCompleted {
+                completedTasks.append(task)
+                continue
             }
             
-            listTasksDic[list]?.append(task)
+            if let key = category(task) {
+                result[key, default: []].append(task)
+            }
         }
         
-        return listTasksDic
+        return (result, completedTasks)
+    }
+    
+    /// 将任务按列表归类并存储在字典中
+    func listClassifiedTasks(groupCompleted: Bool = true) -> [TodoListFeature: Array<Element>] {
+        let inboxList = TodoSmartList.inbox.feature
+        return classifiedTasks(groupCompleted: groupCompleted) { task -> TodoListFeature? in
+            return task.list ?? inboxList
+        }.tasks
     }
 
-    // 将待办任务按完成状态归类并存储在字典中
+    /// 将待办任务按完成状态归类并存储在字典中
     func statusClassifiedTasks() -> [TodoTaskStaus: Array<Element>] {
         var tasks: [TodoTaskStaus: Array<Element>] = [:]
         TodoTaskStaus.allCases.forEach { status in
@@ -216,70 +200,76 @@ extension Array where Element == TodoTask {
     }
     
     /// 将待办任务按开始日期类型归类并存储在字典中
-    func startDateClassifiedTasks() -> [TodoTaskStartDateType: Array<Element>] {
-        var tasks: [TodoTaskStartDateType: Array<Element>] = [:]
-        TodoTaskStartDateType.allCases.forEach { type in
-            tasks[type] = []
-        }
-        
-        for task in self {
-            tasks[task.startDateType]?.append(task)
-        }
-        
-        return tasks
+    func startDateClassifiedTasks(groupCompleted: Bool = true) -> [TodoTaskStartDateType: Array<Element>] {
+        return classifiedTasks(keys: TodoTaskStartDateType.allCases,
+                               groupCompleted: groupCompleted) { $0.startDateType }.tasks
     }
     
     /// 将待办任务按截止日期类型归类并存储在字典中
-    func dueDateClassifiedTasks() -> [TodoTaskDueDateType: Array<Element>] {
-        var tasks: [TodoTaskDueDateType: Array<Element>] = [:]
-        TodoTaskDueDateType.allCases.forEach { type in
-            tasks[type] = []
-        }
-        
-        for task in self {
-            tasks[task.dueDateType]?.append(task)
-        }
-        
-        return tasks
+    func dueDateClassifiedTasks(groupCompleted: Bool = true) -> [TodoTaskDueDateType: Array<Element>] {
+        return classifiedTasks(keys: TodoTaskDueDateType.allCases,
+                               groupCompleted: groupCompleted) { $0.dueDateType }.tasks
     }
     
     /// 按完成日期类型归类并存储在字典中
-    func completionDateClassifiedTasks() -> [TodoTaskCompletionDateType: Array<Element>] {
-        var tasks: [TodoTaskCompletionDateType: Array<Element>] = [:]
-        TodoTaskCompletionDateType.allCases.forEach { type in
-            tasks[type] = []
-        }
-        
-        for task in self {
-            if let dateType = task.completionDateType {
-                tasks[dateType]?.append(task)
-            }
-        }
-        
-        return tasks
+    func completionDateClassifiedTasks(groupCompleted: Bool = true) -> [TodoTaskCompletionDateType: Array<Element>] {
+        return classifiedTasks(keys: TodoTaskCompletionDateType.allCases,
+                               groupCompleted: groupCompleted) { $0.completionDateType }.tasks
     }
     
     /// 将待办任务按优先级归类并存储在字典中
-    func priorityClassifiedTasks() -> [TodoTaskPriority: Array<Element>] {
-        var tasks: [TodoTaskPriority: Array<Element>] = [:]
-        TodoTaskPriority.allCases.forEach { priority in
-            tasks[priority] = []
-        }
-        
-        for task in self {
-            tasks[task.priority]?.append(task)
-        }
-        
-        return tasks
+    func priorityClassifiedTasks(groupCompleted: Bool = true) -> [TodoTaskPriority: Array<Element>] {
+        return classifiedTasks(keys: TodoTaskPriority.allCases,
+                               groupCompleted: groupCompleted) { $0.priority }.tasks
     }
     
     /// 将待办任务按板块归类并存储在字典中
-    func customSectionClassifiedTasks() -> [TodoSectionFeature: Array<Element>] {
-        var tasks: [TodoSectionFeature: Array<Element>] = [:]
-        for task in self {
-            tasks[task.section, default: []].append(task)
+    func customSectionClassifiedTasks(groupCompleted: Bool = true) -> [TodoSectionFeature: Array<Element>] {
+        return classifiedTasks(groupCompleted: groupCompleted) { task -> TodoSectionFeature? in
+            return task.section
+        }.tasks
+    }
+    
+    // MARK: - 分组辅助
+    
+    /// 按指定顺序从归类字典构建非空分组
+    private func taskGroups<Key: Hashable>(from dictionary: [Key: Array<Element>],
+                                           orderedBy keys: [Key],
+                                           identifier: (Key) -> String,
+                                           title: (Key) -> String?,
+                                           dataItem: ((Key) -> Any?)? = nil) -> [TodoGroup] {
+        var groups = [TodoGroup]()
+        for key in keys {
+            guard let tasks = dictionary[key], tasks.count > 0 else {
+                continue
+            }
+            
+            let group = TodoGroup(identifier: identifier(key))
+            group.title = title(key)
+            group.tasks = tasks
+            if let provider = dataItem {
+                group.dataItem = provider(key)
+            }
+            groups.append(group)
         }
         
-        return tasks
+        return groups
+    }
+    
+    /// 将已完成任务独立成末尾分组
+    private func groupsByAppendingCompletedGroup(_ groups: [TodoGroup],
+                                                 completedTasks: [Element]) -> [TodoGroup] {
+        guard completedTasks.count > 0 else {
+            return groups
+        }
+        
+        let status = GoalTaskCompletionStatus.completed
+        let group = TodoGroup(identifier: status.identifier)
+        group.title = status.title
+        group.tasks = completedTasks
+        
+        var result = groups
+        result.append(group)
+        return result
     }
 }

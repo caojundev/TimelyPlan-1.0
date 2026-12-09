@@ -70,7 +70,8 @@ class TodoTaskSelectViewModel {
             DispatchQueue.global(qos: .userInitiated).async {
                 let groups = TodoListInteractor.groups(for: tasks,
                                                           groupType: .list,
-                                                          sort: self.sort)
+                                                          sort: self.sort,
+                                                          groupCompleted: TodoSetting.shared.groupCompletedTasks)
                 DispatchQueue.main.async {
                     guard self.requestManager.shouldProceed(with: requestID) else {
                         return
