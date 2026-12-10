@@ -290,10 +290,10 @@ class PaywallViewController: TPViewController {
     
     private func setupReminderView() {
         reminderView.onTapPrivacy = {
-            #warning("打开隐私政策")
+            AppLinkUtil.openPrivacyPolicy()
         }
         reminderView.onTapTerms = {
-            #warning("打开服务条款")
+            AppLinkUtil.openTerms()
         }
         
         contentView.addSubview(reminderView)

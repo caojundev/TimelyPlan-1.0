@@ -119,6 +119,6 @@ class TPPermissionDeniedView: UIView {
     
     @objc func clickAllowAccess() {
         TPImpactFeedback.impactWithLightStyle()
-        AppSettingUtil.openSettings()
+        AppLinkUtil.openSystemSettings()
     }
 }

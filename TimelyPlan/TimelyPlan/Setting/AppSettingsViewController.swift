@@ -103,10 +103,24 @@ class AppSettingsViewController: BaseSettingViewController,
         return cellItem
     }()
     
+    // 通知
+    lazy var notificationCellItem: TPImageInfoTableCellItem = {
+        let cellItem = TPImageInfoTableCellItem(accessoryType: .disclosureIndicator)
+        cellItem.imageConfig = imageConfig
+        cellItem.imageName = "setting_notification_32"
+        cellItem.title = resGetString("Notification")
+        cellItem.didSelectHandler = { [weak self] in
+            self?.clickNotification()
+        }
+        
+        return cellItem
+    }()
+    
     lazy var generalSectionController: TPTableItemSectionController = {
         let sectionController = TPTableItemSectionController()
         sectionController.headerItem.height = normalHeaderHeight
         sectionController.cellItems = [sideMenuCellItem,
+                                       notificationCellItem,
                                        hapticFeedbackCellItem,
                                        languageCellItem]
         return sectionController
@@ -237,12 +251,13 @@ class AppSettingsViewController: BaseSettingViewController,
     // MARK: - 关于
     lazy var aboutCellItem: TPImageInfoTextValueTableCellItem = {
         let cellItem = TPImageInfoTextValueTableCellItem()
+        cellItem.accessoryType = .disclosureIndicator
         cellItem.imageConfig = imageConfig
         cellItem.imageName = "setting_abount_32"
         cellItem.title = resGetString("About")
         
         var valueConfig: TPTextAccessoryConfig = .valueText("V\(Bundle.main.releaseVersion)")
-        valueConfig.valueMargins = UIEdgeInsets(right: 16.0)
+        valueConfig.valueMargins = UIEdgeInsets(right: 4.0)
         cellItem.valueConfig = valueConfig
         cellItem.didSelectHandler = { [weak self] in
             self?.clickAbount()
@@ -447,20 +462,16 @@ class AppSettingsViewController: BaseSettingViewController,
     }
     
     private func clickSideMenu() {
-        let vc = AppSideMenuSettingViewController(style: .insetGrouped)
+        let vc = AppSettingSideMenuViewController(style: .insetGrouped)
         navigationController?.pushViewController(vc, animated: true)
     }
     
     private func writeReview() {
-        if let reviewURL = URL(string: AppConfig.reviewLink) {
-            UIApplication.shared.open(reviewURL,
-                                      options: [:],
-                                      completionHandler: nil)
-        }
+        AppLinkUtil.openWriteReview()
     }
     
     private func shareApp() {
-        guard let shareURL = URL(string: AppConfig.detailLink) else { return }
+        guard let shareURL = AppLinkUtil.url(with: AppConfig.detailLink) else { return }
         let shareText = resGetString("Timely Plan: To-do · Matrix · Focus Timer — one app does it all 🚀")
         let activityItems: [Any] = [shareText, shareURL]
         let activityVC = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
@@ -481,14 +492,19 @@ class AppSettingsViewController: BaseSettingViewController,
     }
 
     private func clickLanguage() {
-        AppSettingUtil.openSettings()
+        AppLinkUtil.openSystemSettings()
+    }
+    
+    private func clickNotification() {
+        let vc = AppSettingNotificationViewController()
+        vc.isPushed = true
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     private func clickAbount() {
-    #if DEBUG
-        let previewVC = LocalNotificationPreviewViewController()
-        navigationController?.pushViewController(previewVC, animated: true)
-    #endif
+        let vc = AppSettingAboutViewController()
+        vc.isPushed = true
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     private func clickFlipClock() {
@@ -496,6 +512,11 @@ class AppSettingsViewController: BaseSettingViewController,
         vc.modalPresentationStyle = .fullScreen
         vc.show()
     }
+
+    // #if DEBUG
+    //     let previewVC = LocalNotificationPreviewViewController()
+    //     navigationController?.pushViewController(previewVC, animated: true)
+    // #endif
     
 }
 

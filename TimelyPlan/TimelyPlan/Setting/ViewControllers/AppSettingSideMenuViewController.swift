@@ -1,5 +1,5 @@
 //
-//  AppSideMenuSettingViewController.swift
+//  AppSettingSideMenuViewController.swift
 //  TimelyPlan
 //
 //  Created by caojun on 2026/10/2.
@@ -9,11 +9,11 @@ import Foundation
 import UIKit
 
 /// 侧边栏菜单显示与排序设置
-class AppSideMenuSettingViewController: TPTableSectionsViewController {
+class AppSettingSideMenuViewController: TPTableSectionsViewController {
     
     private var reorder: TPTableDragInsertReorder?
     
-    private let menuSectionController = AppSideMenuSettingSectionController()
+    private let menuSectionController = AppSettingSideMenuSectionController()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -49,7 +49,7 @@ class AppSideMenuSettingViewController: TPTableSectionsViewController {
     }
 }
 
-class AppSideMenuSettingSectionController: TPTableItemSectionController,
+class AppSettingSideMenuSectionController: TPTableItemSectionController,
                                            TPTableDragInsertReorderDelegate {
     
     /// 可调整顺序的菜单类型
@@ -63,7 +63,7 @@ class AppSideMenuSettingSectionController: TPTableItemSectionController,
         self.hiddenTypes = Set(AppState.shared.hiddenSideMenuTypes)
         super.init()
         self.headerItem.height = 10.0
-        var cellItems = [AppSideMenuSettingCellItem]()
+        var cellItems = [AppSettingSideMenuCellItem]()
         for menuType in menuTypes {
             cellItems.append(makeCellItem(for: menuType))
         }
@@ -72,8 +72,8 @@ class AppSideMenuSettingSectionController: TPTableItemSectionController,
     }
     
     /// 创建菜单对应的开关单元格条目
-    private func makeCellItem(for menuType: SideMenuType) -> AppSideMenuSettingCellItem {
-        let cellItem = AppSideMenuSettingCellItem(menuType: menuType)
+    private func makeCellItem(for menuType: SideMenuType) -> AppSettingSideMenuCellItem {
+        let cellItem = AppSettingSideMenuCellItem(menuType: menuType)
         cellItem.updater = { [weak self] in
             self?.updateCellItem(for: menuType)
         }
@@ -94,13 +94,13 @@ class AppSideMenuSettingSectionController: TPTableItemSectionController,
         cellItem.isOn = menuType.isFixedOnSideMenu || !hiddenTypes.contains(menuType)
     }
     
-    private func cellItem(for menuType: SideMenuType) -> AppSideMenuSettingCellItem? {
+    private func cellItem(for menuType: SideMenuType) -> AppSettingSideMenuCellItem? {
         guard let cellItems = self.cellItems else {
             return nil
         }
         
         for cellItem in cellItems where cellItem.identifier == menuType.rawValue {
-            return cellItem as? AppSideMenuSettingCellItem
+            return cellItem as? AppSettingSideMenuCellItem
         }
         
         return nil
@@ -151,7 +151,7 @@ class AppSideMenuSettingSectionController: TPTableItemSectionController,
     }
 }
 
-class AppSideMenuSettingCellItem: TPSwitchTableCellItem {
+class AppSettingSideMenuCellItem: TPSwitchTableCellItem {
     
     /// 拖动排序控件宽度
     static let reorderControlWidth: CGFloat = 24.0
@@ -190,12 +190,12 @@ class AppSideMenuSettingCellItem: TPSwitchTableCellItem {
         self.imageName = menuType.iconName
         self.title = menuType.title
         self.isOn = menuType.isFixedOnSideMenu || !AppState.shared.hiddenSideMenuTypes.contains(menuType)
-        self.registerClass = AppSideMenuSettingCell.self
+        self.registerClass = AppSettingSideMenuCell.self
         self.rightViewMargins = UIEdgeInsets(right: 8.0)
     }
 }
 
-class AppSideMenuSettingCell: TPSwitchTableCell {
+class AppSettingSideMenuCell: TPSwitchTableCell {
     
     /// 拖动排序提示图标
     let reorderControl: UIImageView = {
@@ -216,22 +216,22 @@ class AppSideMenuSettingCell: TPSwitchTableCell {
     
     override func updateCellStyle() {
         super.updateCellStyle()
-        if let cellItem = cellItem as? AppSideMenuSettingCellItem {
+        if let cellItem = cellItem as? AppSettingSideMenuCellItem {
             switchButton.isHidden = !cellItem.showsSwitch
         }
     }
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        let handleWidth = AppSideMenuSettingCellItem.reorderControlWidth
-        let margin = AppSideMenuSettingCellItem.reorderControlMargin
+        let handleWidth = AppSettingSideMenuCellItem.reorderControlWidth
+        let margin = AppSettingSideMenuCellItem.reorderControlMargin
         
         reorderControl.size = CGSize(width: handleWidth, height: handleWidth)
         reorderControl.left = rightViewSize.width - handleWidth
         reorderControl.centerY = rightViewSize.halfHeight
         reorderControl.updateImage(withColor: resGetColor(.title))
         
-        guard let cellItem = cellItem as? AppSideMenuSettingCellItem, cellItem.showsSwitch else {
+        guard let cellItem = cellItem as? AppSettingSideMenuCellItem, cellItem.showsSwitch else {
             return
         }
         

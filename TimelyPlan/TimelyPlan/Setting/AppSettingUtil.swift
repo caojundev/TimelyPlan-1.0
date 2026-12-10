@@ -9,15 +9,6 @@ import Foundation
 
 class AppSettingUtil {
     
-    /// 打开设置页
-    static func openSettings() {
-        if let appSettingsURL = URL(string: UIApplication.openSettingsURLString) {
-            if UIApplication.shared.canOpenURL(appSettingsURL) {
-                UIApplication.shared.open(appSettingsURL, options: [:], completionHandler: nil)
-            }
-        }
-    }
-    
     // MARK: - 语言
     /// App 当前实际使用的语言标识符（BCP-47，如 "zh-Hans"、"en"、"ja"）
     static var currentLanguage: String {

@@ -24,6 +24,23 @@ struct AppConfig {
         return String(format: AppStoreLinks.manageSubscriptions, appId)
     }
     
+    // MARK: - 法务链接
+#warning("TODO: 待补充正式链接")
+    /// 服务条款链接
+    static let termsLink = ""
+    
+#warning("TODO: 待补充正式链接")
+    /// 隐私政策链接
+    static let privacyLink = ""
+    
+    // MARK: - 备案信息
+#warning("TODO: 待补充正式备案号")
+    /// 备案号
+    static let recordNumber = "xxxxxx"
+    
+    /// 备案号查询链接
+    static let recordNumberLink = "https://beian.miit.gov.cn"
+    
     // MARK: - 内购
     /// 内购商品配置
     struct IAP {

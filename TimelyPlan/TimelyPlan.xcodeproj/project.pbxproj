@@ -1542,6 +1542,7 @@
 		E59E71632DB7DBBC00744C68 /* CalendarStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E71622DB7DBBC00744C68 /* CalendarStripView.swift */; };
 		E59E71652DB892C400744C68 /* CalendarMonthDayConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E71642DB892C400744C68 /* CalendarMonthDayConfig.swift */; };
 		E59E716A2DB921E600744C68 /* CalendarEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E71692DB921E600744C68 /* CalendarEvent.swift */; };
+		E5A1B2C42FEB6D0000ABCDEF /* AppLinkUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A1B2C32FEB6D0000ABCDEF /* AppLinkUtil.swift */; };
 		E5A1C0DE31A1B2C3D4E5F602 /* MyDayTimelinePageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A1C0DE31A1B2C3D4E5F601 /* MyDayTimelinePageViewController.swift */; };
 		E5A1C0DE31A1B2C3D4E5F604 /* MyDaySingleDateTimelineViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A1C0DE31A1B2C3D4E5F603 /* MyDaySingleDateTimelineViewController.swift */; };
 		E5A1C2D42F9A4B5C00D1E2F3 /* MainJumpBackButtonManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A1C2D32F9A4B5C00D1E2F3 /* MainJumpBackButtonManager.swift */; };
@@ -1647,6 +1648,7 @@
 		E5B2BC852F6E356A00DC1721 /* HabitRecordListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2BC842F6E356A00DC1721 /* HabitRecordListCell.swift */; };
 		E5B2BC882F6E7CCD00DC1721 /* HabitRecordListSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2BC872F6E7CCD00DC1721 /* HabitRecordListSectionController.swift */; };
 		E5B2BC8A2F6E7DA400DC1721 /* HabitRecordMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2BC892F6E7DA400DC1721 /* HabitRecordMenuController.swift */; };
+		E5B2D2F630CA5B81008F75CD /* AppSettingAboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */; };
 		E5B33D3C2F80B15E00939C3E /* TodoBaseListSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B33D3B2F80B15E00939C3E /* TodoBaseListSelectViewController.swift */; };
 		E5B33D402F80B30700939C3E /* TodoBaseListPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B33D3F2F80B30700939C3E /* TodoBaseListPickerViewController.swift */; };
 		E5B33D582F80E66E00939C3E /* TaskScheduleEditDateSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B33D462F80E66E00939C3E /* TaskScheduleEditDateSectionController.swift */; };
@@ -2748,6 +2750,9 @@
 		E5D8339B2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D8338D2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@3x.png */; };
 		E5D8339C2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D8338E2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png */; };
 		E5D8339D2DAB64D60012ABF3 /* todo_task_progress_reset_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D8338F2DAB64D60012ABF3 /* todo_task_progress_reset_24@3x.png */; };
+		E5D866E830CAFCB100BC799A /* setting_notification_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D866E630CAFCB000BC799A /* setting_notification_32@2x.png */; };
+		E5D866E930CAFCB100BC799A /* setting_notification_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D866E730CAFCB100BC799A /* setting_notification_32@3x.png */; };
+		E5D866EB30CAFF0000BC799A /* AppSettingNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */; };
 		E5D955FC305FFC5900D5CAB0 /* CountdownMilestone.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D955FB305FFC5900D5CAB0 /* CountdownMilestone.swift */; };
 		E5D955FF3060143E00D5CAB0 /* CountdownReminderEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D955FE3060143E00D5CAB0 /* CountdownReminderEditViewController.swift */; };
 		E5D9560130601AFE00D5CAB0 /* CountdownMilestoneEditSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9560030601AFE00D5CAB0 /* CountdownMilestoneEditSectionController.swift */; };
@@ -2819,7 +2824,7 @@
 		E5E2771E2D3E099C004EC522 /* todo_list_option_sort_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E277162D3E099C004EC522 /* todo_list_option_sort_24@2x.png */; };
 		E5E2771F2D3E099C004EC522 /* todo_list_option_select_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E277172D3E099C004EC522 /* todo_list_option_select_24@2x.png */; };
 		E5E277202D3E099C004EC522 /* todo_list_option_showCompleted_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E277182D3E099C004EC522 /* todo_list_option_showCompleted_24@2x.png */; };
-		E5E4070F306FE01600673727 /* AppSideMenuSettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E4070E306FE01500673727 /* AppSideMenuSettingViewController.swift */; };
+		E5E4070F306FE01600673727 /* AppSettingSideMenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E4070E306FE01500673727 /* AppSettingSideMenuViewController.swift */; };
 		E5E40715306FE02900673727 /* calnedar_panelStyle_4_4_horizontal@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E40711306FE02700673727 /* calnedar_panelStyle_4_4_horizontal@3x.png */; };
 		E5E40716306FE02900673727 /* calnedar_panelStyle_4_4_horizontal@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E40712306FE02700673727 /* calnedar_panelStyle_4_4_horizontal@2x.png */; };
 		E5E40717306FE02900673727 /* calendar_panelStyle_3_4_vertical@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E40713306FE02700673727 /* calendar_panelStyle_3_4_vertical@3x.png */; };
@@ -4752,6 +4757,7 @@
 		E59E71622DB7DBBC00744C68 /* CalendarStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarStripView.swift; sourceTree = "<group>"; };
 		E59E71642DB892C400744C68 /* CalendarMonthDayConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMonthDayConfig.swift; sourceTree = "<group>"; };
 		E59E71692DB921E600744C68 /* CalendarEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEvent.swift; sourceTree = "<group>"; };
+		E5A1B2C32FEB6D0000ABCDEF /* AppLinkUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinkUtil.swift; sourceTree = "<group>"; };
 		E5A1C0DE31A1B2C3D4E5F601 /* MyDayTimelinePageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimelinePageViewController.swift; sourceTree = "<group>"; };
 		E5A1C0DE31A1B2C3D4E5F603 /* MyDaySingleDateTimelineViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDaySingleDateTimelineViewController.swift; sourceTree = "<group>"; };
 		E5A1C2D32F9A4B5C00D1E2F3 /* MainJumpBackButtonManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainJumpBackButtonManager.swift; sourceTree = "<group>"; };
@@ -4857,6 +4863,7 @@
 		E5B2BC842F6E356A00DC1721 /* HabitRecordListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordListCell.swift; sourceTree = "<group>"; };
 		E5B2BC872F6E7CCD00DC1721 /* HabitRecordListSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordListSectionController.swift; sourceTree = "<group>"; };
 		E5B2BC892F6E7DA400DC1721 /* HabitRecordMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordMenuController.swift; sourceTree = "<group>"; };
+		E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingAboutViewController.swift; sourceTree = "<group>"; };
 		E5B33D3B2F80B15E00939C3E /* TodoBaseListSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoBaseListSelectViewController.swift; sourceTree = "<group>"; };
 		E5B33D3F2F80B30700939C3E /* TodoBaseListPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoBaseListPickerViewController.swift; sourceTree = "<group>"; };
 		E5B33D462F80E66E00939C3E /* TaskScheduleEditDateSectionController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TaskScheduleEditDateSectionController.swift; sourceTree = "<group>"; };
@@ -5973,6 +5980,9 @@
 		E5D8338D2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_progress_initialValue_24@3x.png"; sourceTree = "<group>"; };
 		E5D8338E2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_progress_initialValue_24@2x.png"; sourceTree = "<group>"; };
 		E5D8338F2DAB64D60012ABF3 /* todo_task_progress_reset_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_progress_reset_24@3x.png"; sourceTree = "<group>"; };
+		E5D866E630CAFCB000BC799A /* setting_notification_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_notification_32@2x.png"; sourceTree = "<group>"; };
+		E5D866E730CAFCB100BC799A /* setting_notification_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_notification_32@3x.png"; sourceTree = "<group>"; };
+		E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingNotificationViewController.swift; sourceTree = "<group>"; };
 		E5D955FB305FFC5900D5CAB0 /* CountdownMilestone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownMilestone.swift; sourceTree = "<group>"; };
 		E5D955FE3060143E00D5CAB0 /* CountdownReminderEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownReminderEditViewController.swift; sourceTree = "<group>"; };
 		E5D9560030601AFE00D5CAB0 /* CountdownMilestoneEditSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownMilestoneEditSectionController.swift; sourceTree = "<group>"; };
@@ -6044,7 +6054,7 @@
 		E5E277162D3E099C004EC522 /* todo_list_option_sort_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_option_sort_24@2x.png"; sourceTree = "<group>"; };
 		E5E277172D3E099C004EC522 /* todo_list_option_select_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_option_select_24@2x.png"; sourceTree = "<group>"; };
 		E5E277182D3E099C004EC522 /* todo_list_option_showCompleted_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_option_showCompleted_24@2x.png"; sourceTree = "<group>"; };
-		E5E4070E306FE01500673727 /* AppSideMenuSettingViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppSideMenuSettingViewController.swift; sourceTree = "<group>"; };
+		E5E4070E306FE01500673727 /* AppSettingSideMenuViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppSettingSideMenuViewController.swift; sourceTree = "<group>"; };
 		E5E40711306FE02700673727 /* calnedar_panelStyle_4_4_horizontal@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calnedar_panelStyle_4_4_horizontal@3x.png"; sourceTree = "<group>"; };
 		E5E40712306FE02700673727 /* calnedar_panelStyle_4_4_horizontal@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calnedar_panelStyle_4_4_horizontal@2x.png"; sourceTree = "<group>"; };
 		E5E40713306FE02700673727 /* calendar_panelStyle_3_4_vertical@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calendar_panelStyle_3_4_vertical@3x.png"; sourceTree = "<group>"; };
@@ -10137,13 +10147,11 @@
 			isa = PBXGroup;
 			children = (
 				E5E58CE8307BCCEB00121283 /* Base */,
-				E5E58CCF307BB54B00121283 /* MemberBanner */,
+				E5B2D2F430CA5AE2008F75CD /* ViewControllers */,
+				E5B2D2F330CA5A4B008F75CD /* Upgrade */,
 				E583896A2F7749DF003C30A4 /* AppSetting.swift */,
 				E5FF4EC52FEB6C7400282416 /* AppSettingUtil.swift */,
 				E55549642F76C10A00C9460D /* AppSettingsViewController.swift */,
-				E5E4070E306FE01500673727 /* AppSideMenuSettingViewController.swift */,
-				E5A1EC8D307495A700FCE0A3 /* AppProUpgradeBannerView.swift */,
-				E5E58CEE307C8C3C00121283 /* AppBannerRepresentable.swift */,
 			);
 			path = Setting;
 			sourceTree = "<group>";
@@ -10810,6 +10818,8 @@
 				E563F1D52FE9184100DF86BB /* setting_abount_32@3x.png */,
 				E563F1D82FE9184200DF86BB /* setting_share_32@2x.png */,
 				E563F1D32FE9184000DF86BB /* setting_share_32@3x.png */,
+				E5D866E630CAFCB000BC799A /* setting_notification_32@2x.png */,
+				E5D866E730CAFCB100BC799A /* setting_notification_32@3x.png */,
 			);
 			path = settting;
 			sourceTree = "<group>";
@@ -12477,6 +12487,26 @@
 				E5C41D000000000000000E03 /* WSCalendarUpcomingContentInteractor.swift */,
 			);
 			path = Common;
+			sourceTree = "<group>";
+		};
+		E5B2D2F330CA5A4B008F75CD /* Upgrade */ = {
+			isa = PBXGroup;
+			children = (
+				E5E58CCF307BB54B00121283 /* MemberBanner */,
+				E5A1EC8D307495A700FCE0A3 /* AppProUpgradeBannerView.swift */,
+				E5E58CEE307C8C3C00121283 /* AppBannerRepresentable.swift */,
+			);
+			path = Upgrade;
+			sourceTree = "<group>";
+		};
+		E5B2D2F430CA5AE2008F75CD /* ViewControllers */ = {
+			isa = PBXGroup;
+			children = (
+				E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */,
+				E5E4070E306FE01500673727 /* AppSettingSideMenuViewController.swift */,
+				E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */,
+			);
+			path = ViewControllers;
 			sourceTree = "<group>";
 		};
 		E5B33D3E2F80B2EF00939C3E /* Base */ = {
@@ -14565,6 +14595,7 @@
 			isa = PBXGroup;
 			children = (
 				E5BB9F192D3BF2C10089667A /* AppConfig.swift */,
+				E5A1B2C32FEB6D0000ABCDEF /* AppLinkUtil.swift */,
 				E5BB9F1F2D3BF2C10089667A /* SceneDelegate.swift */,
 				E5BB9F1E2D3BF2C10089667A /* AppDelegate.swift */,
 				E5BB9F1B2D3BF2C10089667A /* AppInitializer.swift */,
@@ -18736,6 +18767,7 @@
 				E53F32C82F699AC900B85B65 /* habit_report_skipped_20@2x.png in Resources */,
 				E544106630317F9200E398BE /* todo_task_step_addSubstep_24@2x.png in Resources */,
 				E565BE533072912400E851DB /* setting_unlockPro_32@2x.png in Resources */,
+				E5D866E930CAFCB100BC799A /* setting_notification_32@3x.png in Resources */,
 				E555494C2F7629CA00C9460D /* focus_timer_bind_countdown_32@2x.png in Resources */,
 				E5DC6E7430ACA4F500581B10 /* plugin_todoUserListTask_48@3x.png in Resources */,
 				E5C2BE6D30C91DF000DCD63E /* calendar_event_source_countdown_24@2x.png in Resources */,
@@ -18797,6 +18829,7 @@
 				E549437E30B000BE006EC04B /* plugin_action_addNext_24@3x.png in Resources */,
 				E58D47942F911F0A00CF8C9E /* task_type_todo_24@3x.png in Resources */,
 				E5D7D9662D43DBE000EC877A /* focus_timer_stopwatch_32@2x.png in Resources */,
+				E5D866E830CAFCB100BC799A /* setting_notification_32@2x.png in Resources */,
 				E56B945D2F8CD6D0001E488B /* todo_group_type_default_24@2x.png in Resources */,
 				E50D94BE2D451C1800F57957 /* placeholder_record_80@2x.png in Resources */,
 				E5C76BA62F74C0DD003FCCE3 /* focus_stats_group_task_24@2x.png in Resources */,
@@ -19437,6 +19470,7 @@
 				E58C9E192F4AF0DC0096B842 /* FocusTimelineLayout.swift in Sources */,
 				E58F469B2F7A9C120046FA96 /* TodoListMenuActionType.swift in Sources */,
 				E51F94213006178F00734910 /* FocusTimerScheduleEditSectionController.swift in Sources */,
+				E5D866EB30CAFF0000BC799A /* AppSettingNotificationViewController.swift in Sources */,
 				E5BB9E1C2D3BF0C70089667A /* NSManagedObject+Request.swift in Sources */,
 				E53F32B52F6948F900B85B65 /* HabitReportWeeklyHeaderView.swift in Sources */,
 				E5BB9E6C2D3BF0C70089667A /* TPCollectionSectionLayout.swift in Sources */,
@@ -19865,9 +19899,11 @@
 				E5F078D32F975D2300F94BDF /* TodoMultiDayScheduleDateRangeView.swift in Sources */,
 				E556BCDB2F5D9D8500CA20D9 /* HabitRecordProcessor.swift in Sources */,
 				E5BB9F202D3BF2C20089667A /* AppConfig.swift in Sources */,
+				E5A1B2C42FEB6D0000ABCDEF /* AppLinkUtil.swift in Sources */,
 				E50A7CEF2F8A401D0074F1A3 /* TodoTaskEditStepSectionController.swift in Sources */,
 				E5E58CE4307BB54E00121283 /* MemberBannerCheckBadgeView.swift in Sources */,
 				E5BB9B4F2D3BEF920089667A /* WKInterfaceButtonExtension.swift in Sources */,
+				E5B2D2F630CA5B81008F75CD /* AppSettingAboutViewController.swift in Sources */,
 				E5BB9D852D3BF0C50089667A /* LayoutConstants.swift in Sources */,
 				E5E58CE5307BB54E00121283 /* MemberBannerCard.swift in Sources */,
 				E558978D3055933D001F8F22 /* GoalTaskBindSearchResultSectionController.swift in Sources */,
@@ -20384,7 +20420,7 @@
 				E5320C472FCC3DAF001DFE98 /* CalendarEventListCell.swift in Sources */,
 				E5C41D000000000000000D11 /* CalendarEventDetailProvider.swift in Sources */,
 				E51501AB2D47DBC9008B2333 /* TPTableItemSectionController.swift in Sources */,
-				E5E4070F306FE01600673727 /* AppSideMenuSettingViewController.swift in Sources */,
+				E5E4070F306FE01600673727 /* AppSettingSideMenuViewController.swift in Sources */,
 				E5892FE3307926E1009BDE81 /* IAPConfiguration.swift in Sources */,
 				E5D7D9322D43933700EC877A /* FocusTimerSelectViewController.swift in Sources */,
 				E529ACCA2F7E0184000EA2F1 /* TodoSmartList.swift in Sources */,
