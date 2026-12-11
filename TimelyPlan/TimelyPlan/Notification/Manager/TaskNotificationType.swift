@@ -18,4 +18,5 @@ enum TaskNotificationType: String, Codable {
     case focus
     case goal
     case countdown
+    case appDaily
 }

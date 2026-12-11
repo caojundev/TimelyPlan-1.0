@@ -787,6 +787,35 @@ extension CDTodoTask {
         }
     }
     
+    /// 获取指定日期未完成任务
+    /// - Parameters:
+    ///   - date: 目标日期
+    ///   - includeOverdue: 是否包含今日之前已逾期但未完成的任务
+    static func fetchUncompletedTasks(on date: Date,
+                                      includeOverdue: Bool = true,
+                                      completion: @escaping ([CDTodoTask]?) -> Void) {
+        let range = DateInterval.rangeOfDay(date)
+        let scheduledPredicate = activeScheduledTaskPredicate(in: range, showCompleted: false)
+        
+        guard includeOverdue else {
+            fetchAll(matching: scheduledPredicate, sortBy: TodoTaskKey.startDate, ascending: true) { results in
+                completion(results as? [CDTodoTask])
+            }
+            return
+        }
+        
+        /// 今日之前已逾期且未完成的任务
+        var overdueConditions = scheduledConditions(showCompleted: false)
+        overdueConditions.append((TodoTaskKey.dueDate, .lessThan(Date().startOfDay())))
+        let overduePredicate = overdueConditions.andPredicate()
+        
+        let predicate = NSCompoundPredicate(orPredicateWithSubpredicates: [scheduledPredicate,
+                                                                           overduePredicate])
+        fetchAll(matching: predicate, sortBy: TodoTaskKey.startDate, ascending: true) { results in
+            completion(results as? [CDTodoTask])
+        }
+    }
+    
     /// 获取特定范围已完成任务
     static func fetchCompletedTasks(in range: DateInterval,
                                     completion: @escaping([CDTodoTask]?) -> Void) {

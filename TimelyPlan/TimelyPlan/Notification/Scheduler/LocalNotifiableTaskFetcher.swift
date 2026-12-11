@@ -41,17 +41,21 @@ class LocalNotifiableTaskFetcher: LocalNotifiableTaskProvider,
     
     private var countdownEventProvider = CountdownNotifiableEventProvider()
     
+    private var appDailyEventProvider = AppDailyNotifiableEventProvider()
+    
     init() {
         self.focusEventProvider.delegate = self
         self.todoTaskProvider.delegate = self
         self.habitTaskProvider.delegate = self
         self.goalTaskProvider.delegate = self
         self.countdownEventProvider.delegate = self
+        self.appDailyEventProvider.delegate = self
         self.providers = [self.focusEventProvider,
                           self.todoTaskProvider,
                           self.habitTaskProvider,
                           self.goalTaskProvider,
-                          self.countdownEventProvider]
+                          self.countdownEventProvider,
+                          self.appDailyEventProvider]
     }
     
     func fetchNotifiableTasks(completion: @escaping([LocalNotifiable]) -> Void) {

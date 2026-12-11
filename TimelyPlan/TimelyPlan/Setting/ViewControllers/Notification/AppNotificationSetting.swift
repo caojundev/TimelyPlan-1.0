@@ -8,7 +8,7 @@
 import Foundation
 
 /// 通知设置信息
-struct AppNotificationSetting: Codable {
+struct AppNotificationSetting: Codable, Equatable {
     
     /// 默认每日提醒时间（上午 09:00）
     static var defaultReminder: ScheduledReminder {
@@ -32,4 +32,17 @@ struct AppNotificationSetting: Codable {
     
     /// 是否跳过中国法定节假日
     var skipChineseHolidays: Bool? = false
+    
+    /// 提醒任务中是否包含今日之前已逾期但未完成的任务
+    var includeOverdue: Bool? = true
+    
+    // MARK: - Equatable
+    static func == (lhs: AppNotificationSetting,
+                    rhs: AppNotificationSetting) -> Bool {
+        return lhs.reminder == rhs.reminder &&
+               lhs.shouldRemind == rhs.shouldRemind &&
+               lhs.weekdays == rhs.weekdays &&
+               lhs.skipChineseHolidays == rhs.skipChineseHolidays &&
+               lhs.includeOverdue == rhs.includeOverdue
+    }
 }

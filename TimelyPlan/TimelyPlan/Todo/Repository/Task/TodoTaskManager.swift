@@ -557,6 +557,19 @@ extension TodoTaskManager {
         }
     }
     
+    /// 获取指定日期未完成任务
+    /// - Parameters:
+    ///   - date: 目标日期
+    ///   - includeOverdue: 是否包含今日之前已逾期但未完成的任务
+    func fetchUncompletedTasks(on date: Date,
+                               includeOverdue: Bool = true,
+                               completion: @escaping ([TodoTask]?) -> Void) {
+        CDTodoTask.fetchUncompletedTasks(on: date,
+                                         includeOverdue: includeOverdue) { results in
+            completion(results?.toTasks)
+        }
+    }
+    
     private static func calculateEventTasks(for tasks: [TodoTask]?,
                                             in range: DateInterval,
                                             showCompleted: Bool = true,

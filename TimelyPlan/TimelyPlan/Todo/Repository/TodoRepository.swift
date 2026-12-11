@@ -248,6 +248,18 @@ extension TodoRepository {
     static func fetchNotifiableTasks(completion: @escaping ([TodoTask]?) -> Void) {
         taskManager.fetchNotifiableTasks(completion: completion)
     }
+    
+    /// 获取指定日期未完成任务
+    /// - Parameters:
+    ///   - date: 目标日期
+    ///   - includeOverdue: 是否包含今日之前已逾期但未完成的任务
+    static func fetchUncompletedTasks(on date: Date,
+                                      includeOverdue: Bool = true,
+                                      completion: @escaping ([TodoTask]?) -> Void) {
+        taskManager.fetchUncompletedTasks(on: date,
+                                          includeOverdue: includeOverdue,
+                                          completion: completion)
+    }
 
     // MARK: - 任务处理
     /// 创建任务

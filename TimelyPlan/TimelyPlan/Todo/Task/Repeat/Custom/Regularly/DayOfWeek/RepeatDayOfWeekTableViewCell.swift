@@ -15,6 +15,9 @@ class RepeatDayOfWeekTableCellItem: TPBaseTableCellItem {
     /// 选中日变化回调
     var daysChangedHandler: ((Set<Weekday>) -> Void)?
     
+    /// 单元格圆角半径
+    var cellCornerRadius: CGFloat = 10.0
+    
     override init() {
         super.init()
         registerClass = RepeatDayOfWeekTableViewCell.self
@@ -32,6 +35,8 @@ class RepeatDayOfWeekTableViewCell: TPBaseTableCell, RepeatDayOfWeekSelectViewDe
                 return
             }
             
+            selectView.weekendCellStyle.cornerRadius = cellItem.cellCornerRadius
+            selectView.workdayCellStyle.cornerRadius = cellItem.cellCornerRadius
             selectView.selectedWeekdays = cellItem.days
             selectView.reloadData()
         }

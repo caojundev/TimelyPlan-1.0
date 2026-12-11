@@ -57,7 +57,7 @@ class AppSettingAboutViewController: BaseSettingViewController {
         let cellItem = TPDefaultInfoTextValueTableCellItem(accessoryType: .disclosureIndicator)
         cellItem.title = resGetString("ICP Filing Number")
         let valueConfig = TPTextAccessoryConfig.valueText(AppConfig.recordNumber)
-        valueConfig.valueMargins = UIEdgeInsets(right: 16.0)
+        valueConfig.valueMargins = UIEdgeInsets(right: 4.0)
         cellItem.valueConfig = valueConfig
         cellItem.didSelectHandler = { [weak self] in
             self?.clickRecordNumber()

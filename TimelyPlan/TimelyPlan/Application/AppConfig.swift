@@ -36,7 +36,7 @@ struct AppConfig {
     // MARK: - 备案信息
 #warning("TODO: 待补充正式备案号")
     /// 备案号
-    static let recordNumber = "xxxxxx"
+    static let recordNumber = "粤ICP备2026202761"
     
     /// 备案号查询链接
     static let recordNumberLink = "https://beian.miit.gov.cn"

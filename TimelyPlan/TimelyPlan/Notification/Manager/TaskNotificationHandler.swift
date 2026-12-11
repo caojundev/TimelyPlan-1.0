@@ -27,6 +27,8 @@ class TaskNotificationHandler: NotificationClickProcessor {
             processGoalNotificationClick(info)
         case .countdown:
             processCountdownNotificationClick(info)
+        case .appDaily:
+            break
         }
     }
     
