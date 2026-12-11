@@ -1575,6 +1575,8 @@
 		E5A307BF30B99C2E00A279A8 /* sideMenu_countdown_40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5A307A730B99C2D00A279A8 /* sideMenu_countdown_40@2x.png */; };
 		E5A307C030B99C2E00A279A8 /* sideMenu_myDay_40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5A307A830B99C2D00A279A8 /* sideMenu_myDay_40@2x.png */; };
 		E5A307C130B99C2E00A279A8 /* sideMenu_timeline_40@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5A307A930B99C2D00A279A8 /* sideMenu_timeline_40@2x.png */; };
+		E5A4767130CC30C400C359E8 /* AppSettingBadgeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A4767030CC30C400C359E8 /* AppSettingBadgeViewController.swift */; };
+		E5A4767430CC327B00C359E8 /* AppDebugViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A4767330CC327B00C359E8 /* AppDebugViewController.swift */; };
 		E5A625B33089B3CE003EB8BC /* WorkspacePluginProcessorUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A625753089B3CD003EB8BC /* WorkspacePluginProcessorUpdater.swift */; };
 		E5A625B43089B3CE003EB8BC /* WorkspaceRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A625763089B3CD003EB8BC /* WorkspaceRepository.swift */; };
 		E5A625B53089B3CE003EB8BC /* WorkspaceDashboardProcessorUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A625773089B3CD003EB8BC /* WorkspaceDashboardProcessorUpdater.swift */; };
@@ -4795,6 +4797,8 @@
 		E5A307A730B99C2D00A279A8 /* sideMenu_countdown_40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sideMenu_countdown_40@2x.png"; sourceTree = "<group>"; };
 		E5A307A830B99C2D00A279A8 /* sideMenu_myDay_40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sideMenu_myDay_40@2x.png"; sourceTree = "<group>"; };
 		E5A307A930B99C2D00A279A8 /* sideMenu_timeline_40@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "sideMenu_timeline_40@2x.png"; sourceTree = "<group>"; };
+		E5A4767030CC30C400C359E8 /* AppSettingBadgeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingBadgeViewController.swift; sourceTree = "<group>"; };
+		E5A4767330CC327B00C359E8 /* AppDebugViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDebugViewController.swift; sourceTree = "<group>"; };
 		E5A625753089B3CD003EB8BC /* WorkspacePluginProcessorUpdater.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkspacePluginProcessorUpdater.swift; sourceTree = "<group>"; };
 		E5A625763089B3CD003EB8BC /* WorkspaceRepository.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkspaceRepository.swift; sourceTree = "<group>"; };
 		E5A625773089B3CD003EB8BC /* WorkspaceDashboardProcessorUpdater.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WorkspaceDashboardProcessorUpdater.swift; sourceTree = "<group>"; };
@@ -10166,6 +10170,7 @@
 		E55549632F76C0F700C9460D /* Setting */ = {
 			isa = PBXGroup;
 			children = (
+				E5A4767230CC325100C359E8 /* Debug */,
 				E5E58CE8307BCCEB00121283 /* Base */,
 				E5B2D2F430CA5AE2008F75CD /* ViewControllers */,
 				E5B2D2F330CA5A4B008F75CD /* Upgrade */,
@@ -12062,6 +12067,22 @@
 			path = sideMenu;
 			sourceTree = "<group>";
 		};
+		E5A4766F30CC30AA00C359E8 /* Badge */ = {
+			isa = PBXGroup;
+			children = (
+				E5A4767030CC30C400C359E8 /* AppSettingBadgeViewController.swift */,
+			);
+			path = Badge;
+			sourceTree = "<group>";
+		};
+		E5A4767230CC325100C359E8 /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+				E5A4767330CC327B00C359E8 /* AppDebugViewController.swift */,
+			);
+			path = Debug;
+			sourceTree = "<group>";
+		};
 		E5A50C8D30A357AB009B24D2 /* Text */ = {
 			isa = PBXGroup;
 			children = (
@@ -12526,6 +12547,7 @@
 			children = (
 				E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */,
 				E5E4070E306FE01500673727 /* AppSettingSideMenuViewController.swift */,
+				E5A4766F30CC30AA00C359E8 /* Badge */,
 				E52F3F3330CBB4890087DF54 /* Notification */,
 			);
 			path = ViewControllers;
@@ -19846,6 +19868,7 @@
 				E50D60382F7A12B500D5E0A4 /* RepeatWeekdayOfMonthTableViewCell.swift in Sources */,
 				E5BB9DC32D3BF0C60089667A /* EditType.swift in Sources */,
 				E5BB9EE32D3BF0C80089667A /* TPBarProgressView.swift in Sources */,
+				E5A4767130CC30C400C359E8 /* AppSettingBadgeViewController.swift in Sources */,
 				E5FAA9D9304B002E00C9CCD8 /* GoalTaskController.swift in Sources */,
 				E50D606B2F7A1E6600D5E0A4 /* TodoList.swift in Sources */,
 				E54C7C832F5C233900263B82 /* HabitPeriodItemFetcher.swift in Sources */,
@@ -19884,6 +19907,7 @@
 				E5B33D402F80B30700939C3E /* TodoBaseListPickerViewController.swift in Sources */,
 				E5FAA9D3304ABE1200C9CCD8 /* CDGoalTask+Extensions.swift in Sources */,
 				E57CC5E62F7FEF3E00ADDBA4 /* TodoTaskPriority.swift in Sources */,
+				E5A4767430CC327B00C359E8 /* AppDebugViewController.swift in Sources */,
 				E52678562D4BD14300428500 /* TPSegmentedMenuTableCell.swift in Sources */,
 				E52EF6242FB2DCBE002CF355 /* Calendar+Extension.swift in Sources */,
 				E54E632B2F5AFE0200FCBCAE /* CDHabitRecord+Extensions.swift in Sources */,

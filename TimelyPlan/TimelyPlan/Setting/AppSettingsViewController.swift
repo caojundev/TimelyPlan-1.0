@@ -123,7 +123,7 @@ class AppSettingsViewController: BaseSettingViewController,
         cellItem.imageName = "setting_appBadge_32"
         cellItem.title = resGetString("App Badge")
         cellItem.didSelectHandler = { [weak self] in
-
+            self?.clickBadge()
         }
         
         return cellItem
@@ -309,6 +309,27 @@ class AppSettingsViewController: BaseSettingViewController,
         return sectionController
     }()
     
+    // MARK: - 测试（仅 Debug）
+    #if DEBUG
+    /// 调试工具
+    lazy var debugCellItem: TPDefaultInfoTableCellItem = {
+        let cellItem = TPDefaultInfoTableCellItem(accessoryType: .disclosureIndicator)
+        cellItem.title = "Debug"
+        cellItem.didSelectHandler = { [weak self] in
+            self?.clickDebug()
+        }
+        
+        return cellItem
+    }()
+    
+    lazy var debugSectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.height = normalHeaderHeight
+        sectionController.cellItems = [debugCellItem]
+        return sectionController
+    }()
+    #endif
+    
     deinit {
         cloudStatusViewModel.stopObserving()
     }
@@ -349,6 +370,10 @@ class AppSettingsViewController: BaseSettingViewController,
             sectionControllers.insert(membershipSectionController, at: 0)
         }
 
+        #if DEBUG
+        sectionControllers.append(debugSectionController)
+        #endif
+        
         self.sectionControllers = sectionControllers
     }
     
@@ -515,6 +540,12 @@ class AppSettingsViewController: BaseSettingViewController,
         navigationController?.pushViewController(vc, animated: true)
     }
     
+    private func clickBadge() {
+        let vc = AppSettingBadgeViewController()
+        vc.isPushed = true
+        navigationController?.pushViewController(vc, animated: true)
+    }
+    
     private func clickAbount() {
         let vc = AppSettingAboutViewController()
         vc.isPushed = true
@@ -526,11 +557,14 @@ class AppSettingsViewController: BaseSettingViewController,
         vc.modalPresentationStyle = .fullScreen
         vc.show()
     }
-
-    // #if DEBUG
-    //     let previewVC = LocalNotificationPreviewViewController()
-    //     navigationController?.pushViewController(previewVC, animated: true)
-    // #endif
+    
+    #if DEBUG
+    private func clickDebug() {
+        let vc = AppDebugViewController()
+        vc.isPushed = true
+        navigationController?.pushViewController(vc, animated: true)
+    }
+    #endif
     
 }
 

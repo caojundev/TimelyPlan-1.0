@@ -48,6 +48,7 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         
         let remindMeCellItem = sectionController.remindMeCellItem
         remindMeCellItem.autoResizable = true
+        remindMeCellItem.imageName = nil
         remindMeCellItem.title = resGetString("Daily Reminder")
         remindMeCellItem.subtitle = resGetString("Daily summary of today's tasks at a fixed time")
         return sectionController
@@ -188,8 +189,8 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         
         self.sectionControllers = [reminderSectionController,
                                    daysOfWeekSectionController,
-                                   reminderTasksSectionController,
-                                   holidaysSectionController]
+                                   holidaysSectionController,
+                                   reminderTasksSectionController]
         reloadData()
     }
 }
