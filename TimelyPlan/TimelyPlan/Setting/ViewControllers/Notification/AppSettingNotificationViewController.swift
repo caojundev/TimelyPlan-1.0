@@ -102,11 +102,17 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         loadSetting()
         addAppLifeCycleNotification()
         checkAuthorization()
+        setupActionsBar(actions: [saveAction])
     }
     
     override func appDidBecomeActive() {
         super.appDidBecomeActive()
         checkAuthorization()
+    }
+    
+    override func clickSave() {
+        updateNotificationSetting()
+        navigationController.popViewController(animated: true)
     }
     
     // MARK: - 配置
@@ -116,15 +122,12 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         reminderSectionController.shouldRemind = setting.shouldRemind ?? false
         skipChineseHolidaysCellItem.isOn = setting.skipChineseHolidays ?? false
         
-        /// 每日提醒
-        if let reminder = setting.reminder {
-            reminderSectionController.reminder = reminder
-        }
+        /// 每日提醒（未配置时使用默认上午 09:00）
+        reminderSectionController.reminder = setting.reminder ?? AppNotificationSetting.defaultReminder
         
-        /// 定期规则关联的周中的天
-        if let weekdays = setting.weekdays, !weekdays.isEmpty {
-            daysOfWeekSectionController.weekdays = weekdays
-        }
+        /// 定期规则关联的周中的天（未配置时使用周一到周五）
+        let weekdays = setting.weekdays ?? []
+        daysOfWeekSectionController.weekdays = weekdays.isEmpty ? AppNotificationSetting.defaultWeekdays : weekdays
     }
     
     /// 根据各区块当前状态构建并保存通知配置

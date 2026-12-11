@@ -1652,6 +1652,8 @@
 		E5B2BC882F6E7CCD00DC1721 /* HabitRecordListSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2BC872F6E7CCD00DC1721 /* HabitRecordListSectionController.swift */; };
 		E5B2BC8A2F6E7DA400DC1721 /* HabitRecordMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2BC892F6E7DA400DC1721 /* HabitRecordMenuController.swift */; };
 		E5B2D2F630CA5B81008F75CD /* AppSettingAboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */; };
+		E5B2ED4130CBE4D800F87571 /* AppDailyNotificationEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2ED4030CBE4D800F87571 /* AppDailyNotificationEvent.swift */; };
+		E5B2ED4330CBEBA700F87571 /* AppDailyNotifiableEventProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B2ED4230CBEBA700F87571 /* AppDailyNotifiableEventProvider.swift */; };
 		E5B33D3C2F80B15E00939C3E /* TodoBaseListSelectViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B33D3B2F80B15E00939C3E /* TodoBaseListSelectViewController.swift */; };
 		E5B33D402F80B30700939C3E /* TodoBaseListPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B33D3F2F80B30700939C3E /* TodoBaseListPickerViewController.swift */; };
 		E5B33D582F80E66E00939C3E /* TaskScheduleEditDateSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B33D462F80E66E00939C3E /* TaskScheduleEditDateSectionController.swift */; };
@@ -4870,6 +4872,8 @@
 		E5B2BC872F6E7CCD00DC1721 /* HabitRecordListSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordListSectionController.swift; sourceTree = "<group>"; };
 		E5B2BC892F6E7DA400DC1721 /* HabitRecordMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRecordMenuController.swift; sourceTree = "<group>"; };
 		E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingAboutViewController.swift; sourceTree = "<group>"; };
+		E5B2ED4030CBE4D800F87571 /* AppDailyNotificationEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDailyNotificationEvent.swift; sourceTree = "<group>"; };
+		E5B2ED4230CBEBA700F87571 /* AppDailyNotifiableEventProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDailyNotifiableEventProvider.swift; sourceTree = "<group>"; };
 		E5B33D3B2F80B15E00939C3E /* TodoBaseListSelectViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoBaseListSelectViewController.swift; sourceTree = "<group>"; };
 		E5B33D3F2F80B30700939C3E /* TodoBaseListPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoBaseListPickerViewController.swift; sourceTree = "<group>"; };
 		E5B33D462F80E66E00939C3E /* TaskScheduleEditDateSectionController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TaskScheduleEditDateSectionController.swift; sourceTree = "<group>"; };
@@ -8612,6 +8616,7 @@
 			children = (
 				E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */,
 				E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */,
+				E5B2ED4030CBE4D800F87571 /* AppDailyNotificationEvent.swift */,
 			);
 			path = Notification;
 			sourceTree = "<group>";
@@ -17953,6 +17958,7 @@
 				E5BA9A7C305044CD0044106F /* GoalNotifiableTaskProvider.swift */,
 				E5291A9A30620DBA00017150 /* CountdownNotifiableEventProvider.swift */,
 				E5371DCD2FF018D000BA9DEF /* FocusNotifiableEventProvider.swift */,
+				E5B2ED4230CBEBA700F87571 /* AppDailyNotifiableEventProvider.swift */,
 				E5FF4EDA2FED148100282416 /* Extensions */,
 			);
 			path = Scheduler;
@@ -20368,6 +20374,7 @@
 				E5CD25000000000000000009 /* WSCalendarWeekEventBarContentInteractor.swift in Sources */,
 				E5CD2500000000000000000B /* WSCalendarWeekEventBarPluginProvider.swift in Sources */,
 				E5CD2500000000000000000D /* WSCalendarMediumWeekEventBarPluginProvider.swift in Sources */,
+				E5B2ED4130CBE4D800F87571 /* AppDailyNotificationEvent.swift in Sources */,
 				E5CD2500000000000000000F /* WSCalendarLargeWeekEventBar2WeeksPluginProvider.swift in Sources */,
 				E5CD25000000000000000011 /* WSCalendarLargeWeekEventBar3WeeksPluginProvider.swift in Sources */,
 				E5CD25000000000000000013 /* WSCalendarLargeWeekEventBar4WeeksPluginProvider.swift in Sources */,
@@ -21268,6 +21275,7 @@
 				E51A4C292DC25B24005A0E3F /* CalendarMode.swift in Sources */,
 				E53B11582F94D26C00701410 /* TodoFilterRuleMyDayEditSectionController.swift in Sources */,
 				E5D7D93E2D43933700EC877A /* FocusTimerStepCell.swift in Sources */,
+				E5B2ED4330CBEBA700F87571 /* AppDailyNotifiableEventProvider.swift in Sources */,
 				E5BB9E672D3BF0C70089667A /* TPCollectionWrapperView.swift in Sources */,
 				E5D7D9022D43933600EC877A /* CountdownTimerProgressView.swift in Sources */,
 				E5BB9E8C2D3BF0C80089667A /* Array+Chart.swift in Sources */,

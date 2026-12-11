@@ -122,5 +122,4 @@ extension TodoNotifiableTaskProvider: TodoTaskProcessorDelegate {
         
         return false
     }
-    
 }

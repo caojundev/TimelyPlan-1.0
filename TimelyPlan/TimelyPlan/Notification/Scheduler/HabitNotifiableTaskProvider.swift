@@ -97,9 +97,7 @@ extension HabitNotifiableTaskProvider: HabitTaskProcessorDelegate,
         }
     }
     
-    
     // MARK: - HabitRecordProcessorDelegate
-    
     func didChangeRemoteHabitRecord(with results: EntityChangeResults<HabitRecord>?) {
         setNeedsRefresh()
         delegate?.localNotifiableTaskDidChange()
