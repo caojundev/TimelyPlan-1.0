@@ -32,14 +32,15 @@ class ScheduledReminderEditSectionController: TPTableItemSectionController,
     }
 
     /// 最大提醒数目
-    private let maximumAlarmsCount = 5
+    let maximumAlarmsCount: Int
     
     /// 是否可以添加提醒
     private var canAddAlarm: Bool {
         return selection.selectedItems.count < maximumAlarmsCount
     }
     
-    override init() {
+    init(maximumAlarmsCount: Int = 5) {
+        self.maximumAlarmsCount = maximumAlarmsCount
         super.init()
         self.headerItem.title = resGetString("Reminder")
     }

@@ -105,9 +105,6 @@ class CalendarMoreViewController: TPTableSectionsViewController,
         }
     }
     
-    
-    
-
     lazy var permissionDeniedSectionController: TPTableItemSectionController = {
         let cellItem = TPPermissionDeniedTableCellItem()
         

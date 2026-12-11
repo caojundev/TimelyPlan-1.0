@@ -446,6 +446,7 @@
 "Show Week Number" = "显示第几周";
 "Show Lunar Calendar" = "显示农历";
 "Show Chinese Public Holidays" = "显示中国法定假日";
+"Skip Chinese Public Holidays" = "跳过中国法定节假日";
 "Show Completed Task" = "显示已完成任务";
 
 "Week View" = "周视图";
@@ -1231,6 +1232,11 @@
 "No Account" = "无账户";
 "No Network" = "无网络";
 "Disabled" = "已禁用";
+
+/// 角标
+"App Badge" = "应用角标";
+
+"Daily Reminder" = "每日提醒";
 
 /// 通知
 "Notification" = "通知";

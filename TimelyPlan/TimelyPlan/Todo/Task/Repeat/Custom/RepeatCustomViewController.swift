@@ -21,11 +21,11 @@ class RepeatCustomViewController: TPTableSectionsViewController {
     
     /// 描述信息区块
     lazy var infoSectionController: TPTableItemSectionController = {
-        let sectionItem = TPTableItemSectionController()
-        sectionItem.headerItem.height = 10.0
-        sectionItem.footerItem.height = 0.0
-        sectionItem.cellItems = [infoCellItem]
-        return sectionItem
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.height = 10.0
+        sectionController.footerItem.height = 0.0
+        sectionController.cellItems = [infoCellItem]
+        return sectionController
     }()
     
     /// 描述信息单元格
@@ -42,11 +42,11 @@ class RepeatCustomViewController: TPTableSectionsViewController {
     
     /// 规则类型区块
     lazy var typeSectionController: TPTableItemSectionController = {
-        let sectionItem = TPTableItemSectionController()
-        sectionItem.headerItem.height = 10.0
-        sectionItem.footerItem.height = 0.0
-        sectionItem.cellItems = [typeCellItem]
-        return sectionItem
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.height = 10.0
+        sectionController.footerItem.height = 0.0
+        sectionController.cellItems = [typeCellItem]
+        return sectionController
     }()
     
     /// 规则类型单元格
@@ -70,76 +70,76 @@ class RepeatCustomViewController: TPTableSectionsViewController {
 
     // MARK: - 定期
     lazy var frequencySectionController: RepeatFrequencySectionController = { [weak self] in
-        let sectionItem = RepeatFrequencySectionController()
-        sectionItem.frequencyDidChange = { _ in
+        let sectionController = RepeatFrequencySectionController()
+        sectionController.frequencyDidChange = { _ in
             self?.ruleEditingChanged()
         }
         
-        sectionItem.intervalDidChange = { _ in
+        sectionController.intervalDidChange = { _ in
             self?.ruleEditingChanged()
         }
         
-        return sectionItem
+        return sectionController
     }()
     
     lazy var daysOfWeekSectionController: RepeatDaysOfWeekSectionController = { [weak self] in
-        let sectionItem = RepeatDaysOfWeekSectionController()
-        sectionItem.weekdaysDidChange = { weekdays in
+        let sectionController = RepeatDaysOfWeekSectionController()
+        sectionController.weekdaysDidChange = { weekdays in
             self?.ruleEditingChanged()
         }
         
-        return sectionItem
+        return sectionController
     }()
     
     lazy var daysOfMonthSectionController: RepeatDaysOfMonthSectionController = { [weak self] in
-        let sectionItem = RepeatDaysOfMonthSectionController()
-        sectionItem.daysOfTheMonthDidChange = { daysOfTheMonth in
+        let sectionController = RepeatDaysOfMonthSectionController()
+        sectionController.daysOfTheMonthDidChange = { daysOfTheMonth in
             self?.ruleEditingChanged()
         }
         
-        sectionItem.monthlyModeDidChange = { mode in
+        sectionController.monthlyModeDidChange = { mode in
             self?.ruleEditingChanged()
         }
         
-        sectionItem.dayOfTheWeekDidChange = { dayOfTheWeek in
+        sectionController.dayOfTheWeekDidChange = { dayOfTheWeek in
             self?.ruleEditingChanged()
         }
         
-        return sectionItem
+        return sectionController
     }()
     
     lazy var monthsOfYearSectionController: RepeatMonthOfYearSectionController = { [weak self] in
-        let sectionItem = RepeatMonthOfYearSectionController()
-        sectionItem.monthsOfTheYearChanged = { monthsOfTheYear in
+        let sectionController = RepeatMonthOfYearSectionController()
+        sectionController.monthsOfTheYearChanged = { monthsOfTheYear in
             self?.ruleEditingChanged()
         }
         
-        return sectionItem
+        return sectionController
     }()
     
 
     // MARK: - 完成后
     lazy var afterCompletionSectionController: RepeatAfterCompletionSectionController = { [weak self] in
-        let sectionItem = RepeatAfterCompletionSectionController()
-        sectionItem.frequencyDidChange = { _ in
+        let sectionController = RepeatAfterCompletionSectionController()
+        sectionController.frequencyDidChange = { _ in
             self?.ruleEditingChanged()
         }
         
-        sectionItem.intervalDidChange = { _ in
+        sectionController.intervalDidChange = { _ in
             self?.ruleEditingChanged()
         }
         
-        return sectionItem
+        return sectionController
     }()
     
     // MARK: - 自选日期
     lazy var specificDateSectionController: RepeatSpecificDateSectionController = {
-        let sectionItem = RepeatSpecificDateSectionController()
-        sectionItem.selectedDatesDidChange = { [weak self] _ in
+        let sectionController = RepeatSpecificDateSectionController()
+        sectionController.selectedDatesDidChange = { [weak self] _ in
             self?.ruleEditingChanged()
         }
         
-        return sectionItem
+        return sectionController
     }()
      
     override var sectionControllers: [TPTableBaseSectionController]? {

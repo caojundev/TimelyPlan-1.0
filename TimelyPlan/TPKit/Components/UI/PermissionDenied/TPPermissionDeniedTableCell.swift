@@ -20,7 +20,7 @@ class TPPermissionDeniedTableCellItem: TPBaseTableCellItem {
         super.init()
         self.registerClass = TPPermissionDeniedTableCell.self
         self.selectionStyle = .none
-        self.height = 360.0
+        self.height = 320.0
     }
 }
 

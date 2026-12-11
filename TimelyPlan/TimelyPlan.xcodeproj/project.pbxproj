@@ -597,6 +597,9 @@
 		E52EF6282FB32DB8002CF355 /* CalendarWeekNumberContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52EF6272FB32DB7002CF355 /* CalendarWeekNumberContainerView.swift */; };
 		E52EF62A2FB359D2002CF355 /* CalendarDayWeekView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52EF6292FB359D2002CF355 /* CalendarDayWeekView.swift */; };
 		E52EF62C2FB4A418002CF355 /* CalendarEventDurationEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52EF62B2FB4A417002CF355 /* CalendarEventDurationEditViewController.swift */; };
+		E52F3F3130CBA9550087DF54 /* setting_appBadge_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52F3F2F30CBA9540087DF54 /* setting_appBadge_32@3x.png */; };
+		E52F3F3230CBA9550087DF54 /* setting_appBadge_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52F3F3030CBA9540087DF54 /* setting_appBadge_32@2x.png */; };
+		E52F3F3530CBB8B80087DF54 /* AppNotificationSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */; };
 		E52F899A2D5B0903001F18FA /* TPImageContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F89992D5B0902001F18FA /* TPImageContent.swift */; };
 		E52F899C2D5B11B3001F18FA /* TPImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F899B2D5B11B3001F18FA /* TPImageView.swift */; };
 		E53032962DC0776B0040C75E /* CalendarSystemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E53032952DC0776B0040C75E /* CalendarSystemManager.swift */; };
@@ -3810,6 +3813,9 @@
 		E52EF6272FB32DB7002CF355 /* CalendarWeekNumberContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWeekNumberContainerView.swift; sourceTree = "<group>"; };
 		E52EF6292FB359D2002CF355 /* CalendarDayWeekView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayWeekView.swift; sourceTree = "<group>"; };
 		E52EF62B2FB4A417002CF355 /* CalendarEventDurationEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEventDurationEditViewController.swift; sourceTree = "<group>"; };
+		E52F3F2F30CBA9540087DF54 /* setting_appBadge_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_appBadge_32@3x.png"; sourceTree = "<group>"; };
+		E52F3F3030CBA9540087DF54 /* setting_appBadge_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_appBadge_32@2x.png"; sourceTree = "<group>"; };
+		E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNotificationSetting.swift; sourceTree = "<group>"; };
 		E52F89992D5B0902001F18FA /* TPImageContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPImageContent.swift; sourceTree = "<group>"; };
 		E52F899B2D5B11B3001F18FA /* TPImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPImageView.swift; sourceTree = "<group>"; };
 		E53032952DC0776B0040C75E /* CalendarSystemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSystemManager.swift; sourceTree = "<group>"; };
@@ -8601,6 +8607,15 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		E52F3F3330CBB4890087DF54 /* Notification */ = {
+			isa = PBXGroup;
+			children = (
+				E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */,
+				E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */,
+			);
+			path = Notification;
+			sourceTree = "<group>";
+		};
 		E52F89982D5B08CA001F18FA /* Image */ = {
 			isa = PBXGroup;
 			children = (
@@ -10820,6 +10835,8 @@
 				E563F1D32FE9184000DF86BB /* setting_share_32@3x.png */,
 				E5D866E630CAFCB000BC799A /* setting_notification_32@2x.png */,
 				E5D866E730CAFCB100BC799A /* setting_notification_32@3x.png */,
+				E52F3F3030CBA9540087DF54 /* setting_appBadge_32@2x.png */,
+				E52F3F2F30CBA9540087DF54 /* setting_appBadge_32@3x.png */,
 			);
 			path = settting;
 			sourceTree = "<group>";
@@ -12504,7 +12521,7 @@
 			children = (
 				E5B2D2F530CA5B81008F75CD /* AppSettingAboutViewController.swift */,
 				E5E4070E306FE01500673727 /* AppSettingSideMenuViewController.swift */,
-				E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */,
+				E52F3F3330CBB4890087DF54 /* Notification */,
 			);
 			path = ViewControllers;
 			sourceTree = "<group>";
@@ -18871,11 +18888,13 @@
 				E5BB9B332D3BEF920089667A /* confetti.png in Resources */,
 				E555282C2FB5C81E0093DD7E /* todo_smartlist_myDay_80@2x.png in Resources */,
 				E526D4142F6D7AE0005C1DED /* habit_plceholder_task_80@3x.png in Resources */,
+				E52F3F3130CBA9550087DF54 /* setting_appBadge_32@3x.png in Resources */,
 				E533529A2FF8C9CC00546986 /* calendar_quarter_24@3x.png in Resources */,
 				E556BCD42F5D746400CA20D9 /* HabitRecordTypeCheckin@3x.png in Resources */,
 				E55A7B8C2D45FDC7000D224C /* bind_16@3x.png in Resources */,
 				E5B926D42D3FEF830065FA79 /* chevron_right_24@2x.png in Resources */,
 				E55344EB30C59177007EC384 /* plugin_calendarEventBar_48@3x.png in Resources */,
+				E52F3F3230CBA9550087DF54 /* setting_appBadge_32@2x.png in Resources */,
 				E55CE3472D8BBE0E0083316E /* quadrant_layout_titlePosition_top_24@2x.png in Resources */,
 				E518507A300F6DFD00112DFC /* todo_circle_completed_24@3x.png in Resources */,
 				E55A7B982D463779000D224C /* bell_badge_fill_80@3x.png in Resources */,
@@ -19142,6 +19161,7 @@
 				E5D0FB850000000000000000 /* WSTodoUserListMediumTasksGridPluginProvider.swift in Sources */,
 				E5D0FB860000000000000000 /* WSTodoUserListLargeTasksListPluginProvider.swift in Sources */,
 				E5D0FB870000000000000000 /* WSTodoUserListLargeTasksGridPluginProvider.swift in Sources */,
+				E52F3F3530CBB8B80087DF54 /* AppNotificationSetting.swift in Sources */,
 				E5C0AF513094400000E487FC /* WSTimelineLargeWeekChartPluginProvider.swift in Sources */,
 				E5C0AF543094400000E487FC /* WSTimelineLargeMonthChartPluginProvider.swift in Sources */,
 				E5C0AF023094400000E487FC /* WSTimelineChartConfig.swift in Sources */,

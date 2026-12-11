@@ -138,7 +138,7 @@ class AppSettingAboutViewController: BaseSettingViewController {
 class AppSettingAboutHeaderView: UIView {
     
     /// 表头高度
-    static let preferredHeight: CGFloat = 140.0
+    static let preferredHeight: CGFloat = 100.0
     
     /// 图标尺寸
     private let logoSize = CGSize(width: 84.0, height: 84.0)

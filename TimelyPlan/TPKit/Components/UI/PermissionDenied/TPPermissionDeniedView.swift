@@ -14,8 +14,8 @@ class TPPermissionDeniedView: UIView {
     struct Constants {
         static let margin = 15.0
         static let padding = UIEdgeInsets(horizontal: 16.0, vertical: 24.0)
-        static let numberOfTitleLines = 2
-        static let numberOfSubtitleLines = 0
+        static let numberOfTitleLines = 1
+        static let numberOfSubtitleLines = 2
         static let accessButtonHeight = 50.0
         static let accessButtonFont = BOLD_SYSTEM_FONT
     }

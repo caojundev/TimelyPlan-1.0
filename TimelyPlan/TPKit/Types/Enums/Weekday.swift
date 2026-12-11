@@ -112,7 +112,7 @@ extension Array where Element == Weekday {
     }
     
     /// 获取weekNumber对应的周重复日数组
-    func daysOfTheWeek(with weekNumber: Int) -> [RepeatDayOfWeek] {
+    func daysOfTheWeek(with weekNumber: Int = 0) -> [RepeatDayOfWeek] {
         var days: [RepeatDayOfWeek] = []
         for weekday in self {
             let repeatDay = RepeatDayOfWeek(dayOfTheWeek: weekday, weekNumber: weekNumber)

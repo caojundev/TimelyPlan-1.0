@@ -116,13 +116,27 @@ class AppSettingsViewController: BaseSettingViewController,
         return cellItem
     }()
     
+    // 应用角标
+    lazy var appBadgeCellItem: TPImageInfoTableCellItem = {
+        let cellItem = TPImageInfoTableCellItem(accessoryType: .disclosureIndicator)
+        cellItem.imageConfig = imageConfig
+        cellItem.imageName = "setting_appBadge_32"
+        cellItem.title = resGetString("App Badge")
+        cellItem.didSelectHandler = { [weak self] in
+
+        }
+        
+        return cellItem
+    }()
+    
     lazy var generalSectionController: TPTableItemSectionController = {
         let sectionController = TPTableItemSectionController()
         sectionController.headerItem.height = normalHeaderHeight
         sectionController.cellItems = [sideMenuCellItem,
-                                       notificationCellItem,
+                                       languageCellItem,
                                        hapticFeedbackCellItem,
-                                       languageCellItem]
+                                       notificationCellItem,
+                                       appBadgeCellItem]
         return sectionController
     }()
     

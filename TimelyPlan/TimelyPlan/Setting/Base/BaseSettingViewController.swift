@@ -33,6 +33,11 @@ class BaseSettingViewController: TPTableSectionsViewController {
             navigationItem.leftBarButtonItems = [chevronDownCancelButtonItem]
         }
         
+        tableView.tableHeaderView = UIView(frame: CGRect(x: 0.0,
+                                                         y: 0.0,
+                                                         width: 0.0,
+                                                         height: 0.01))
+        
         navigationItem.backButtonDisplayMode = .minimal
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
     }

@@ -11,6 +11,7 @@ class AppSetting {
     
     enum Key: String, SettingKeyRepresentable {
         case isHapiticFeedbackOn
+        case notificationSetting
         
         static func keyPrefix() -> String? {
             return "AppSetting"
@@ -20,6 +21,10 @@ class AppSetting {
     /// 震动反馈开关
     @CloudStored(key: Key.isHapiticFeedbackOn.name, defaultValue: true)
     var isHapiticFeedbackOn: Bool
+    
+    /// 通知设置
+    @CloudStored(key: Key.notificationSetting.name, defaultValue: AppNotificationSetting())
+    var notificationSetting: AppNotificationSetting
     
     static let shared = AppSetting()
     

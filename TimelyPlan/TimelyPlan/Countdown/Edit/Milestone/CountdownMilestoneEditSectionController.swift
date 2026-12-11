@@ -9,7 +9,7 @@ import Foundation
 import UIKit
 
 // MARK: - 里程碑编辑区块
-/// 参考 `TaskReminderEditSectionController` 实现，用于编辑倒数日提醒的里程碑，
+/// 编辑倒数日提醒的里程碑，
 /// 依次展示「已设置的里程碑（按类型与间隔排序）」「预设里程碑」「自定义里程碑」
 class CountdownMilestoneEditSectionController: TPTableItemSectionController,
                                                TPMultipleItemSelectionDelegate {
