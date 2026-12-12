@@ -103,7 +103,7 @@ class AppDailyNotifiableEventProvider: LocalNotifiableTaskProvider {
     
     init() {
         /// 添加通知设置监听
-        AppSetting.shared.addObserver(self, forKey: .notificationSetting)
+        AppSetting.shared.addObserver(self, forKey: .notificationConfig)
         /// 添加任务处理监听
         TodoRepository.addUpdater(self, for: .task)
     }
@@ -120,7 +120,7 @@ class AppDailyNotifiableEventProvider: LocalNotifiableTaskProvider {
             return
         }
         
-        let setting = AppSetting.shared.notificationSetting
+        let setting = AppSetting.shared.notificationConfig
         guard setting.shouldRemind ?? false,
               let reminder = setting.reminder,
               reminder.hasAlarm else {
@@ -176,8 +176,8 @@ class AppDailyNotifiableEventProvider: LocalNotifiableTaskProvider {
     // MARK: - 待通知日期
     
     /// 根据通知设置计算从今天开始 7 天内的待通知日期
-    private func notificationDates(with setting: AppNotificationSetting) -> [Date] {
-        let weekdays = setting.weekdays ?? AppNotificationSetting.defaultWeekdays
+    private func notificationDates(with setting: AppNotificationConfig) -> [Date] {
+        let weekdays = setting.weekdays ?? AppNotificationConfig.defaultWeekdays
         guard !weekdays.isEmpty else {
             return []
         }
@@ -219,7 +219,7 @@ class AppDailyNotifiableEventProvider: LocalNotifiableTaskProvider {
 extension AppDailyNotifiableEventProvider: SettingAgentObserver {
     
     func settingAgentDidChangeValue(for keyName: String) {
-        guard keyName == AppSetting.Key.notificationSetting.name else {
+        guard keyName == AppSetting.Key.notificationConfig.name else {
             return
         }
         

@@ -1235,6 +1235,11 @@
 
 /// 角标
 "App Badge" = "应用角标";
+"Show App Badge" = "显示 App 角标";
+"Today's Tasks" = "今日待办任务";
+"Include Overdue Tasks" = "包含已逾期任务";
+"Unfinished Habits Today" = "今日未完成习惯";
+"Today's Countdowns" = "今日倒数日事项";
 
 "Daily Reminder" = "每日提醒";
 "Daily summary of today's tasks at a fixed time" = "每天定时提醒当日任务摘要";

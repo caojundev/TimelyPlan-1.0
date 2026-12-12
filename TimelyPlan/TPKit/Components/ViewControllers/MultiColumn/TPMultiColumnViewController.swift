@@ -603,7 +603,7 @@ class TPMultiColumnViewController: UIViewController,
     
     // MARK: - UIGestureRecognizerDelegate
     /// 边界手势触发宽度
-    private let edgeGestureSilenceWidth = 50.0
+    private let edgeGestureSilenceWidth = 0.0
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         let location = gestureRecognizer.location(in: gestureRecognizer.view)
         if location.x < edgeGestureSilenceWidth {

@@ -11,7 +11,8 @@ class AppSetting {
     
     enum Key: String, SettingKeyRepresentable {
         case isHapiticFeedbackOn
-        case notificationSetting
+        case notificationConfig
+        case badgeConfig
         
         static func keyPrefix() -> String? {
             return "AppSetting"
@@ -22,9 +23,13 @@ class AppSetting {
     @CloudStored(key: Key.isHapiticFeedbackOn.name, defaultValue: true)
     var isHapiticFeedbackOn: Bool
     
-    /// 通知设置
-    @CloudStored(key: Key.notificationSetting.name, defaultValue: AppNotificationSetting())
-    var notificationSetting: AppNotificationSetting
+    /// 通知配置
+    @CloudStored(key: Key.notificationConfig.name, defaultValue: AppNotificationConfig())
+    var notificationConfig: AppNotificationConfig
+    
+    /// App 角标配置
+    @CloudStored(key: Key.badgeConfig.name, defaultValue: AppBadgeConfig())
+    var badgeConfig: AppBadgeConfig
     
     static let shared = AppSetting()
     

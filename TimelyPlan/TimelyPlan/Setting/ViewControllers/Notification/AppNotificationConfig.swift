@@ -1,5 +1,5 @@
 //
-//  AppNotificationSetting.swift
+//  AppNotificationConfig.swift
 //  TimelyPlan
 //
 //  Created by caojun on 2026/12/11.
@@ -7,8 +7,8 @@
 
 import Foundation
 
-/// 通知设置信息
-struct AppNotificationSetting: Codable, Equatable {
+/// 通知配置信息
+struct AppNotificationConfig: Codable, Equatable {
     
     /// 默认每日提醒时间（上午 09:00）
     static var defaultReminder: ScheduledReminder {
@@ -22,13 +22,13 @@ struct AppNotificationSetting: Codable, Equatable {
     }
     
     /// 顶部每日提醒
-    var reminder: ScheduledReminder? = AppNotificationSetting.defaultReminder
+    var reminder: ScheduledReminder? = AppNotificationConfig.defaultReminder
     
     /// 是否开启每日提醒
     var shouldRemind: Bool? = false
     
     /// 定期规则关联的周中的天
-    var weekdays: [Weekday]? = AppNotificationSetting.defaultWeekdays
+    var weekdays: [Weekday]? = AppNotificationConfig.defaultWeekdays
     
     /// 是否跳过中国法定节假日
     var skipChineseHolidays: Bool? = false
@@ -37,8 +37,8 @@ struct AppNotificationSetting: Codable, Equatable {
     var includeOverdue: Bool? = true
     
     // MARK: - Equatable
-    static func == (lhs: AppNotificationSetting,
-                    rhs: AppNotificationSetting) -> Bool {
+    static func == (lhs: AppNotificationConfig,
+                    rhs: AppNotificationConfig) -> Bool {
         return lhs.reminder == rhs.reminder &&
                lhs.shouldRemind == rhs.shouldRemind &&
                lhs.weekdays == rhs.weekdays &&

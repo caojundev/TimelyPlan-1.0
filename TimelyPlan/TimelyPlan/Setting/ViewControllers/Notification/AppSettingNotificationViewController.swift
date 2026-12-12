@@ -15,10 +15,10 @@ class AppSettingNotificationViewController: BaseSettingViewController {
     private var isAuthorized: Bool?
     
     /// 进入页面时的通知配置，用于配置界面及保存时判断是否发生变化
-    private var originalSetting: AppNotificationSetting
+    private var originalConfig: AppNotificationConfig
     
     override init() {
-        originalSetting = AppSetting.shared.notificationSetting
+        originalConfig = AppSetting.shared.notificationConfig
         super.init()
     }
     
@@ -106,7 +106,7 @@ class AppSettingNotificationViewController: BaseSettingViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.title = resGetString("Notification")
-        loadSetting()
+        loadConfig()
         addAppLifeCycleNotification()
         checkAuthorization()
         setupActionsBar(actions: [saveAction])
@@ -118,10 +118,10 @@ class AppSettingNotificationViewController: BaseSettingViewController {
     }
     
     override func clickSave() {
-        let setting = makeNotificationSetting()
+        let setting = makeNotificationConfig()
         /// 通知设置项改变时，保存并重新调度通知
-        if setting != originalSetting {
-            AppSetting.shared.notificationSetting = setting
+        if setting != originalConfig {
+            AppSetting.shared.notificationConfig = setting
             TaskNotificationScheduler.shared.refreshTasks()
         }
         
@@ -130,25 +130,25 @@ class AppSettingNotificationViewController: BaseSettingViewController {
     
     // MARK: - 配置
     /// 将进入页面时的通知配置应用到界面
-    private func loadSetting() {
-        let setting = originalSetting
+    private func loadConfig() {
+        let setting = originalConfig
         reminderSectionController.shouldRemind = setting.shouldRemind ?? false
         skipChineseHolidaysCellItem.isOn = setting.skipChineseHolidays ?? false
         
         /// 每日提醒（未配置时使用默认上午 09:00）
-        reminderSectionController.reminder = setting.reminder ?? AppNotificationSetting.defaultReminder
+        reminderSectionController.reminder = setting.reminder ?? AppNotificationConfig.defaultReminder
         
         /// 定期规则关联的周中的天（未配置时使用周一到周五）
         let weekdays = setting.weekdays ?? []
-        daysOfWeekSectionController.weekdays = weekdays.isEmpty ? AppNotificationSetting.defaultWeekdays : weekdays
+        daysOfWeekSectionController.weekdays = weekdays.isEmpty ? AppNotificationConfig.defaultWeekdays : weekdays
         
         /// 提醒任务中是否包含已逾期任务
         includeOverdueCellItem.isOn = setting.includeOverdue ?? true
     }
     
     /// 根据各区块当前状态构建通知配置
-    private func makeNotificationSetting() -> AppNotificationSetting {
-        var setting = originalSetting
+    private func makeNotificationConfig() -> AppNotificationConfig {
+        var setting = originalConfig
         
         /// 每日提醒
         setting.shouldRemind = reminderSectionController.shouldRemind

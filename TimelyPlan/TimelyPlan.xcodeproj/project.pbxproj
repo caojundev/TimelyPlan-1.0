@@ -599,7 +599,7 @@
 		E52EF62C2FB4A418002CF355 /* CalendarEventDurationEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52EF62B2FB4A417002CF355 /* CalendarEventDurationEditViewController.swift */; };
 		E52F3F3130CBA9550087DF54 /* setting_appBadge_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52F3F2F30CBA9540087DF54 /* setting_appBadge_32@3x.png */; };
 		E52F3F3230CBA9550087DF54 /* setting_appBadge_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E52F3F3030CBA9540087DF54 /* setting_appBadge_32@2x.png */; };
-		E52F3F3530CBB8B80087DF54 /* AppNotificationSetting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */; };
+		E52F3F3530CBB8B80087DF54 /* AppNotificationConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F3F3430CBB8B80087DF54 /* AppNotificationConfig.swift */; };
 		E52F899A2D5B0903001F18FA /* TPImageContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F89992D5B0902001F18FA /* TPImageContent.swift */; };
 		E52F899C2D5B11B3001F18FA /* TPImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F899B2D5B11B3001F18FA /* TPImageView.swift */; };
 		E53032962DC0776B0040C75E /* CalendarSystemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E53032952DC0776B0040C75E /* CalendarSystemManager.swift */; };
@@ -2757,6 +2757,7 @@
 		E5D8339B2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D8338D2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@3x.png */; };
 		E5D8339C2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D8338E2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png */; };
 		E5D8339D2DAB64D60012ABF3 /* todo_task_progress_reset_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D8338F2DAB64D60012ABF3 /* todo_task_progress_reset_24@3x.png */; };
+		E5D858BF30CD604200E6840F /* AppBadgeConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D858BE30CD604200E6840F /* AppBadgeConfig.swift */; };
 		E5D866E830CAFCB100BC799A /* setting_notification_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D866E630CAFCB000BC799A /* setting_notification_32@2x.png */; };
 		E5D866E930CAFCB100BC799A /* setting_notification_32@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D866E730CAFCB100BC799A /* setting_notification_32@3x.png */; };
 		E5D866EB30CAFF0000BC799A /* AppSettingNotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */; };
@@ -3819,7 +3820,7 @@
 		E52EF62B2FB4A417002CF355 /* CalendarEventDurationEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEventDurationEditViewController.swift; sourceTree = "<group>"; };
 		E52F3F2F30CBA9540087DF54 /* setting_appBadge_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_appBadge_32@3x.png"; sourceTree = "<group>"; };
 		E52F3F3030CBA9540087DF54 /* setting_appBadge_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_appBadge_32@2x.png"; sourceTree = "<group>"; };
-		E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNotificationSetting.swift; sourceTree = "<group>"; };
+		E52F3F3430CBB8B80087DF54 /* AppNotificationConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNotificationConfig.swift; sourceTree = "<group>"; };
 		E52F89992D5B0902001F18FA /* TPImageContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPImageContent.swift; sourceTree = "<group>"; };
 		E52F899B2D5B11B3001F18FA /* TPImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPImageView.swift; sourceTree = "<group>"; };
 		E53032952DC0776B0040C75E /* CalendarSystemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSystemManager.swift; sourceTree = "<group>"; };
@@ -5994,6 +5995,7 @@
 		E5D8338D2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_progress_initialValue_24@3x.png"; sourceTree = "<group>"; };
 		E5D8338E2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_progress_initialValue_24@2x.png"; sourceTree = "<group>"; };
 		E5D8338F2DAB64D60012ABF3 /* todo_task_progress_reset_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_progress_reset_24@3x.png"; sourceTree = "<group>"; };
+		E5D858BE30CD604200E6840F /* AppBadgeConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBadgeConfig.swift; sourceTree = "<group>"; };
 		E5D866E630CAFCB000BC799A /* setting_notification_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_notification_32@2x.png"; sourceTree = "<group>"; };
 		E5D866E730CAFCB100BC799A /* setting_notification_32@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "setting_notification_32@3x.png"; sourceTree = "<group>"; };
 		E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingNotificationViewController.swift; sourceTree = "<group>"; };
@@ -8619,7 +8621,7 @@
 			isa = PBXGroup;
 			children = (
 				E5D866EA30CAFF0000BC799A /* AppSettingNotificationViewController.swift */,
-				E52F3F3430CBB8B80087DF54 /* AppNotificationSetting.swift */,
+				E52F3F3430CBB8B80087DF54 /* AppNotificationConfig.swift */,
 				E5B2ED4030CBE4D800F87571 /* AppDailyNotificationEvent.swift */,
 			);
 			path = Notification;
@@ -12071,6 +12073,7 @@
 			isa = PBXGroup;
 			children = (
 				E5A4767030CC30C400C359E8 /* AppSettingBadgeViewController.swift */,
+				E5D858BE30CD604200E6840F /* AppBadgeConfig.swift */,
 			);
 			path = Badge;
 			sourceTree = "<group>";
@@ -19189,7 +19192,7 @@
 				E5D0FB850000000000000000 /* WSTodoUserListMediumTasksGridPluginProvider.swift in Sources */,
 				E5D0FB860000000000000000 /* WSTodoUserListLargeTasksListPluginProvider.swift in Sources */,
 				E5D0FB870000000000000000 /* WSTodoUserListLargeTasksGridPluginProvider.swift in Sources */,
-				E52F3F3530CBB8B80087DF54 /* AppNotificationSetting.swift in Sources */,
+				E52F3F3530CBB8B80087DF54 /* AppNotificationConfig.swift in Sources */,
 				E5C0AF513094400000E487FC /* WSTimelineLargeWeekChartPluginProvider.swift in Sources */,
 				E5C0AF543094400000E487FC /* WSTimelineLargeMonthChartPluginProvider.swift in Sources */,
 				E5C0AF023094400000E487FC /* WSTimelineChartConfig.swift in Sources */,
@@ -19375,6 +19378,7 @@
 				E541DC4630581CF8008BFAE0 /* CountdownRepository.swift in Sources */,
 				E5BB9D9C2D3BF0C60089667A /* TPColorSelectPopoverView.swift in Sources */,
 				E500E3B22FC91E6000252011 /* TodoTaskBindViewController.swift in Sources */,
+				E5D858BF30CD604200E6840F /* AppBadgeConfig.swift in Sources */,
 				E50D60512F7A13F100D5E0A4 /* AlarmPresetListTableCell.swift in Sources */,
 				E5BB9DD52D3BF0C60089667A /* UIDevice+Extension.swift in Sources */,
 				E56B94A62F8F93F5001E488B /* TodoState.swift in Sources */,
