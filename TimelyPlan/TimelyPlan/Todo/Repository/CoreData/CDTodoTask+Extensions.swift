@@ -794,23 +794,10 @@ extension CDTodoTask {
     static func fetchUncompletedTasks(on date: Date,
                                       includeOverdue: Bool = true,
                                       completion: @escaping ([CDTodoTask]?) -> Void) {
-        let range = DateInterval.rangeOfDay(date)
-        let scheduledPredicate = activeScheduledTaskPredicate(in: range, showCompleted: false)
-        
-        guard includeOverdue else {
-            fetchAll(matching: scheduledPredicate, sortBy: TodoTaskKey.startDate, ascending: true) { results in
-                completion(results as? [CDTodoTask])
-            }
-            return
-        }
-        
-        /// 今日之前已逾期且未完成的任务
-        var overdueConditions = scheduledConditions(showCompleted: false)
-        overdueConditions.append((TodoTaskKey.dueDate, .lessThan(Date().startOfDay())))
-        let overduePredicate = overdueConditions.andPredicate()
-        
-        let predicate = NSCompoundPredicate(orPredicateWithSubpredicates: [scheduledPredicate,
-                                                                           overduePredicate])
+        let start: Date = includeOverdue ? .distantPast : date.startOfDay()
+        let end = date.endOfDay()
+        let range = DateInterval(start: start, end: end)
+        let predicate = activeScheduledTaskPredicate(in: range, showCompleted: false)
         fetchAll(matching: predicate, sortBy: TodoTaskKey.startDate, ascending: true) { results in
             completion(results as? [CDTodoTask])
         }

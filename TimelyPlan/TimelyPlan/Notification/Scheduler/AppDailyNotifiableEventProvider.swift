@@ -59,9 +59,21 @@ extension AppDailyNotificationEvent: LocalNotifiable {
             }
         }
         
-        let todayString = String(format: resGetString("Today's To-Dos: %ld"), todayCount)
-        let overdueString = String(format: resGetString("Overdue: %ld"), overdueCount)
-        return todayString + ", " + overdueString
+        /// 数目为 0 的不显示
+        var strings = [String]()
+        if todayCount > 0 {
+            strings.append(String(format: resGetString("Today's To-Dos: %ld"), todayCount))
+        }
+        
+        if overdueCount > 0 {
+            strings.append(String(format: resGetString("Overdue: %ld"), overdueCount))
+        }
+        
+        guard !strings.isEmpty else {
+            return resGetString("No Tasks Today")
+        }
+        
+        return strings.joined(separator: ", ")
     }
 }
 

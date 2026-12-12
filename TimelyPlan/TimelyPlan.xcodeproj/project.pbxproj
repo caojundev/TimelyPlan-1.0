@@ -10170,7 +10170,6 @@
 		E55549632F76C0F700C9460D /* Setting */ = {
 			isa = PBXGroup;
 			children = (
-				E5A4767230CC325100C359E8 /* Debug */,
 				E5E58CE8307BCCEB00121283 /* Base */,
 				E5B2D2F430CA5AE2008F75CD /* ViewControllers */,
 				E5B2D2F330CA5A4B008F75CD /* Upgrade */,
@@ -10477,6 +10476,7 @@
 				E55B893B3077904B00ADCED5 /* MindMap */,
 				E55897923056A34A001F8F22 /* FlipClock */,
 				E55549632F76C0F700C9460D /* Setting */,
+				E5A4767230CC325100C359E8 /* Debug */,
 				E5BBA1122D3BFC380089667A /* Resources */,
 			);
 			path = TimelyPlan;

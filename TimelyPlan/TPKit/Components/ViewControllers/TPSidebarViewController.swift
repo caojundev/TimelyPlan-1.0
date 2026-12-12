@@ -452,9 +452,42 @@ class TPSidebarViewController: UIViewController,
             return true
         }
         
-        /// 侧边栏未展开状态
-        let touchPoint = touch.location(in: self.view)        
+        /// 侧边栏未展开状态下手势从左边缘触发，若触摸落在已 push 的视图控制器上，
+        /// 说明用户想触发导航返回，此时不接收手势避免与右滑 pop 冲突
+        if self.isTouchInsidePushedViewController(touch) {
+            return false
+        }
+        
+        let touchPoint = touch.location(in: self.view)
         return touchPoint.x < triggerEdgeWidth
+    }
+    
+    /// 触摸是否落在已 push 进来的视图控制器上
+    private func isTouchInsidePushedViewController(_ touch: UITouch) -> Bool {
+        guard let touchedView = touch.view else {
+            return false
+        }
+        
+        var responder: UIResponder? = touchedView
+        while let current = responder {
+            if let viewController = current as? UIViewController {
+                /// 多列详情页同样需要交由自身处理，避免侧边栏手势抢占
+                if viewController is TPMultiColumnDetailViewController {
+                    return true
+                }
+                
+                /// 导航栈中非根页面（即已 push 进来的页面）
+                if let navigationController = viewController.navigationController,
+                   let index = navigationController.viewControllers.firstIndex(where: { $0 === viewController }),
+                   index > 0 {
+                    return true
+                }
+            }
+            
+            responder = current.next
+        }
+        
+        return false
     }
     
     // MARK: - TPColumnContainerViewDelegate
