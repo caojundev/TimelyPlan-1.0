@@ -34,5 +34,8 @@ class AppInitializer {
         
         /// 任务通知刷新
         TaskNotificationScheduler.shared.refreshTasks()
+        
+        /// App 角标
+        AppBadgeManager.shared.start()
     }
 }

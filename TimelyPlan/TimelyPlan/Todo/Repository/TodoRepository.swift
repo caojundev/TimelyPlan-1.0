@@ -260,6 +260,19 @@ extension TodoRepository {
                                           includeOverdue: includeOverdue,
                                           completion: completion)
     }
+    
+    /// 获取指定日期未完成任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象
+    /// - Parameters:
+    ///   - date: 目标日期
+    ///   - includeOverdue: 是否包含今日之前已逾期但未完成的任务
+    static func fetchUncompletedTaskCount(on date: Date,
+                                          includeOverdue: Bool = true,
+                                          completion: @escaping (Int) -> Void) {
+        taskManager.fetchUncompletedTaskCount(on: date,
+                                              includeOverdue: includeOverdue,
+                                              completion: completion)
+    }
 
     // MARK: - 任务处理
     /// 创建任务

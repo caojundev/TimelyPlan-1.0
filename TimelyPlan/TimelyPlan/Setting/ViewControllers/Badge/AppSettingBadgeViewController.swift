@@ -80,21 +80,6 @@ class AppSettingBadgeViewController: BaseSettingViewController {
         return sectionController
     }()
     
-    // MARK: - 今日倒数日事项
-    lazy var todayCountdownCellItem: TPSwitchTableCellItem = {
-        let cellItem = TPSwitchTableCellItem()
-        cellItem.height = defaultCellHeight
-        cellItem.title = resGetString("Today's Countdowns")
-        return cellItem
-    }()
-    
-    lazy var todayCountdownSectionController: TPTableItemSectionController = {
-        let sectionController = TPTableItemSectionController()
-        sectionController.headerItem.height = normalHeaderHeight
-        sectionController.cellItems = [todayCountdownCellItem]
-        return sectionController
-    }()
-    
     // MARK: - 生命周期
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -106,10 +91,9 @@ class AppSettingBadgeViewController: BaseSettingViewController {
     
     override func clickSave() {
         let config = makeBadgeConfig()
-        /// 角标配置改变时才保存
+        /// 角标配置改变时才保存，保存后由 AppBadgeManager 监听配置变化自动刷新角标
         if config != originalConfig {
             AppSetting.shared.badgeConfig = config
-            /// TODO: 根据新的角标配置刷新 App 角标
         }
         
         navigationController?.popViewController(animated: true)
@@ -121,8 +105,7 @@ class AppSettingBadgeViewController: BaseSettingViewController {
         showsBadgeCellItem.isOn = originalConfig.showsBadge
         todayTodoCellItem.isOn = originalConfig.showsTodayTodo
         overdueCellItem.isOn = originalConfig.includesOverdueTasks
-        unfinishedHabitsCellItem.isOn = originalConfig.showsUnfinishedHabits
-        todayCountdownCellItem.isOn = originalConfig.showsTodayCountdowns
+        unfinishedHabitsCellItem.isOn = originalConfig.showsUncompletedHabits
     }
     
     /// 根据各区块当前状态构建角标配置
@@ -131,8 +114,7 @@ class AppSettingBadgeViewController: BaseSettingViewController {
         config.showsBadge = showsBadgeCellItem.isOn
         config.showsTodayTodo = todayTodoCellItem.isOn
         config.includesOverdueTasks = overdueCellItem.isOn
-        config.showsUnfinishedHabits = unfinishedHabitsCellItem.isOn
-        config.showsTodayCountdowns = todayCountdownCellItem.isOn
+        config.showsUncompletedHabits = unfinishedHabitsCellItem.isOn
         return config
     }
     
@@ -143,8 +125,7 @@ class AppSettingBadgeViewController: BaseSettingViewController {
         
         self.sectionControllers = [badgeSectionController,
                                    todayTodoSectionController,
-                                   unfinishedHabitsSectionController,
-                                   todayCountdownSectionController]
+                                   unfinishedHabitsSectionController]
         reloadData()
     }
     

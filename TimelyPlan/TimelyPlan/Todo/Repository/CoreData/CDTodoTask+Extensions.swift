@@ -803,6 +803,25 @@ extension CDTodoTask {
         }
     }
     
+    /// 获取指定日期未完成任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象；结果在主线程回调
+    /// - Parameters:
+    ///   - date: 目标日期
+    ///   - includeOverdue: 是否包含今日之前已逾期但未完成的任务
+    static func fetchUncompletedTaskCount(on date: Date,
+                                          includeOverdue: Bool = true,
+                                          completion: @escaping (Int) -> Void) {
+        let start: Date = includeOverdue ? .distantPast : date.startOfDay()
+        let end = date.endOfDay()
+        let range = DateInterval(start: start, end: end)
+        let predicate = activeScheduledTaskPredicate(in: range, showCompleted: false)
+        fetchCount(withPredicate: predicate) { count in
+            DispatchQueue.main.async {
+                completion(count)
+            }
+        }
+    }
+    
     /// 获取特定范围已完成任务
     static func fetchCompletedTasks(in range: DateInterval,
                                     completion: @escaping([CDTodoTask]?) -> Void) {

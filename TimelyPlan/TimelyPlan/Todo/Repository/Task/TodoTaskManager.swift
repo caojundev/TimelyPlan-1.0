@@ -570,6 +570,16 @@ extension TodoTaskManager {
         }
     }
     
+    /// 获取指定日期未完成任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象
+    func fetchUncompletedTaskCount(on date: Date,
+                                   includeOverdue: Bool = true,
+                                   completion: @escaping (Int) -> Void) {
+        CDTodoTask.fetchUncompletedTaskCount(on: date,
+                                             includeOverdue: includeOverdue,
+                                             completion: completion)
+    }
+    
     private static func calculateEventTasks(for tasks: [TodoTask]?,
                                             in range: DateInterval,
                                             showCompleted: Bool = true,

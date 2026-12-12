@@ -20,8 +20,5 @@ struct AppBadgeConfig: Codable, Equatable {
     var includesOverdueTasks: Bool = true
     
     /// 今日未完成习惯
-    var showsUnfinishedHabits: Bool = true
-    
-    /// 今日倒数日事项
-    var showsTodayCountdowns: Bool = false
+    var showsUncompletedHabits: Bool = true
 }
