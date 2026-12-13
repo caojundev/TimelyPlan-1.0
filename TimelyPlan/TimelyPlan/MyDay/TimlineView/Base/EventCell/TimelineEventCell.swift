@@ -129,7 +129,7 @@ class MyDayTimelineEventCell: UICollectionViewCell, MyDayTimelineProgressUpdatab
         let eventContentHeight = eventContentHeight()
         let eventContentX = bounds.width - MyDayTimelineStyle.margin - eventContentWidth
         
-        let contentSpacing: CGFloat = 8.0
+        let contentSpacing: CGFloat = 4.0
         
         let eventContentY: CGFloat
         if !durationLabel.isHidden {

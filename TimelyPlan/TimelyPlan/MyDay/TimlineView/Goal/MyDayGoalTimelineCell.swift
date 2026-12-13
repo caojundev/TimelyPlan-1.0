@@ -10,8 +10,6 @@ import UIKit
 
 class MyDayGoalTimelineCell: MyDayTimelineIconCell {
     
-    private let infoViewHeight = 60.0
-    
     /// 复选信息视图
     private lazy var infoView: MyDayGoalEventInfoView = {
         let view = MyDayGoalEventInfoView()
@@ -34,7 +32,8 @@ class MyDayGoalTimelineCell: MyDayTimelineIconCell {
     }
     
     override func eventContentHeight() -> CGFloat {
-        return infoViewHeight
+        /// 根据内容宽度计算信息视图实际所需高度
+        return infoView.contentHeight(forWidth: eventContentWidth())
     }
     
     override func configure(with item: MyDayTimelineItem) {

@@ -49,9 +49,19 @@ class GoalTaskBaseInfoView: UIView {
         }
     }
     
+    /// 详情高度（开启自适应时作为最大高度）
     var detailHeight: CGFloat = 20.0 {
         didSet {
             if detailHeight != oldValue {
+                setNeedsLayout()
+            }
+        }
+    }
+    
+    /// 详情高度是否根据文本内容自适应（避免单行文本占用多行高度而产生多余空白）
+    var isDetailHeightFittingContent: Bool = false {
+        didSet {
+            if isDetailHeightFittingContent != oldValue {
                 setNeedsLayout()
             }
         }
@@ -207,17 +217,40 @@ class GoalTaskBaseInfoView: UIView {
         return layoutFrame.inset(by: insets)
     }
     
-    /// 布局标签
-    func layoutContents() {
-        let layoutFrame = labelLayoutFrame()
+    /// 指定视图宽度下可用的标签宽度
+    func labelWidth(forWidth width: CGFloat) -> CGFloat {
+        let insets = UIEdgeInsets(left: leftViewSize.width + leftViewMargins.horizontalLength,
+                                  right: rightViewSize.width + rightViewMargins.horizontalLength)
+        return max(width - padding.horizontalLength - insets.horizontalLength, 0.0)
+    }
+    
+    /// 计算指定视图宽度下内容所需的高度（含内间距，与 layoutContents 保持一致）
+    func contentHeight(forWidth width: CGFloat) -> CGFloat {
+        let contentHeight = contentsHeight(withLabelWidth: labelWidth(forWidth: width))
+        return ceil(contentHeight + padding.verticalLength)
+    }
+    
+    /// 标签内容总高度（名称 + 详情 + 进度条）
+    func contentsHeight(withLabelWidth labelWidth: CGFloat) -> CGFloat {
         var contentHeight = nameHeight
-        if detailHeight > 0 {
-            contentHeight += detailTopMargin + detailHeight
+        /// 详情实际显示高度（自适应时按文本内容计算）
+        let detailContentHeight = fittedDetailHeight(withWidth: labelWidth)
+        if detailContentHeight > 0 {
+            contentHeight += detailTopMargin + detailContentHeight
         }
         
         if !isProgressHidden {
             contentHeight += progressTopMargin + progressHeight
         }
+        
+        return contentHeight
+    }
+    
+    /// 布局标签
+    func layoutContents() {
+        let layoutFrame = labelLayoutFrame()
+        let currentDetailHeight = fittedDetailHeight(withWidth: layoutFrame.width)
+        let contentHeight = contentsHeight(withLabelWidth: layoutFrame.width)
         
         let topMargin = (layoutFrame.height - contentHeight) / 2.0
         nameLabel.width = layoutFrame.width
@@ -226,7 +259,7 @@ class GoalTaskBaseInfoView: UIView {
         nameLabel.top = layoutFrame.minY + topMargin
         
         detailLabel.width = layoutFrame.width
-        detailLabel.height = detailHeight
+        detailLabel.height = currentDetailHeight
         detailLabel.left = layoutFrame.minX
         detailLabel.top = nameLabel.bottom + detailTopMargin
         
@@ -235,6 +268,17 @@ class GoalTaskBaseInfoView: UIView {
         progressView.height = progressHeight
         progressView.left = layoutFrame.minX
         progressView.top = detailLabel.bottom + progressTopMargin
+    }
+    
+    /// 详情标签实际显示高度（自适应时按文本内容计算，detailHeight 为最大高度）
+    private func fittedDetailHeight(withWidth width: CGFloat) -> CGFloat {
+        guard isDetailHeightFittingContent, detailHeight > 0.0, width > 0.0 else {
+            return detailHeight
+        }
+        
+        let fitHeight = detailLabel.sizeThatFits(CGSize(width: width,
+                                                        height: .greatestFiniteMagnitude)).height
+        return min(ceil(fitHeight), detailHeight)
     }
     
     /// 布局左视图

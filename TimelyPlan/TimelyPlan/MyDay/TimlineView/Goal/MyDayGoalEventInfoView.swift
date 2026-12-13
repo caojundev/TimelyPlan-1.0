@@ -21,7 +21,10 @@ class MyDayGoalEventInfoView: GoalTaskCheckInfoView {
         self.detailLabel.font = MyDayTimelineConfig.todoDetailFont
         self.detailLabel.numberOfLines = 2
         self.detailTopMargin = 2.0
+        
+        /// 24.0 作为最大高度（两行），单行时按实际文本高度收缩
         self.detailHeight = 24.0
+        self.isDetailHeightFittingContent = true
         self.progressTopMargin = 6.0
         self.progressHeight = 4.0
     }
