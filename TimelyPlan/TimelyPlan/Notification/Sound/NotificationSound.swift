@@ -14,16 +14,57 @@ enum NotificationSound: String, Codable, CaseIterable {
     case happyAlert = "happy-alert"
     case gladNotice = "glad-notice"
     case lightHearted = "light-hearted"
+    case silverChime = "silver-chime"
+    case glimmer = "glimmer"
+    case ripple = "ripple"
+    case echo = "echo"
+    case aurora = "aurora"
+    case crystal = "crystal"
+    case breeze = "breeze"
+    case dawn = "dawn"
+    case dewdrop = "dewdrop"
+    case windbell = "windbell"
+    case twilight = "twilight"
+    case sparkle = "sparkle"
     
-    var displayName: String {
+    /// 声音显示名称（本地化 key 与英文名称一致）
+    var titleKey: String {
         switch self {
         case .happyAlert:
-            return resGetString("Happy Alert")
+            return "Happy Alert"
         case .gladNotice:
-            return resGetString("Glad Notice")
+            return "Glad Notice"
         case .lightHearted:
-            return resGetString("Light Hearted")
+            return "Light Hearted"
+        case .silverChime:
+            return "Silver Chime"
+        case .glimmer:
+            return "Glimmer"
+        case .ripple:
+            return "Ripple"
+        case .echo:
+            return "Echo"
+        case .aurora:
+            return "Aurora"
+        case .crystal:
+            return "Crystal"
+        case .breeze:
+            return "Breeze"
+        case .dawn:
+            return "Dawn"
+        case .dewdrop:
+            return "Dewdrop"
+        case .windbell:
+            return "Windbell"
+        case .twilight:
+            return "Twilight"
+        case .sparkle:
+            return "Sparkle"
         }
+    }
+    
+    var displayName: String {
+        return resGetString(titleKey)
     }
     
     var fileName: String {
@@ -50,6 +91,7 @@ enum NotificationSound: String, Codable, CaseIterable {
 
         return sound.displayName
     }
+
 }
 
 // MARK: - 通知声音管理器

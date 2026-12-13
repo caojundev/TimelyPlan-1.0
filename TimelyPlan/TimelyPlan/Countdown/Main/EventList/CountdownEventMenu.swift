@@ -57,7 +57,7 @@ class CountdownEventMenuController: TPBaseMenuController<CountdownEventMenuType>
     /// 菜单内容宽度
     static let contentWidth: CGFloat = 240.0
     
-    private let displayActionHeight = 60.0
+        private let displayActionHeight = 60.0
     
     /// 菜单作用的倒数日事项
     let event: CountdownEvent

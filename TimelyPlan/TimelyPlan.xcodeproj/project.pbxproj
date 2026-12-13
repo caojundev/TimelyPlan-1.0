@@ -2319,6 +2319,18 @@
 		E5C76BA72F74C0DD003FCCE3 /* focus_stats_group_task_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5C76BA32F74C0DD003FCCE3 /* focus_stats_group_task_24@3x.png */; };
 		E5C76BA82F74C0DD003FCCE3 /* focus_stats_group_timer_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5C76BA42F74C0DD003FCCE3 /* focus_stats_group_timer_24@2x.png */; };
 		E5C76BA92F74C0DD003FCCE3 /* focus_stats_group_timer_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5C76BA52F74C0DD003FCCE3 /* focus_stats_group_timer_24@3x.png */; };
+		E5C7934230CEE62400BDE634 /* aurora.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933630CEE61D00BDE634 /* aurora.caf */; };
+		E5C7934330CEE62400BDE634 /* breeze.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933730CEE61F00BDE634 /* breeze.caf */; };
+		E5C7934430CEE62400BDE634 /* dawn.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933830CEE62000BDE634 /* dawn.caf */; };
+		E5C7934530CEE62400BDE634 /* ripple.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933930CEE62000BDE634 /* ripple.caf */; };
+		E5C7934630CEE62400BDE634 /* windbell.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933A30CEE62000BDE634 /* windbell.caf */; };
+		E5C7934730CEE62400BDE634 /* crystal.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933B30CEE62100BDE634 /* crystal.caf */; };
+		E5C7934830CEE62400BDE634 /* glimmer.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933C30CEE62100BDE634 /* glimmer.caf */; };
+		E5C7934930CEE62400BDE634 /* silver-chime.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933D30CEE62100BDE634 /* silver-chime.caf */; };
+		E5C7934A30CEE62400BDE634 /* dewdrop.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933E30CEE62200BDE634 /* dewdrop.caf */; };
+		E5C7934B30CEE62400BDE634 /* echo.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7933F30CEE62300BDE634 /* echo.caf */; };
+		E5C7934C30CEE62400BDE634 /* twilight.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7934030CEE62300BDE634 /* twilight.caf */; };
+		E5C7934D30CEE62400BDE634 /* sparkle.caf in Resources */ = {isa = PBXBuildFile; fileRef = E5C7934130CEE62400BDE634 /* sparkle.caf */; };
 		E5C92F4A2FD124220051F355 /* todo_section_80@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5C92F482FD124210051F355 /* todo_section_80@2x.png */; };
 		E5C92F4B2FD124220051F355 /* todo_section_80@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5C92F492FD124220051F355 /* todo_section_80@3x.png */; };
 		E5C92F4E2FD164FA0051F355 /* todo_section_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5C92F4C2FD164F90051F355 /* todo_section_24@2x.png */; };
@@ -5561,6 +5573,18 @@
 		E5C76BA32F74C0DD003FCCE3 /* focus_stats_group_task_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_stats_group_task_24@3x.png"; sourceTree = "<group>"; };
 		E5C76BA42F74C0DD003FCCE3 /* focus_stats_group_timer_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_stats_group_timer_24@2x.png"; sourceTree = "<group>"; };
 		E5C76BA52F74C0DD003FCCE3 /* focus_stats_group_timer_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_stats_group_timer_24@3x.png"; sourceTree = "<group>"; };
+		E5C7933630CEE61D00BDE634 /* aurora.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = aurora.caf; sourceTree = "<group>"; };
+		E5C7933730CEE61F00BDE634 /* breeze.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = breeze.caf; sourceTree = "<group>"; };
+		E5C7933830CEE62000BDE634 /* dawn.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dawn.caf; sourceTree = "<group>"; };
+		E5C7933930CEE62000BDE634 /* ripple.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = ripple.caf; sourceTree = "<group>"; };
+		E5C7933A30CEE62000BDE634 /* windbell.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = windbell.caf; sourceTree = "<group>"; };
+		E5C7933B30CEE62100BDE634 /* crystal.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = crystal.caf; sourceTree = "<group>"; };
+		E5C7933C30CEE62100BDE634 /* glimmer.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = glimmer.caf; sourceTree = "<group>"; };
+		E5C7933D30CEE62100BDE634 /* silver-chime.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "silver-chime.caf"; sourceTree = "<group>"; };
+		E5C7933E30CEE62200BDE634 /* dewdrop.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = dewdrop.caf; sourceTree = "<group>"; };
+		E5C7933F30CEE62300BDE634 /* echo.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = echo.caf; sourceTree = "<group>"; };
+		E5C7934030CEE62300BDE634 /* twilight.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = twilight.caf; sourceTree = "<group>"; };
+		E5C7934130CEE62400BDE634 /* sparkle.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = sparkle.caf; sourceTree = "<group>"; };
 		E5C92F482FD124210051F355 /* todo_section_80@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_section_80@2x.png"; sourceTree = "<group>"; };
 		E5C92F492FD124220051F355 /* todo_section_80@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_section_80@3x.png"; sourceTree = "<group>"; };
 		E5C92F4C2FD164F90051F355 /* todo_section_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_section_24@2x.png"; sourceTree = "<group>"; };
@@ -9016,6 +9040,18 @@
 				E5371DD42FF1250B00BA9DEF /* glad-notice.caf */,
 				E5371DD22FF1250A00BA9DEF /* happy-alert.caf */,
 				E5371DD32FF1250B00BA9DEF /* light-hearted.caf */,
+				E5C7933630CEE61D00BDE634 /* aurora.caf */,
+				E5C7933730CEE61F00BDE634 /* breeze.caf */,
+				E5C7933B30CEE62100BDE634 /* crystal.caf */,
+				E5C7933830CEE62000BDE634 /* dawn.caf */,
+				E5C7933E30CEE62200BDE634 /* dewdrop.caf */,
+				E5C7933F30CEE62300BDE634 /* echo.caf */,
+				E5C7933C30CEE62100BDE634 /* glimmer.caf */,
+				E5C7933930CEE62000BDE634 /* ripple.caf */,
+				E5C7933D30CEE62100BDE634 /* silver-chime.caf */,
+				E5C7934130CEE62400BDE634 /* sparkle.caf */,
+				E5C7934030CEE62300BDE634 /* twilight.caf */,
+				E5C7933A30CEE62000BDE634 /* windbell.caf */,
 			);
 			path = Sounds;
 			sourceTree = "<group>";
@@ -18214,6 +18250,7 @@
 				E5423C4E307D204700B1DB3E /* goal_task_progress_weight_24@3x.png in Resources */,
 				E5259B22301A3CFE00A6D253 /* triangle_up_12@3x.png in Resources */,
 				E50D94DF2D4528E500F57957 /* ellipsis_circle_fill_24@3x.png in Resources */,
+				E5C7934330CEE62400BDE634 /* breeze.caf in Resources */,
 				E5DC6E6130AC8BA300581B10 /* plugin_todoFilterGroup_48@3x.png in Resources */,
 				E5D7D9772D43E05700EC877A /* focus_running_screenAlwaysOnEnabled_24@3x.png in Resources */,
 				E50D02552F55860B00E93977 /* habit_time_morning_24@3x.png in Resources */,
@@ -18325,6 +18362,7 @@
 				E50D94C92D45224500F57957 /* archive_24@2x.png in Resources */,
 				E5BB9ECD2D3BF0C80089667A /* Wheat01@2x.png in Resources */,
 				E5320C2D2FCA87CE001DFE98 /* todo_list_option_importTask_24@2x.png in Resources */,
+				E5C7934B30CEE62400BDE634 /* echo.caf in Resources */,
 				E5093B5D30BEB4E500FFDCC2 /* plugin_empty_goalTask_32@3x.png in Resources */,
 				E52D871930ABF0C70090D602 /* text_alignment_left_24@3x.png in Resources */,
 				E5E4071C307088D400673727 /* setting_sideMenu_32@3x.png in Resources */,
@@ -18437,6 +18475,7 @@
 				E5DC6E7730ACA56100581B10 /* plugin_todoCustomTask_48@2x.png in Resources */,
 				E5FC73CB30BC5413001D16C9 /* plugin_empty_todo_tag_32@2x.png in Resources */,
 				E5FAA9ED304E4B5D00C9CCD8 /* goal_task_completionStatus_24@2x.png in Resources */,
+				E5C7934C30CEE62400BDE634 /* twilight.caf in Resources */,
 				E539475830B84CCB00BE40FD /* plugin_empty_todoSmartList_32@2x.png in Resources */,
 				E5BB9A812D3BEF0D0089667A /* schedule_reminder_24@2x.png in Resources */,
 				E5C2BE6730C91BAA00DCD63E /* calendar_event_source_system_24@3x.png in Resources */,
@@ -18662,7 +18701,9 @@
 				E55E4BF52F9336170068E032 /* calendar_14_24@3x.png in Resources */,
 				E5BB9AC62D3BEF0D0089667A /* todo_task_progress_24@2x.png in Resources */,
 				E5BB9A7E2D3BEF0D0089667A /* schedule_time_24@2x.png in Resources */,
+				E5C7934630CEE62400BDE634 /* windbell.caf in Resources */,
 				E50D94BC2D451C1800F57957 /* focus_record_24@2x.png in Resources */,
+				E5C7934930CEE62400BDE634 /* silver-chime.caf in Resources */,
 				E515AD4C2D3C0EA900AA9AF2 /* Localizable.strings in Resources */,
 				E5D7D9722D43E05700EC877A /* focus_running_screenAlwaysOnDisabled_24@3x.png in Resources */,
 				E55E4BFA2F9336170068E032 /* calendar_13_24@3x.png in Resources */,
@@ -18750,6 +18791,7 @@
 				E5168BD22F545B400000A760 /* dateRange_background_start@2x.png in Resources */,
 				E50D025B2F55860B00E93977 /* habit_time_anytime_24@3x.png in Resources */,
 				E524C7862F9B6855005CCEBD /* todo_smartlist_tomorrow_24@3x.png in Resources */,
+				E5C7934830CEE62400BDE634 /* glimmer.caf in Resources */,
 				E5FC6BA72F64EFBC00D5A5EA /* habit_status_skipped_36@2x.png in Resources */,
 				E55CE3682D8BC4BB0083316E /* quadrant_circle_II@3x.png in Resources */,
 				E5BB9ECE2D3BF0C80089667A /* Wheat02@2x.png in Resources */,
@@ -18784,6 +18826,7 @@
 				E5BEC286307B3E770050E01B /* upgrade_privacy_16@3x.png in Resources */,
 				E5BB9A862D3BEF0D0089667A /* schedule_repeatEnd_24@2x.png in Resources */,
 				E55E4BF42F9336170068E032 /* calendar_6_24@2x.png in Resources */,
+				E5C7934530CEE62400BDE634 /* ripple.caf in Resources */,
 				E5BB9ED12D3BF0C80089667A /* Wheat04@3x.png in Resources */,
 				E5D9D59930769E9A00479B2E /* calnedar_panelStyle_1_6@2x.png in Resources */,
 				E5D9D59E3076A17E00479B2E /* calnedar_panelStyle_5_2_twoColumn@3x.png in Resources */,
@@ -18823,9 +18866,11 @@
 				E5BB9ABD2D3BEF0D0089667A /* todo_task_action_date_24@2x.png in Resources */,
 				E515AD732D3CC5E600AA9AF2 /* ellipsis_24@2x.png in Resources */,
 				E55E4BE82F9336170068E032 /* calendar_11_24@2x.png in Resources */,
+				E5C7934A30CEE62400BDE634 /* dewdrop.caf in Resources */,
 				E555282D2FB5C81E0093DD7E /* todo_smartlist_completed_80@2x.png in Resources */,
 				E5BB9AAB2D3BEF0D0089667A /* todo_task_checkbox_plus_20@3x.png in Resources */,
 				E50D94B92D451C1800F57957 /* focus_record_view_24@2x.png in Resources */,
+				E5C7934D30CEE62400BDE634 /* sparkle.caf in Resources */,
 				E5BB9AB42D3BEF0D0089667A /* todo_task_priority_24@3x.png in Resources */,
 				E5BB9AC42D3BEF0D0089667A /* todo_task_action_restore_24@2x.png in Resources */,
 				E506B5C52F638B2E008B3321 /* habit_task_filter_all_24@3x.png in Resources */,
@@ -18859,6 +18904,7 @@
 				E55F6F0030ADCEE20017491E /* myDay_80@3x.png in Resources */,
 				E5320C2E2FCA87CE001DFE98 /* todo_list_option_manageSection_24@2x.png in Resources */,
 				E5D7D8F32D43933600EC877A /* NegativeCircleFill@2x.png in Resources */,
+				E5C7934230CEE62400BDE634 /* aurora.caf in Resources */,
 				E549437F30B000BE006EC04B /* plugin_action_addPrevious_24@2x.png in Resources */,
 				E55A7B8F2D46000E000D224C /* placeholder_noSearchResult_80@2x.png in Resources */,
 				E5BB9A9D2D3BEF0D0089667A /* todo_task_tag_24@3x.png in Resources */,
@@ -18924,6 +18970,7 @@
 				E55E4BDE2F9336170068E032 /* calendar_8_24@3x.png in Resources */,
 				E555494D2F7629CA00C9460D /* focus_timer_bind_countdown_32@3x.png in Resources */,
 				E5FC6BA42F64EFBC00D5A5EA /* habit_status_failed_36@2x.png in Resources */,
+				E5C7934430CEE62400BDE634 /* dawn.caf in Resources */,
 				E556BCCF2F5D746400CA20D9 /* HabitRecordTypeAutoAdd@2x.png in Resources */,
 				E50D94BB2D451C1800F57957 /* placeholder_record_80@3x.png in Resources */,
 				E5E2771D2D3E099C004EC522 /* todo_list_option_sort_24@3x.png in Resources */,
@@ -19023,6 +19070,7 @@
 				E507E7A02F52CFB0003004C4 /* habit_manage_24@2x.png in Resources */,
 				E555494F2F7629CA00C9460D /* focus_timer_bind_stopwatch_32@2x.png in Resources */,
 				E5BB9AA62D3BEF0D0089667A /* todo_task_tag_24@2x.png in Resources */,
+				E5C7934730CEE62400BDE634 /* crystal.caf in Resources */,
 				E515AD6F2D3CC49800AA9AF2 /* fullscreen_enter_24@2x.png in Resources */,
 				E5B926CD2D3F97F30065FA79 /* plus_32@3x.png in Resources */,
 				E533529B2FF8C9CC00546986 /* calendar_month_24@2x.png in Resources */,
