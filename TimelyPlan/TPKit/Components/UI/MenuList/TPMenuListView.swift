@@ -11,6 +11,8 @@ import UIKit
 class TPMenuListView: TPTableWrapperView,
                         TPTableViewAdapterDataSource,
                         TPTableViewAdapterDelegate {
+    /// 默认单元格高度
+    private let defaultActionCellHeight = 50.0
     
     /// 标题字体
     var titleFont: UIFont = BOLD_SYSTEM_FONT
@@ -71,7 +73,8 @@ class TPMenuListView: TPTableWrapperView,
     }
     
     func adapter(_ adapter: TPTableViewAdapter, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 50.0
+        let menuAction = adapter.item(at: indexPath) as? TPMenuAction
+        return menuAction?.height ?? defaultActionCellHeight
     }
 
     func adapter(_ adapter: TPTableViewAdapter, heightForHeaderInSection section: Int) -> CGFloat {

@@ -13,6 +13,10 @@ final class AppBadgeTodoProvider: AppBadgeCountProvider,
     
     let identifier = "todo"
     
+    var summaryTitle: String {
+        return resGetString("Today's Tasks")
+    }
+    
     /// 数据变更回调，由 AppBadgeManager 注入
     private var onChange: (() -> Void)?
     

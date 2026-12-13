@@ -64,26 +64,41 @@ final class CountdownDisplayModeMenuController: TPMenuListViewController {
     // MARK: - 菜单条目
     /// 显示方式菜单条目（预设模式 + 自定义提前天数）
     private func displayModeMenuItem() -> TPMenuItem {
-        var actions = CountdownDisplayMode.presetModes.map { preset -> TPMenuAction in
+        return CountdownDisplayMode.menuItem(with: currentDisplayMode) { [weak self] mode in
+            self?.didSelectDisplayMode?(mode)
+        }
+    }
+}
+
+// MARK: - 显示方式菜单条目
+extension CountdownDisplayMode {
+    
+    /// 构建显示方式菜单条目（预设显示方式 + 自定义提前天数）
+    /// - Parameters:
+    ///   - currentMode: 当前显示方式（用于勾选与自定义天数回显）
+    ///   - didSelect: 选中显示方式回调
+    static func menuItem(with currentMode: CountdownDisplayMode,
+                         didSelect: @escaping (CountdownDisplayMode) -> Void) -> TPMenuItem {
+        var actions = presetModes.map { preset -> TPMenuAction in
             let action = TPMenuAction()
             action.title = preset.title
             action.handleBeforeDismiss = true
-            action.isChecked = preset == currentDisplayMode
-            action.handler = { [weak self] _ in
-                self?.didSelectDisplayMode?(preset)
+            action.isChecked = preset == currentMode
+            action.handler = { _ in
+                didSelect(preset)
             }
             
             return action
         }
         
         // 自定义提前天数：当前天数不属于预设模式时展示具体天数并选中
-        let isCustomAdvanceDays = !CountdownDisplayMode.presetModes.contains(currentDisplayMode)
+        let isCustomAdvanceDays = !presetModes.contains(currentMode)
         let customAction = TPMenuAction()
         customAction.title = resGetString("Custom")
-        customAction.subtitle = isCustomAdvanceDays ? currentDisplayMode.title : nil
+        customAction.subtitle = isCustomAdvanceDays ? currentMode.title : nil
         customAction.isChecked = isCustomAdvanceDays
-        customAction.handler = { [weak self] _ in
-            self?.editCustomAdvanceDays()
+        customAction.handler = { _ in
+            showAdvanceDaysPicker(currentMode: currentMode, didSelect: didSelect)
         }
         actions.append(customAction)
         
@@ -94,22 +109,21 @@ final class CountdownDisplayModeMenuController: TPMenuListViewController {
     
     // MARK: - 自定义提前天数
     /// 编辑自定义提前天数（1...99）
-    private func editCustomAdvanceDays() {
-        // 菜单会随选择自定义后被销毁，此处强引用回调以避免选择结果丢失
-        guard let didSelectDisplayMode = didSelectDisplayMode else {
-            return
-        }
-        
+    /// - Parameters:
+    ///   - currentMode: 当前显示方式（用于回显已选天数）
+    ///   - didSelect: 选中显示方式回调
+    private static func showAdvanceDaysPicker(currentMode: CountdownDisplayMode,
+                                              didSelect: @escaping (CountdownDisplayMode) -> Void) {
         let pickerVC = TPCountPickerViewController()
-        pickerVC.minimumCount = CountdownDisplayMode.daysRange.lowerBound
-        pickerVC.maximumCount = CountdownDisplayMode.daysRange.upperBound
-        pickerVC.count = CountdownDisplayMode.validDays(currentDisplayMode.advanceDays ?? pickerVC.minimumCount)
+        pickerVC.minimumCount = daysRange.lowerBound
+        pickerVC.maximumCount = daysRange.upperBound
+        pickerVC.count = validDays(currentMode.advanceDays ?? pickerVC.minimumCount)
         pickerVC.tailingTextForCount = { _ in
             return resGetString("Days")
         }
         
         pickerVC.didPickCount = { days in
-            didSelectDisplayMode(.daysBefore(days))
+            didSelect(.daysBefore(days))
         }
         
         pickerVC.popoverShow()

@@ -14,6 +14,10 @@ final class AppBadgeHabitProvider: AppBadgeCountProvider,
     
     let identifier = "habit"
     
+    var summaryTitle: String {
+        return resGetString("Unfinished Habits Today")
+    }
+    
     /// 数据变更回调，由 AppBadgeManager 注入
     private var onChange: (() -> Void)?
     

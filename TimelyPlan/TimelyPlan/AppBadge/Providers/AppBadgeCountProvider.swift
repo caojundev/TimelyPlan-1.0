@@ -16,6 +16,9 @@ protocol AppBadgeCountProvider: AnyObject {
     /// 来源标识，用于日志排查
     var identifier: String { get }
     
+    /// 设置页描述中展示的来源名称，随系统语言本地化
+    var summaryTitle: String { get }
+    
     /// 当前配置下是否参与统计。返回 false 时不发起任何取数，避免无用的数据库查询
     func isEnabled(in config: AppBadgeConfig) -> Bool
     

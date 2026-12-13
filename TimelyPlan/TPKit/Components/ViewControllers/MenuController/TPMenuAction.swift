@@ -49,6 +49,9 @@ class TPMenuAction: NSObject {
     /// 样式
     var style: TPMenuActionStyle = .normal
 
+    /// 高度
+    var height: CGFloat?
+    
     /// 是否有子菜单
     var hasSubMenu: Bool {
         if let subMenuItems = self.subMenuItems, subMenuItems.count > 0 {

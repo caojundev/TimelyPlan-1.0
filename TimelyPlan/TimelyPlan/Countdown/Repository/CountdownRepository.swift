@@ -155,6 +155,19 @@ class CountdownRepository {
         return updateEvent(event, with: editingEvent)
     }
     
+    /// 更新倒数日事项在「日历」中的显示方式
+    @discardableResult
+    static func updateEvent(_ event: CountdownEvent,
+                            calendarDisplayMode: CountdownDisplayMode) -> CountdownEvent? {
+        guard event.calendarDisplayMode != calendarDisplayMode else {
+            return nil
+        }
+        
+        var editingEvent = event.editingEvent
+        editingEvent.calendarDisplayMode = calendarDisplayMode
+        return updateEvent(event, with: editingEvent)
+    }
+    
     /// 更新倒数日事项备注
     static func updateEvent(_ event: CountdownEvent, note: String?) {
         eventManager.updateEvent(event, note: note)

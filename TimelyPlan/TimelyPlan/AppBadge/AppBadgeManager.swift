@@ -209,6 +209,55 @@ final class AppBadgeManager: NSObject {
         }
     }
     
+    // MARK: - 计数明细
+    /// 获取当前配置下各来源的数目，供设置页展示，与角标刷新、写入互不影响
+    /// - Note: 结果在主线程回调；角标关闭或未选择任何来源时回调空数组
+    func fetchCounts(with config: AppBadgeConfig,
+                     completion: @escaping ([AppBadgeCountItem]) -> Void) {
+        let notify: ([AppBadgeCountItem]) -> Void = { items in
+            if Thread.isMainThread {
+                completion(items)
+            } else {
+                DispatchQueue.main.async {
+                    completion(items)
+                }
+            }
+        }
+        
+        guard config.showsBadge else {
+            notify([])
+            return
+        }
+        
+        /// 只对参与统计的来源取数
+        let enabledProviders = providers.filter { $0.isEnabled(in: config) }
+        guard !enabledProviders.isEmpty else {
+            notify([])
+            return
+        }
+        
+        let counts = AppBadgeCountDetailCounts()
+        let group = DispatchGroup()
+        
+        for provider in enabledProviders {
+            group.enter()
+            provider.fetchCount(with: config) { count in
+                counts.set(count, for: provider.identifier)
+                group.leave()
+            }
+        }
+        
+        group.notify(queue: .main) {
+            /// 按注册顺序返回，保证描述文本中的顺序稳定
+            let items = enabledProviders.map { provider in
+                AppBadgeCountItem(identifier: provider.identifier,
+                                  title: provider.summaryTitle,
+                                  count: counts.count(for: provider.identifier))
+            }
+            notify(items)
+        }
+    }
+    
     // MARK: - 应用生命周期
     @objc private func applicationDidBecomeActive() {
         setNeedsRefresh()
@@ -251,5 +300,40 @@ private final class AppBadgeCountAggregator {
         lock.lock()
         defer { lock.unlock() }
         return value
+    }
+}
+
+// MARK: - 单个来源计数
+
+/// 单个角标来源的计数明细
+struct AppBadgeCountItem {
+    
+    /// 来源标识
+    let identifier: String
+    
+    /// 来源名称，用于设置页展示
+    let title: String
+    
+    /// 该来源的数目
+    let count: Int
+}
+
+/// 各来源明细计数，回调可能来自不同线程，故加锁保护
+private final class AppBadgeCountDetailCounts {
+    
+    private let lock = NSLock()
+    
+    private var values: [String: Int] = [:]
+    
+    func set(_ count: Int, for identifier: String) {
+        lock.lock()
+        values[identifier] = max(count, 0)
+        lock.unlock()
+    }
+    
+    func count(for identifier: String) -> Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return values[identifier] ?? 0
     }
 }

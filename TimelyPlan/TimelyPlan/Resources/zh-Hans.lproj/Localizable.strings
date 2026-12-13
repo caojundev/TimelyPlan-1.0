@@ -1241,6 +1241,12 @@
 "Unfinished Habits Today" = "今日未完成习惯";
 "Today's Countdowns" = "今日倒数日事项";
 
+/// 角标数目描述
+"Badge will show %@: %@" = "角标将显示 %@：%@";
+"App badge is off" = "App 角标已关闭";
+"No content selected, badge will not show" = "未选择统计内容，角标不显示";
+"Nothing left today, badge will not show" = "今日暂无待完成内容，角标不显示";
+
 "Daily Reminder" = "每日提醒";
 "Daily summary of today's tasks at a fixed time" = "每天定时提醒当日任务摘要";
 
