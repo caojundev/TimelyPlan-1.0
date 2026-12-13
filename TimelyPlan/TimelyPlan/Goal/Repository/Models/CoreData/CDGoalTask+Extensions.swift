@@ -109,6 +109,7 @@ extension CDGoalTask: TPHexColorConvertible, SortableIdentifiable {
         self.endDate = editingTask.endDate
         self.startTime = editingTask.startTime
         self.duration = editingTask.duration
+        self.timePlanRuleJSON = editingTask.timePlan.jsonString()
         
         /// 提醒
         self.shouldRemind = editingTask.shouldRemind

@@ -507,6 +507,7 @@ extension GoalTask {
         task.weight = weight
         task.startTime = startTime
         task.duration = duration
+        task.timePlan = timePlan
         task.shouldRemind = shouldRemind
         task.reminder = reminder?.copy() as? ScheduledReminder
         return task
@@ -676,6 +677,9 @@ struct GoalEditingTask: Equatable, Hashable {
     /// 结束日期
     var endDate: Date?
     
+    /// 时间计划规则
+    var timePlan: TaskTimePlanRegularRule = TaskTimePlanRegularRule()
+    
     /// 备注
     var note: String?
     
@@ -730,6 +734,7 @@ struct GoalEditingTask: Equatable, Hashable {
             && lhs.isAddedToMyDay == rhs.isAddedToMyDay
             && lhs.startDate == rhs.startDate
             && lhs.endDate == rhs.endDate
+            && lhs.timePlan == rhs.timePlan
             && lhs.note == rhs.note
             && lhs.initialValue == rhs.initialValue
             && lhs.targetValue == rhs.targetValue

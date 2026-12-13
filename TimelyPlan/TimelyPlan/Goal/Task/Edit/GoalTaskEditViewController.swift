@@ -154,11 +154,16 @@ class GoalTaskEditViewController: TPTableSectionsViewController {
     lazy var scheduleSectionController: GoalTaskScheduleEditSectionController = { [weak self] in
         let sectionController = GoalTaskScheduleEditSectionController()
         sectionController.dateRange = editingTask.dateRange
+        sectionController.timePlan = editingTask.timePlan
         sectionController.startTime = editingTask.startTime
         sectionController.duration = editingTask.duration
         sectionController.headerItem.height = Config.sectionNormalHeaderHeight
         sectionController.dateRangeDidChange = { dateRange in
             self?.editingTask.dateRange = dateRange
+        }
+        
+        sectionController.timePlanDidChange = { timePlan in
+            self?.editingTask.timePlan = timePlan
         }
         
         sectionController.onStartTimeChanged = { startTime in
