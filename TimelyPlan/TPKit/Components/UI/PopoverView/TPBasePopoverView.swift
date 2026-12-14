@@ -146,11 +146,15 @@ class TPBasePopoverView: UIView, TFPopoverContent {
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
         let isInside = super.point(inside: point, with: event)
         if !isInside {
-            hide(animated: isHideWithAnimation)
-            return true
+            return handleTapOutside()
         }
-        
+
         return isInside
+    }
+    
+    func handleTapOutside() -> Bool {
+        hide(animated: isHideWithAnimation)
+        return true
     }
 
     // MARK: - 布局相关
@@ -173,7 +177,7 @@ class TPBasePopoverView: UIView, TFPopoverContent {
               sourceRect: CGRect?,
               isCovered: Bool,
               preferredPosition: TPPopoverPosition,
-              permittedPositions: [TPPopoverPosition] = TPPopoverPosition.allCases,
+              permittedPositions: [TPPopoverPosition]? = nil,
               animated: Bool = true) {
         guard let keyWindow = UIWindow.keyWindow else {
             return
@@ -188,7 +192,10 @@ class TPBasePopoverView: UIView, TFPopoverContent {
         
         self.addSourceViewFrameObserver()
         self.preferredPosition = preferredPosition
-        self.permittedPositions = permittedPositions
+        /// 仅在外部显式传入时覆盖，避免丢弃实例上预先配置的允许位置
+        if let permittedPositions = permittedPositions, permittedPositions.count > 0 {
+            self.permittedPositions = permittedPositions
+        }
         self.isSourceViewCovered = isCovered
         self.containerView = keyWindow
         self.updateFrame(animated: false)

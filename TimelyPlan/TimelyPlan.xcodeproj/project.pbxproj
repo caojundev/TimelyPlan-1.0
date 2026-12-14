@@ -1413,7 +1413,7 @@
 		E57CC5BD2F7F9E0000ADDBA4 /* TodoGroupTypeMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5B92F7F9E0000ADDBA4 /* TodoGroupTypeMenuController.swift */; };
 		E57CC5BF2F7F9FA600ADDBA4 /* TodoTaskGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5BE2F7F9FA600ADDBA4 /* TodoTaskGroup.swift */; };
 		E57CC5C12F7F9FE700ADDBA4 /* TodoSort.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5C02F7F9FE600ADDBA4 /* TodoSort.swift */; };
-		E57CC5C62F7FA44300ADDBA4 /* TPLevelMenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5C52F7FA44300ADDBA4 /* TPLevelMenuViewController.swift */; };
+		E57CC5C62F7FA44300ADDBA4 /* TPLevelMenuPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5C52F7FA44300ADDBA4 /* TPLevelMenuPopoverView.swift */; };
 		E57CC5D82F7FCED300ADDBA4 /* TodoTaskQuickAddSendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5CC2F7FCED200ADDBA4 /* TodoTaskQuickAddSendView.swift */; };
 		E57CC5D92F7FCED300ADDBA4 /* TodoTaskQuickAddSectionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5CD2F7FCED200ADDBA4 /* TodoTaskQuickAddSectionPicker.swift */; };
 		E57CC5DA2F7FCED300ADDBA4 /* TodoTaskQuickAddManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57CC5CE2F7FCED200ADDBA4 /* TodoTaskQuickAddManager.swift */; };
@@ -4652,7 +4652,7 @@
 		E57CC5B92F7F9E0000ADDBA4 /* TodoGroupTypeMenuController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoGroupTypeMenuController.swift; sourceTree = "<group>"; };
 		E57CC5BE2F7F9FA600ADDBA4 /* TodoTaskGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskGroup.swift; sourceTree = "<group>"; };
 		E57CC5C02F7F9FE600ADDBA4 /* TodoSort.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoSort.swift; sourceTree = "<group>"; };
-		E57CC5C52F7FA44300ADDBA4 /* TPLevelMenuViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPLevelMenuViewController.swift; sourceTree = "<group>"; };
+		E57CC5C52F7FA44300ADDBA4 /* TPLevelMenuPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPLevelMenuPopoverView.swift; sourceTree = "<group>"; };
 		E57CC5CC2F7FCED200ADDBA4 /* TodoTaskQuickAddSendView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoTaskQuickAddSendView.swift; sourceTree = "<group>"; };
 		E57CC5CD2F7FCED200ADDBA4 /* TodoTaskQuickAddSectionPicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoTaskQuickAddSectionPicker.swift; sourceTree = "<group>"; };
 		E57CC5CE2F7FCED200ADDBA4 /* TodoTaskQuickAddManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoTaskQuickAddManager.swift; sourceTree = "<group>"; };
@@ -14658,7 +14658,7 @@
 				E5BB9D742D3BF0C50089667A /* TPMenuItem+MenuRepresentable.swift */,
 				E5BB9D782D3BF0C50089667A /* TPMenuAction.swift */,
 				E5BB9D772D3BF0C50089667A /* TPMenuRepresentable.swift */,
-				E57CC5C52F7FA44300ADDBA4 /* TPLevelMenuViewController.swift */,
+				E57CC5C52F7FA44300ADDBA4 /* TPLevelMenuPopoverView.swift */,
 			);
 			path = MenuController;
 			sourceTree = "<group>";
@@ -19693,7 +19693,7 @@
 				E5B2BC8A2F6E7DA400DC1721 /* HabitRecordMenuController.swift in Sources */,
 				E5EB66C0307F70AA00F435E3 /* GoalFocusStatsDataProvider.swift in Sources */,
 				E5C92F602FD2B0000051F355 /* TodoTaskMoveSectionCell.swift in Sources */,
-				E57CC5C62F7FA44300ADDBA4 /* TPLevelMenuViewController.swift in Sources */,
+				E57CC5C62F7FA44300ADDBA4 /* TPLevelMenuPopoverView.swift in Sources */,
 				E552FBA72DBA23570072703F /* CalendarStripLayoutManager.swift in Sources */,
 				E5BB9EFD2D3BF0C80089667A /* TPPopoverTransitioningDelegate.swift in Sources */,
 				E53B113A2F94D1B300701410 /* TodoFilterProgressTypeSectionController.swift in Sources */,

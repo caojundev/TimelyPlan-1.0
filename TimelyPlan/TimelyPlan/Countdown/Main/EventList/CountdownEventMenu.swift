@@ -100,6 +100,11 @@ class CountdownEventMenuController: TPBaseMenuController<CountdownEventMenuType>
         case .calendar:
             updateDisplayModeAction(action, type: .calendar, mode: event.calendarDisplayMode)
         default:
+            /// 其它菜单处理
+            action.handler = { _ in
+                self.menuProcessor.performMenuAction(type, for: self.event)
+            }
+            
             break
         }
     }
@@ -129,22 +134,13 @@ class CountdownEventMenuController: TPBaseMenuController<CountdownEventMenuType>
             return
         }
         
-        let menuViewController = TPLevelMenuViewController(menuItems: menuItems)
-        menuViewController.menuContentWidth = menuContentWidth
-        menuViewController.permittedPositions = permittedPositions
-        
-        /// 此处需强引用：菜单控制器仅为局部对象，由菜单的回调持有才能在菜单展示期间存活
-        menuViewController.didSelectMenuAction = { action in
-            guard let actionType = CountdownEventMenuType(rawValue: action.identifier) else {
-                return
-            }
-            
-            self.didSelectMenuActionType?(actionType)
-        }
-        
-        menuViewController.show(from: sourceView,
-                                sourceRect: sourceRect,
-                                isCovered: isCovered)
+        let menuView = TPLevelMenuPopoverView(menuItems: menuItems)
+        menuView.menuContentWidth = menuContentWidth
+        menuView.permittedPositions = [.bottomLeft, .topLeft]
+        menuView.show(from: sourceView,
+                      sourceRect: sourceRect,
+                      isCovered: isCovered,
+                      preferredPosition: .bottomLeft)
     }
 }
 

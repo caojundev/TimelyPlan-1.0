@@ -283,11 +283,14 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         }
         
         let menuItems = optionMenuController.menuItems()
-        let menuController = TPLevelMenuViewController(menuItems: menuItems)
+        let menuView = TPLevelMenuPopoverView(menuItems: menuItems)
         let sourceRect = CGRect(x: moreButton.bounds.maxX,
                                 y: moreButton.bounds.maxY,
                                 size: .zero)
-        menuController.show(from: moreButton, sourceRect: sourceRect, isCovered: false)
+        menuView.show(from: moreButton,
+                      sourceRect: sourceRect,
+                      isCovered: false,
+                      preferredPosition: .bottomLeft)
     }
     
     /// 点击添加目标任务（子类可重写以适配收件箱等场景）

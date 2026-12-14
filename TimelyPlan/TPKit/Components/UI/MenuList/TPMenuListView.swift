@@ -45,6 +45,9 @@ class TPMenuListView: TPTableWrapperView,
         fatalError("init(coder:) has not been implemented")
     }
     
+    func sourceView(for action: TPMenuAction) -> UIView? {
+        return adapter.cellForItem(action)
+    }
     
     // MARK: - dataSource
     func sectionObjects(for adapter: TPTableViewAdapter) -> [ListDiffable]? {

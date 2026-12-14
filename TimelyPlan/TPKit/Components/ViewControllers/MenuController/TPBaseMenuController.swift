@@ -17,9 +17,9 @@ class TPBaseMenuController<T: Hashable & TPMenuRepresentable> {
     
     /// 允许位置
     var permittedPositions: [TPPopoverPosition] = [.bottomLeft,
-                                                 .bottomRight,
-                                                 .topLeft,
-                                                 .topRight]
+                                                   .bottomRight,
+                                                   .topLeft,
+                                                   .topRight]
     
     /// 当前选中菜单动作类型
     var selectedMenuActionType: T?
