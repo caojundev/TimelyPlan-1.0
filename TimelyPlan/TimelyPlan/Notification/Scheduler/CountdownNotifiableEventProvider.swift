@@ -23,6 +23,8 @@ class CountdownNotifiableEventProvider: LocalNotifiableTaskProvider {
     init() {
         /// 添加倒数日事项处理监听
         CountdownRepository.addUpdater(self, for: .event)
+        /// 添加倒数日通知声音设置监听
+        CountdownSetting.shared.addObserver(self, forKey: .sound)
     }
     
     func setNeedsRefresh() {
@@ -106,5 +108,20 @@ extension CountdownNotifiableEventProvider: CountdownEventProcessorDelegate {
             setNeedsRefresh()
             delegate?.localNotifiableTaskDidChange()
         }
+    }
+}
+
+// MARK: - SettingAgentObserver
+
+extension CountdownNotifiableEventProvider: SettingAgentObserver {
+    
+    func settingAgentDidChangeValue(for keyName: String) {
+        /// 通知声音改变后，需要按新声音重新调度通知
+        guard keyName == CountdownSetting.Key.sound.name else {
+            return
+        }
+        
+        setNeedsRefresh()
+        delegate?.localNotifiableTaskDidChange()
     }
 }

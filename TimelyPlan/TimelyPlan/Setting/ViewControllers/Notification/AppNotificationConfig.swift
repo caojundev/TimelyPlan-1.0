@@ -36,6 +36,9 @@ struct AppNotificationConfig: Codable, Equatable {
     /// 提醒任务中是否包含今日之前已逾期但未完成的任务
     var includeOverdue: Bool? = true
     
+    /// 通知声音（nil 表示系统默认）
+    var sound: NotificationSound?
+    
     // MARK: - Equatable
     static func == (lhs: AppNotificationConfig,
                     rhs: AppNotificationConfig) -> Bool {
@@ -43,6 +46,7 @@ struct AppNotificationConfig: Codable, Equatable {
                lhs.shouldRemind == rhs.shouldRemind &&
                lhs.weekdays == rhs.weekdays &&
                lhs.skipChineseHolidays == rhs.skipChineseHolidays &&
-               lhs.includeOverdue == rhs.includeOverdue
+               lhs.includeOverdue == rhs.includeOverdue &&
+               lhs.sound == rhs.sound
     }
 }

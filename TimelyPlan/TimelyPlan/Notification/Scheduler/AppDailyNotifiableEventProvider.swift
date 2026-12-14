@@ -25,6 +25,7 @@ extension AppDailyNotificationEvent: LocalNotifiable {
                                                          showRelativeDate: false,
                                                          slashFormatted: false)
         let body = notificationBody
+        let notificationSound = sound?.toUNNotificationSound
         let userInfo: [String: Any] = [TaskNotificationKey.taskType: TaskNotificationType.appDaily.rawValue,
                                        TaskNotificationKey.taskIdentifier: taskIdentifier]
         
@@ -33,6 +34,7 @@ extension AppDailyNotificationEvent: LocalNotifiable {
                                          title: title,
                                          body: body,
                                          triggerDate: alarmDate,
+                                         sound: notificationSound,
                                          userInfo: userInfo)
         }
     }
@@ -142,12 +144,14 @@ class AppDailyNotifiableEventProvider: LocalNotifiableTaskProvider {
         var events = [Date: AppDailyNotificationEvent]()
         let group = DispatchGroup()
         let includeOverdue = setting.includeOverdue ?? true
+        let sound = setting.sound
         for date in dates {
             group.enter()
             TodoRepository.fetchUncompletedTasks(on: date,
                                                  includeOverdue: includeOverdue) { tasks in
                 let event = AppDailyNotificationEvent(date: date,
                                                       reminder: reminder,
+                                                      sound: sound,
                                                       todoTasks: tasks)
                 resultsLock.lock()
                 events[date] = event

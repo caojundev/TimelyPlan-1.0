@@ -17,6 +17,9 @@ class AppSettingNotificationViewController: BaseSettingViewController {
     /// 进入页面时的通知配置，用于配置界面及保存时判断是否发生变化
     private var originalConfig: AppNotificationConfig
     
+    /// 当前选中的通知声音（nil 表示系统默认）
+    private var sound: NotificationSound?
+    
     override init() {
         originalConfig = AppSetting.shared.notificationConfig
         super.init()
@@ -99,6 +102,33 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         return sectionController
     }()
     
+    /// 通知声音
+    lazy var soundCellItem: TPImageInfoTextValueTableCellItem = { [weak self] in
+        let cellItem = TPImageInfoTextValueTableCellItem(accessoryType: .disclosureIndicator)
+        cellItem.autoResizable = false
+        cellItem.height = defaultCellHeight
+        cellItem.title = resGetString("Notification Sound")
+        cellItem.updater = {
+            let name = NotificationSound.displayName(of: self?.sound)
+            self?.soundCellItem.valueConfig = .valueText(name)
+        }
+        
+        cellItem.didSelectHandler = {
+            self?.editSound()
+        }
+        
+        return cellItem
+    }()
+    
+    /// 通知声音区块（底部独立区块）
+    lazy var soundSectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.title = nil
+        sectionController.headerItem.height = normalHeaderHeight
+        sectionController.cellItems = [soundCellItem]
+        return sectionController
+    }()
+    
     deinit {
         removeAppLifeCycleNotification()
     }
@@ -144,6 +174,9 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         
         /// 提醒任务中是否包含已逾期任务
         includeOverdueCellItem.isOn = setting.includeOverdue ?? true
+        
+        /// 通知声音
+        sound = setting.sound
     }
     
     /// 根据各区块当前状态构建通知配置
@@ -163,7 +196,25 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         /// 提醒任务中是否包含已逾期任务
         setting.includeOverdue = includeOverdueCellItem.isOn
         
+        /// 通知声音
+        setting.sound = sound
+        
         return setting
+    }
+    
+    /// 编辑通知声音
+    private func editSound() {
+        let vc = NotificationSoundSelectViewController(sound: sound)
+        vc.completion = { [weak self] sound in
+            guard let self = self, self.sound != sound else {
+                return
+            }
+            
+            self.sound = sound
+            self.adapter.reloadCell(forItem: self.soundCellItem, with: .none)
+        }
+        
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     // MARK: - 权限检测
@@ -190,7 +241,8 @@ class AppSettingNotificationViewController: BaseSettingViewController {
         self.sectionControllers = [reminderSectionController,
                                    daysOfWeekSectionController,
                                    holidaysSectionController,
-                                   reminderTasksSectionController]
+                                   reminderTasksSectionController,
+                                   soundSectionController]
         reloadData()
     }
 }
