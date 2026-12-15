@@ -131,7 +131,7 @@ class GoalHomeViewController: TPViewController,
     }
     
     override var themeNavigationBarBackgroundColor: UIColor? {
-        return .systemBackground
+        return .systemGroupedBackground
     }
     
     // MARK: - 筛选视图

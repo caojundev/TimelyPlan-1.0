@@ -8,47 +8,47 @@
 import Foundation
 import UIKit
 
+/// 目标计划详情容器视图控制器
+///
+/// 负责导航栏、顶部类型切换菜单、进度条等公共内容，
+/// 具体的详情内容由 `GoalDetailContentType` 对应的子视图控制器承载。
 class GoalDetailViewController: TPMultiColumnDetailViewController,
-                                GoalTaskListViewDelegate {
-    
+                                GoalPlanInteractorObserver {
+
     struct Config {
-        /// 添加视图按钮
-        static let addViewSize = CGSize(width: 50.0, height: 50.0)
-        /// 添加视图边界间距
-        static let addViewMargins = UIEdgeInsets(top: 10.0, left: 0.0, bottom: 10.0, right: 20.0)
-        /// 时间线按钮尺寸
-        static let timelineViewSize = CGSize(width: 50.0, height: 50.0)
-        /// 时间线按钮边界间距
-        static let timelineViewMargins = UIEdgeInsets(top: 10.0, left: 20.0, bottom: 10.0, right: 0.0)
+        /// 顶部菜单水平边距
+        static let horizontalMargin: CGFloat = 16.0
+        /// 顶部菜单上边距
+        static let segmentedMenuTopMargin: CGFloat = 6.0
+        /// 顶部菜单高度
+        static let segmentedMenuHeight: CGFloat = 42.0
+        /// 进度条高度
+        static let progressHeight: CGFloat = 8.0
+        /// 内容视图上边距
+        static let contentTopMargin: CGFloat = 6.0
     }
 
-    /// 添加视图
-    private var addView: TPAddView?
-    
-    /// 时间线按钮
-    private lazy var timelineButton: TPImageButton = {
-        let button = TPImageButton()
-        button.normalImage = resGetImage("gantt_timeline_24")
-        button.cornerRadius = .greatestFiniteMagnitude
-        button.borderWidth = 1.0
-        button.imageSize = .mini
-        button.normalBackgroundColor = .secondarySystemGroupedBackground
-        button.normalBorderColor = UIColor.lightGray.withAlphaComponent(0.25)
-        button.normalImageColor = .label
-        button.addTarget(self, action: #selector(clickTimeline(_:)), for: .touchUpInside)
-        return button
-    }()
-    
-    /// 目标任务列表视图
-    lazy var taskListView: GoalTaskListView = {
-        let listView = GoalTaskListView(frame: .zero)
-        listView.delegate = self
-        listView.reorderDelegate = self
-        return listView
-    }()
-    
     /// 进度条高度
-    let progressHeight = 8.0
+    var progressHeight: CGFloat {
+        return Config.progressHeight
+    }
+
+    /// 顶部类型切换菜单
+    private lazy var segmentedMenuView: TPSegmentedMenuView = {
+        let view = TPSegmentedMenuView()
+        view.normalBackgroundColor = .secondarySystemGroupedBackground
+        view.padding = UIEdgeInsets(value: 3.0)
+        view.cornerRadius = 12.0
+        view.didSelectMenuItem = { [weak self] menuItem in
+            guard let self = self,
+                  let contentType = GoalDetailContentType(rawValue: menuItem.tag) else {
+                return
+            }
+
+            self.selectContentType(contentType)
+        }
+        return view
+    }()
 
     /// 进度条
     private(set) lazy var progressView: TPBarProgressView = {
@@ -57,7 +57,7 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         view.cornerRadius = 0.0
         return view
     }()
-    
+
     /// 标题视图
     private lazy var titleView: TPImageTitleView = {
         let view = TPImageTitleView()
@@ -66,12 +66,12 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         view.titleConfig.textAlignment = .center
         return view
     }()
-    
+
     /// 更多按钮
     private lazy var moreBarButtonItem: UIBarButtonItem = {
         return UIBarButtonItem(customView: moreButton)
     }()
-    
+
     private lazy var moreButton: TPDefaultButton = {
         let button = TPDefaultButton()
         button.padding = UIEdgeInsets(horizontal: 5.0)
@@ -80,185 +80,236 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         button.addTarget(self, action: #selector(clickMore(_:)), for: .touchUpInside)
         return button
     }()
-    
-    let taskController = GoalTaskController()
-    
+
+    /// 目标计划交互器（顶层与内容视图控制器共享）
     let interactor: GoalPlanInteractor
-    
+
+    /// 已创建的内容视图控制器缓存
+    private var contentViewControllers: [GoalDetailContentType: GoalDetailContentViewController] = [:]
+
+    /// 当前选中的内容类型
+    private(set) var currentContentType: GoalDetailContentType = .task
+
     // MARK: - Initialization
+
     init(configuration: GoalListConfiguration) {
         self.interactor = GoalPlanInteractor(configuration: configuration)
         super.init(nibName: nil, bundle: nil)
     }
-    
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    // MARK: - Configuration
+
     /// 是否显示顶部进度条
     var showsProgressView: Bool {
         return true
     }
-    
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
+
+    /// 允许展示的详情内容类型（子类可重写，例如收件箱仅展示任务列表）
+    var detailContentTypes: [GoalDetailContentType] {
+        return GoalDetailContentType.allCases
     }
-    
+
+    /// 默认选中的内容类型（子类可重写）
+    var defaultContentType: GoalDetailContentType {
+        return .task
+    }
+
+    /// 是否显示顶部类型切换菜单
+    private var showsSegmentedMenuView: Bool {
+        return detailContentTypes.count > 1
+    }
+
+    // MARK: - Life Cycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         navigationItem.titleView = titleView
         navigationItem.rightBarButtonItem = moreBarButtonItem
-        setupTaskListView()
-        setupAddView()
-        setupTimelineButton()
-        taskListView.placeholderProvider = interactor.placeholderProvider
-        interactor.didChangeGroups = { [weak self] change in
-            self?.taskGroupsDidChange(change)
-        }
-        
-        interactor.didChangeGoalInfo = { [weak self] in
-            self?.updateGoalInfo(animated: true)
-        }
-        
-        /// 首次加载目标任务分组
-        interactor.setNeedsRefresh()
-        interactor.loadGroups()
+
+        interactor.addObserver(self)
+        setupSegmentedMenuView()
+        setupProgressView()
         updateGoalInfo()
+        updateInitialContent()
     }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        taskListView.reloadDataIfNeeded()
-    }
-    
+
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
-        layoutTaskListView()
-        layoutAddView()
-        layoutTimelineButton()
+        layoutHeaderViews()
     }
-    
+
     override var themeBackgroundColor: UIColor? {
         return .systemGroupedBackground
     }
-    
+
     override var themeNavigationBarBackgroundColor: UIColor? {
-        return .systemBackground
-    }
-    
-    // MARK: - 目标任务列表视图
-    private func setupTaskListView() {
-        taskListView.expansionStates = GoalTaskGroupExpansionState(identifier: interactor.configuration.identifier)
-        taskListView.placeholderProvider = interactor.placeholderProvider
-        view.addSubview(taskListView)
-        taskListView.addRefreshControl()
-        if showsProgressView {
-            view.addSubview(progressView)
-        }
+        return .systemGroupedBackground
     }
 
-    private func layoutTaskListView() {
-        let layoutFrame = view.safeAreaFrame()
-        
-        /// 顶部偏移：有进度条时为其预留高度
-        let topInset = showsProgressView ? progressHeight : 0.0
-        if showsProgressView {
-            /// 进度条位于列表上方
-            progressView.width = view.width
-            progressView.height = progressHeight
-            progressView.left = 0.0
-            progressView.top = 0.0
-        }
-        
-        let insetBottom = layoutFrame.maxY - (addView?.top ?? layoutFrame.maxY)
-        taskListView.frame = CGRect(x: 0.0,
-                                    y: topInset,
-                                    width: view.width,
-                                    height: view.height - topInset)
-        taskListView.contentInset = UIEdgeInsets(bottom: max(insetBottom, 0.0))
+    /// 内容视图 frame：位于顶部菜单与进度条下方
+    override func contentViewFrame() -> CGRect {
+        let top = contentTop()
+        let height = max(view.height - top, 0.0)
+        return CGRect(x: 0.0, y: top, width: view.width, height: height)
     }
-    
-    /// 目标任务分组数据发生改变
-    private func taskGroupsDidChange(_ change: GoalPlanTaskChange? = nil) {
-        taskListView.endRefreshing()
-        taskListView.groups = interactor.groups
-        taskListView.performUpdate(animated: true)
-        
-        guard let change = change else {
+
+    // MARK: - Setup
+
+    private func setupSegmentedMenuView() {
+        guard showsSegmentedMenuView else {
             return
         }
 
-        switch change {
-        case .create(let task):
-            taskListView.revealGoalTask(task)
-        case .update(let task, let change):
-            taskListView.updateProgressChange(change, for: task)
+        segmentedMenuView.menuItems = detailContentTypes.segmentedMenuItems(style: .title)
+        view.addSubview(segmentedMenuView)
+    }
+
+    private func setupProgressView() {
+        guard showsProgressView else {
+            return
+        }
+
+        view.addSubview(progressView)
+    }
+
+    private func layoutHeaderViews() {
+        let safeFrame = view.safeAreaFrame()
+        var top = safeFrame.minY
+
+        if showsProgressView {
+            progressView.frame = CGRect(x: 0.0,
+                                        y: top,
+                                        width: view.width,
+                                        height: Config.progressHeight)
+            top = progressView.frame.maxY
+        }
+
+        if showsSegmentedMenuView {
+            top += Config.segmentedMenuTopMargin
+            let left = safeFrame.minX + Config.horizontalMargin
+            let width = max(safeFrame.width - Config.horizontalMargin * 2.0, 0.0)
+            segmentedMenuView.frame = CGRect(x: left,
+                                             y: top,
+                                             width: width,
+                                             height: Config.segmentedMenuHeight)
         }
     }
 
-    
-    // MARK: - 添加视图
-    private func setupAddView() {
-        if canAddGoal() {
-            let addView = TPAddView()
-            addView.normalBackgroundColor = interactor.configuration.addButtonBackColor()
-            addView.didClickAdd = { [weak self] _ in
+    /// 内容视图顶部位置
+    private func contentTop() -> CGFloat {
+        let safeFrame = view.safeAreaFrame()
+        var top = safeFrame.minY
+        var hasHeader = false
+
+        if showsProgressView {
+            top += Config.progressHeight
+            hasHeader = true
+        }
+
+        if showsSegmentedMenuView {
+            top += Config.segmentedMenuTopMargin + Config.segmentedMenuHeight
+            hasHeader = true
+        }
+
+        if hasHeader {
+            top += Config.contentTopMargin
+        }
+
+        return top
+    }
+
+    // MARK: - Content
+
+    private func updateInitialContent() {
+        currentContentType = defaultContentType
+        if !detailContentTypes.contains(currentContentType),
+           let firstType = detailContentTypes.first {
+            currentContentType = firstType
+        }
+
+        if showsSegmentedMenuView {
+            segmentedMenuView.selectMenu(withTag: currentContentType.tag, animated: false)
+        }
+
+        updateContentViewController(with: .none)
+    }
+
+    private func selectContentType(_ contentType: GoalDetailContentType) {
+        guard detailContentTypes.contains(contentType),
+              contentType != currentContentType else {
+            return
+        }
+
+        let style = SlideStyle.horizontalStyle(fromValue: currentContentType.rawValue,
+                                               toValue: contentType.rawValue)
+        currentContentType = contentType
+        updateContentViewController(with: style)
+    }
+
+    private func updateContentViewController(with style: SlideStyle) {
+        let viewController = makeContentViewController(for: currentContentType)
+        setContentViewController(viewController, withAnimationStyle: style)
+        /// 选项卡切换后立即应用顶层导航栏配色
+        updateNavigationBarTheme()
+    }
+
+    /// 获取内容视图控制器（懒创建并缓存）
+    private func makeContentViewController(for contentType: GoalDetailContentType) -> GoalDetailContentViewController {
+        if let viewController = contentViewControllers[contentType] {
+            return viewController
+        }
+
+        let context = GoalDetailContentContext(
+            configuration: interactor.configuration,
+            interactor: interactor,
+            canAddTask: { [weak self] in
+                return self?.canAddGoal() ?? false
+            },
+            onAddTask: { [weak self] in
                 self?.handleAddTask()
             }
-            
-            self.addView = addView
-            self.view.insertSubview(addView, at: 999)
-        }
+        )
+        let viewController = contentType.makeViewController(with: context)
+        contentViewControllers[contentType] = viewController
+        return viewController
     }
-    
-    private func layoutAddView() {
-        let layoutFrame = view.safeAreaFrame()
-        if let addView = addView {
-            addView.size = Config.addViewSize
-            addView.bottom = layoutFrame.maxY - Config.addViewMargins.bottom
-            addView.right = layoutFrame.maxX - Config.addViewMargins.right
-        }
-    }
-    
-    // MARK: - 时间线视图
-    private func setupTimelineButton() {
-        view.addSubview(timelineButton)
-    }
-    
-    private func layoutTimelineButton() {
-        let layoutFrame = view.safeAreaFrame()
-        timelineButton.size = Config.timelineViewSize
-        timelineButton.left = layoutFrame.minX + Config.timelineViewMargins.left
-        timelineButton.bottom = layoutFrame.maxY - Config.timelineViewMargins.bottom
-    }
-    
+
     // MARK: - Update
+
     private func updateGoalInfo(animated: Bool = false) {
         updateTitle()
         updateProgressView(animated: animated)
     }
-    
+
     /// 更新标题
     private func updateTitle() {
         titleView.title = interactor.title()
         titleView.sizeToFit()
     }
-    
+
     private func updateProgressView(animated: Bool = false) {
         guard showsProgressView, let goalPlan = goalPlan else {
             return
         }
-        
+
         let color = goalPlan.color ?? GoalConfig.goalPlanDefaultColor
         progressView.barForeColor = color
         progressView.barBackColor = color.withAlphaComponent(0.2)
         progressView.setProgress(goalPlan.progress, animated: animated)
     }
-    
-    
-    // MARK: - Event Response
-    /// 点击时间线
-    @objc func clickTimeline(_ button: UIButton) {
-        TPImpactFeedback.impactWithSoftStyle()
-        GoalPresenter.showTimeline(for: interactor.configuration)
+
+    // MARK: - GoalPlanInteractorObserver
+
+    func goalPlanInteractorDidChangeGoalInfo(_ interactor: GoalPlanInteractor) {
+        updateGoalInfo(animated: true)
     }
-    
+
+    // MARK: - Event Response
+
     /// 点击更多
     @objc func clickMore(_ button: UIButton) {
         guard let config = self.interactor.planOptionConfig() else {
@@ -269,19 +320,19 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         optionMenuController.didSelectPlanOption = { [weak self] option in
             self?.selectGoalPlanOption(option)
         }
-        
+
         optionMenuController.didSelectGroupType = { [weak self] groupType in
             self?.selectGroupType(groupType)
         }
-        
+
         optionMenuController.didSelectSortType = { [weak self] sortType in
             self?.selectSortType(sortType)
         }
-        
+
         optionMenuController.didSelectSortOrder = { [weak self] sortOrder in
             self?.selectSortOrder(sortOrder)
         }
-        
+
         let menuItems = optionMenuController.menuItems()
         let menuView = TPLevelMenuPopoverView(menuItems: menuItems)
         let sourceRect = CGRect(x: moreButton.bounds.maxX,
@@ -292,57 +343,33 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
                       isCovered: false,
                       preferredPosition: .bottomLeft)
     }
-    
+
     /// 点击添加目标任务（子类可重写以适配收件箱等场景）
     func handleAddTask() {
         TPImpactFeedback.impactWithLightStyle()
         guard let goalPlan = goalPlan else {
             return
         }
-        
+
         GoalPresenter.createNewGoalTask(in: goalPlan)
     }
-    
+
     func canAddGoal() -> Bool {
         return true
     }
-    
-    // MARK: - GoalTaskListViewDelegate
-    func goalTaskListView(_ listView: GoalTaskListView, didSelectGoalTask goalTask: GoalTask) {
-        TPImpactFeedback.impactWithSoftStyle()
-        GoalPresenter.showActionViewController(for: goalTask)
-    }
-    
-    func goalTaskListView(_ listView: GoalTaskListView, didClickMoreForTask goalTask: GoalTask, sourceView: UIView) {
-        let menuController = GoalTaskMenuController(task: goalTask)
-        menuController.didSelectMenuActionType = { [weak self] type in
-            self?.taskController.performMenuAction(type, for: goalTask)
-        }
-        
-        menuController.showMenu(from: sourceView)
-    }
-    
-    func goalTaskListView(_ listView: GoalTaskListView, didClickCheckboxForTask goalTask: GoalTask) {
-        taskController.clickCheckbox(for: goalTask)
-    }
-    
-    func goalTaskListViewHandleRefresh(_ listView: GoalTaskListView) {
-        interactor.setNeedsRefresh()
-        interactor.loadGroups()
-    }
-    
+
     // MARK: - List Options
-    
+
     /// 所属目标计划（收件箱配置下为 nil）
     var goalPlan: GoalPlan? {
         return (interactor.configuration as? GoalPlanConfiguration)?.goalPlan
     }
-    
+
     func selectGoalPlanOption(_ option: GoalPlanOption) {
         guard let goalPlan = goalPlan else {
             return
         }
-        
+
         let processor = GoalPlanMenuProcessor()
         switch option {
         case .edit:
@@ -353,61 +380,17 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
             break
         }
     }
-    
+
     private func selectGroupType(_ groupType: GoalTaskGroupType) {
         interactor.setGroupType(groupType)
     }
-    
+
     private func selectSortType(_ sortType: TodoSortType) {
         interactor.setSortType(sortType)
     }
-    
+
     private func selectSortOrder(_ sortOrder: TodoSortOrder) {
         interactor.setSortOrder(sortOrder)
-    }
-    
-}
-
-
-// MARK: - 任务排序
-extension GoalDetailViewController: TPCollectionDragInsertReorderDelegate {
-    
-    func collectionDragReorder(_ reorder: TPCollectionDragReorder, willBeginAt indexPath: IndexPath) {
-        
-    }
-    
-    func collectionDragReorder(_ reorder: TPCollectionDragReorder, canMoveItemAt indexPath: IndexPath) -> Bool {
-        return interactor.sort.type == .manually
-    }
-    
-    func collectionDragInsertReorder(_ reorder: TPCollectionDragInsertReorder, canInsertItemTo targetIndexPath: IndexPath, from sourceIndexPath: IndexPath) -> Bool {
-        guard sourceIndexPath.section == targetIndexPath.section else {
-            return false
-        }
-        
-        return true
-    }
-
-    func collectionDragInsertReorder(_ reorder: TPCollectionDragInsertReorder, inserItemTo targetIndexPath: IndexPath, from sourceIndexPath: IndexPath, depth: Int) -> IndexPath? {
-        guard targetIndexPath.row != sourceIndexPath.row,
-              let goalPlan = self.goalPlan,
-                let sourceTask = taskListView.goalTask(at: sourceIndexPath),
-                let targetTask = taskListView.goalTask(at: targetIndexPath) else {
-            return nil
-        }
-    
-        var insertPosition: TodoTaskInsertPosition = .after
-        if sourceIndexPath.row > targetIndexPath.row {
-            insertPosition = .before
-        }
-        
-        taskListView.moveItem(at: sourceIndexPath, to: targetIndexPath)
-        
-        GoalRepository.reorderGoalTask(sourceTask,
-                                       postion: insertPosition,
-                                       targetTask: targetTask,
-                                       in: goalPlan)
-        return targetIndexPath
     }
 }
 
@@ -415,12 +398,17 @@ extension GoalDetailViewController: TPCollectionDragInsertReorderDelegate {
 // MARK: - 收件箱
 /// 收件箱详情视图控制器（展示未归属任何目标计划的目标任务）
 class GoalInboxViewController: GoalDetailViewController {
-    
+
     /// 收件箱不显示顶部进度条
     override var showsProgressView: Bool {
         return false
     }
-    
+
+    /// 收件箱仅展示任务列表
+    override var detailContentTypes: [GoalDetailContentType] {
+        return [.task]
+    }
+
     /// 在收件箱中创建目标任务
     override func handleAddTask() {
         TPImpactFeedback.impactWithLightStyle()

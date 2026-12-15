@@ -1365,6 +1365,11 @@
 		E57AA1182F92105200C4D346 /* TodoUserTagViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57AA1172F92105200C4D346 /* TodoUserTagViewModel.swift */; };
 		E57B2B2C3044599C00BA4D56 /* GoalMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B2B3044599C00BA4D56 /* GoalMainViewController.swift */; };
 		E57B2B31304470E700BA4D56 /* GoalDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B2E304470E600BA4D56 /* GoalDetailViewController.swift */; };
+		E5F0D1003100000000000011 /* GoalDetailContentType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F0D1003100000000000001 /* GoalDetailContentType.swift */; };
+		E5F0D1003100000000000012 /* GoalDetailContentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F0D1003100000000000002 /* GoalDetailContentViewController.swift */; };
+		E5F0D1003100000000000013 /* GoalDetailTasksViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F0D1003100000000000003 /* GoalDetailTasksViewController.swift */; };
+		E5F0D1003100000000000014 /* GoalDetailOverviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F0D1003100000000000004 /* GoalDetailOverviewViewController.swift */; };
+		E5F0D1003100000000000015 /* GoalDetailReviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F0D1003100000000000005 /* GoalDetailReviewViewController.swift */; };
 		E57B2B32304470E700BA4D56 /* GoalHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B30304470E700BA4D56 /* GoalHomeViewController.swift */; };
 		E57B2B3430451CBF00BA4D56 /* GoalMoreBarButtonItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B3330451CBF00BA4D56 /* GoalMoreBarButtonItem.swift */; };
 		E57B2B3730451F3E00BA4D56 /* GoalSettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B3630451F3E00BA4D56 /* GoalSettingViewController.swift */; };
@@ -4604,6 +4609,11 @@
 		E57AA1172F92105200C4D346 /* TodoUserTagViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoUserTagViewModel.swift; sourceTree = "<group>"; };
 		E57B2B2B3044599C00BA4D56 /* GoalMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalMainViewController.swift; sourceTree = "<group>"; };
 		E57B2B2E304470E600BA4D56 /* GoalDetailViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalDetailViewController.swift; sourceTree = "<group>"; };
+		E5F0D1003100000000000001 /* GoalDetailContentType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailContentType.swift; sourceTree = "<group>"; };
+		E5F0D1003100000000000002 /* GoalDetailContentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailContentViewController.swift; sourceTree = "<group>"; };
+		E5F0D1003100000000000003 /* GoalDetailTasksViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailTasksViewController.swift; sourceTree = "<group>"; };
+		E5F0D1003100000000000004 /* GoalDetailOverviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailOverviewViewController.swift; sourceTree = "<group>"; };
+		E5F0D1003100000000000005 /* GoalDetailReviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailReviewViewController.swift; sourceTree = "<group>"; };
 		E57B2B30304470E700BA4D56 /* GoalHomeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalHomeViewController.swift; sourceTree = "<group>"; };
 		E57B2B3330451CBF00BA4D56 /* GoalMoreBarButtonItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalMoreBarButtonItem.swift; sourceTree = "<group>"; };
 		E57B2B3630451F3E00BA4D56 /* GoalSettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalSettingViewController.swift; sourceTree = "<group>"; };
@@ -11127,11 +11137,24 @@
 			children = (
 				E57B2C173046000000000007 /* GoalDetailCoordinator.swift */,
 				E57B2B2E304470E600BA4D56 /* GoalDetailViewController.swift */,
+				E5F0D1003100000000000010 /* Content */,
 				E522FE353067BF7200C6B581 /* Timeline */,
 				E57B2B573046CD0600BA4D56 /* Interactor */,
 				E57B2B563046CC5D00BA4D56 /* Option */,
 			);
 			path = Detail;
+			sourceTree = "<group>";
+		};
+		E5F0D1003100000000000010 /* Content */ = {
+			isa = PBXGroup;
+			children = (
+				E5F0D1003100000000000001 /* GoalDetailContentType.swift */,
+				E5F0D1003100000000000002 /* GoalDetailContentViewController.swift */,
+				E5F0D1003100000000000003 /* GoalDetailTasksViewController.swift */,
+				E5F0D1003100000000000004 /* GoalDetailOverviewViewController.swift */,
+				E5F0D1003100000000000005 /* GoalDetailReviewViewController.swift */,
+			);
+			path = Content;
 			sourceTree = "<group>";
 		};
 		E57B2B2F304470E700BA4D56 /* Home */ = {
@@ -20452,6 +20475,11 @@
 				E588F8983068AB400022461A /* TodoTaskStepBulkMenuProcessor.swift in Sources */,
 				E529ACDC2F7E196C000EA2F1 /* TodoPresenter.swift in Sources */,
 				E57B2B31304470E700BA4D56 /* GoalDetailViewController.swift in Sources */,
+				E5F0D1003100000000000011 /* GoalDetailContentType.swift in Sources */,
+				E5F0D1003100000000000012 /* GoalDetailContentViewController.swift in Sources */,
+				E5F0D1003100000000000013 /* GoalDetailTasksViewController.swift in Sources */,
+				E5F0D1003100000000000014 /* GoalDetailOverviewViewController.swift in Sources */,
+				E5F0D1003100000000000015 /* GoalDetailReviewViewController.swift in Sources */,
 				E5BB9DE02D3BF0C60089667A /* UIColor+Extensions.swift in Sources */,
 				E5BB9E902D3BF0C80089667A /* PieRankListCell.swift in Sources */,
 				E5BB9EF22D3BF0C80089667A /* TPPageController.swift in Sources */,

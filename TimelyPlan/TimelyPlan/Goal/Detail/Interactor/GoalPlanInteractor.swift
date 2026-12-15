@@ -12,13 +12,25 @@ enum GoalPlanTaskChange {
     case update(GoalTask, GoalTaskChange)
 }
 
+/// 目标计划交互器观察者
+protocol GoalPlanInteractorObserver: AnyObject {
+    /// 目标信息改变
+    func goalPlanInteractorDidChangeGoalInfo(_ interactor: GoalPlanInteractor)
+
+    /// 目标任务分组改变
+    func goalPlanInteractor(_ interactor: GoalPlanInteractor, didChangeGroups change: GoalPlanTaskChange?)
+}
+
+extension GoalPlanInteractorObserver {
+    func goalPlanInteractorDidChangeGoalInfo(_ interactor: GoalPlanInteractor) {}
+
+    func goalPlanInteractor(_ interactor: GoalPlanInteractor, didChangeGroups change: GoalPlanTaskChange?) {}
+}
+
 class GoalPlanInteractor {
 
-    /// 目标信息改变
-    var didChangeGoalInfo: (() -> Void)?
-    
-    /// 分组改变
-    var didChangeGroups: ((GoalPlanTaskChange?) -> Void)?
+    /// 观察者集合（弱引用，无需手动移除）
+    private let observers = TPWeakDelegateCollection()
 
     /// 当前分组数组
     var groups: [GoalTaskGroup]?
@@ -61,6 +73,34 @@ class GoalPlanInteractor {
         self.placeholderProvider.emptyTitle = resGetString("No Goal")
         self.placeholderProvider.state = self.loadingState
         GoalRepository.addUpdater(self)
+    }
+
+    deinit {
+        GoalRepository.removeUpdater(self)
+    }
+
+    // MARK: - 观察者
+
+    /// 添加观察者
+    func addObserver(_ observer: GoalPlanInteractorObserver) {
+        observers.addDelegate(observer)
+    }
+
+    /// 移除观察者
+    func removeObserver(_ observer: GoalPlanInteractorObserver) {
+        observers.removeDelegate(observer)
+    }
+
+    private func notifyGoalInfoChanged() {
+        observers.notifyDelegates { (observer: GoalPlanInteractorObserver) in
+            observer.goalPlanInteractorDidChangeGoalInfo(self)
+        }
+    }
+
+    private func notifyGroupsChanged(_ change: GoalPlanTaskChange?) {
+        observers.notifyDelegates { (observer: GoalPlanInteractorObserver) in
+            observer.goalPlanInteractor(self, didChangeGroups: change)
+        }
     }
 
     func resetLoadingState() {
@@ -123,7 +163,7 @@ class GoalPlanInteractor {
                     self.groups = groups
                     self.needsRefresh = false
                     self.loadingState = .loaded
-                    self.didChangeGroups?(change)
+                    self.notifyGroupsChanged(change)
                 }
             }
         }
@@ -225,7 +265,7 @@ extension GoalPlanInteractor: GoalPlanProcessorDelegate {
         }
         
         configuration.updateGoalPlan(goalPlan)
-        didChangeGoalInfo?()
+        notifyGoalInfoChanged()
     }
     
     func didUpdateGoalPlan(_ goalPlan: GoalPlan, with change: GoalPlanChange) {
@@ -236,7 +276,7 @@ extension GoalPlanInteractor: GoalPlanProcessorDelegate {
         }
         
         configuration.updateGoalPlan(goalPlan)
-        didChangeGoalInfo?()
+        notifyGoalInfoChanged()
     }
 }
 
