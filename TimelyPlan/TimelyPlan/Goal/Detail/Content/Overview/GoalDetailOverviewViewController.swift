@@ -17,6 +17,8 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
     // MARK: - 布局常量
 
     private enum Config {
+        /// 专注时长区块顶部间距
+        static let focusDurationHeaderHeight: CGFloat = 10.0
         /// 备注区块标题内间距
         static let noteHeaderPadding = UIEdgeInsets(top: 15.0, left: 0.0, bottom: 0.0, right: 16.0)
     }
@@ -34,15 +36,53 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
     /// 是否正在编辑备注
     private var isEditingNote = false
 
+    /// 目标总专注时长（秒）
+    private var focusDuration: Int64?
+
     // MARK: - 单元格
 
     /// 目标概览卡片条目
     private let summaryCardItem = GoalOverviewCardTableCellItem()
 
+    /// 目标总专注时长条目
+    private lazy var focusDurationCellItem: TPImageInfoTextValueTableCellItem = {
+        let cellItem = TPImageInfoTextValueTableCellItem()
+        cellItem.selectionStyle = .none
+        cellItem.imageName = "schedule_time_24"
+        cellItem.title = resGetString("Total Duration")
+        cellItem.valueConfig = self.makeDurationValueConfig(nil)
+        cellItem.updater = { [weak self] in
+            self?.updateFocusDurationCellItem()
+        }
+        return cellItem
+    }()
+
+    /// 目标总专注时长数据提供者
+    private lazy var focusDurationProvider: GoalPlanFocusStatsDataProvider? = { [weak self] in
+        guard let self = self, let goalPlan = self.interactor.goalPlan else {
+            return nil
+        }
+
+        let provider = GoalPlanFocusStatsDataProvider(goalPlan: goalPlan)
+        provider.onDurationChanged = { [weak self] duration in
+            self?.updateFocusDuration(with: duration)
+        }
+        return provider
+    }()
+
     /// 目标概览区块控制器
     private lazy var summarySectionController: TPTableItemSectionController = {
         let sectionController = TPTableItemSectionController()
         sectionController.cellItems = [summaryCardItem]
+        return sectionController
+    }()
+
+    /// 目标总专注时长区块控制器
+    private lazy var focusDurationSectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.height = Config.focusDurationHeaderHeight
+        sectionController.footerItem.height = 0.0
+        sectionController.cellItems = [focusDurationCellItem]
         return sectionController
     }()
 
@@ -94,11 +134,13 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
         interactor.addObserver(self)
         reloadSummaryCard()
+        reloadFocusDuration()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         reloadSummaryCard()
+        reloadFocusDuration()
     }
 
     // MARK: - 数据刷新
@@ -110,12 +152,46 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
             if !isEditingNote, noteSectionController.note != goalPlan.note {
                 noteSectionController.note = goalPlan.note
             }
-            sectionControllers = [summarySectionController, noteSectionController]
+            sectionControllers = [summarySectionController,
+                                  focusDurationSectionController,
+                                  noteSectionController]
         } else {
             summaryCardItem.snapshot = nil
             sectionControllers = []
         }
         reloadData()
+    }
+
+    /// 刷新目标总专注时长
+    private func reloadFocusDuration() {
+        if let goalPlan = interactor.goalPlan {
+            focusDurationProvider?.goalPlan = goalPlan
+        }
+        focusDurationProvider?.fetchDuration()
+    }
+
+    /// 更新目标总专注时长
+    private func updateFocusDuration(with duration: Int64) {
+        focusDuration = duration
+        focusDurationCellItem.valueConfig = makeDurationValueConfig(duration)
+        adapter.reloadCell(forItem: focusDurationCellItem, with: .none)
+    }
+
+    /// 按当前时长刷新时长单元格配置
+    private func updateFocusDurationCellItem() {
+        guard let focusDuration = focusDuration else {
+            return
+        }
+
+        focusDurationCellItem.valueConfig = makeDurationValueConfig(focusDuration)
+    }
+
+    /// 生成时长值文本配置
+    private func makeDurationValueConfig(_ duration: Int64?) -> TPTextAccessoryConfig {
+        let text = duration.map { Duration(Int($0)).attributedTitle(symbolColor: .secondaryLabel) }
+        let config = TPTextAccessoryConfig.valueText(text)
+        config.valueMargins = UIEdgeInsets(left: 5.0, right: 15.0)
+        return config
     }
 
     /// 保存目标备注

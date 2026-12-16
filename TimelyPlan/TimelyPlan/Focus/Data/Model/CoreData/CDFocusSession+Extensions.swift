@@ -211,6 +211,43 @@ extension CDFocusSession {
             completion(duration)
         }
     }
+
+    /// 异步获取多个任务的总专注时长
+    static func fetchDuration(forTasks tasks: [TaskRepresentable],
+                              completion: @escaping (Int64) -> Void) {
+        guard !tasks.isEmpty else {
+            completion(0)
+            return
+        }
+
+        /// 按任务类型聚合，避免为每个任务分别查询
+        let groupedTasks = Dictionary(grouping: tasks) { task in
+            return task.feature.type.rawValue
+        }
+        let predicates = groupedTasks.map { _, groupedTasks -> NSPredicate in
+            let feature = groupedTasks[0].feature
+            let identifiers = groupedTasks.map { $0.feature.identifier }
+            let conditions: [PredicateCondition] = [
+                (FocusSessionKey.taskType, .equal(feature.type.rawValue)),
+                (FocusSessionKey.taskID, .belongsTo(identifiers))
+            ]
+            return conditions.andPredicate()
+        }
+
+        let predicate: NSPredicate
+        if predicates.count == 1 {
+            predicate = predicates[0]
+        } else {
+            predicate = NSCompoundPredicate(orPredicateWithSubpredicates: predicates)
+        }
+
+        performAggregateOperation(function: .sum,
+                                  onAttribute: FocusSessionKey.duration,
+                                  withPredicate: predicate) { result in
+            let duration = result as? Int64 ?? 0
+            completion(duration)
+        }
+    }
 }
 
 // MARK: - 更新绑定的计时器和任务快照信息

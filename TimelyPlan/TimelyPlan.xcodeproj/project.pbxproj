@@ -1363,6 +1363,7 @@
 		E572C6AB30613AFF00624F65 /* xmark_32@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E572C6A930613AFE00624F65 /* xmark_32@2x.png */; };
 		E572C6AD306156FF00624F65 /* CountdownGeneralEditSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E572C6AC306156FF00624F65 /* CountdownGeneralEditSectionController.swift */; };
 		E576F4C530D2456400D61147 /* GoalOverviewCardTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E576F4C430D2456400D61147 /* GoalOverviewCardTableCell.swift */; };
+		E5F0D3003100000000000011 /* GoalPlanFocusStatsDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F0D3003100000000000001 /* GoalPlanFocusStatsDataProvider.swift */; };
 		E57AA1182F92105200C4D346 /* TodoUserTagViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57AA1172F92105200C4D346 /* TodoUserTagViewModel.swift */; };
 		E57B2B2C3044599C00BA4D56 /* GoalMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B2B3044599C00BA4D56 /* GoalMainViewController.swift */; };
 		E57B2B31304470E700BA4D56 /* GoalDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E57B2B2E304470E600BA4D56 /* GoalDetailViewController.swift */; };
@@ -4610,6 +4611,7 @@
 		E572C6A930613AFE00624F65 /* xmark_32@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "xmark_32@2x.png"; sourceTree = "<group>"; };
 		E572C6AC306156FF00624F65 /* CountdownGeneralEditSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownGeneralEditSectionController.swift; sourceTree = "<group>"; };
 		E576F4C430D2456400D61147 /* GoalOverviewCardTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalOverviewCardTableCell.swift; sourceTree = "<group>"; };
+		E5F0D3003100000000000001 /* GoalPlanFocusStatsDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalPlanFocusStatsDataProvider.swift; sourceTree = "<group>"; };
 		E57AA1172F92105200C4D346 /* TodoUserTagViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoUserTagViewModel.swift; sourceTree = "<group>"; };
 		E57B2B2B3044599C00BA4D56 /* GoalMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalMainViewController.swift; sourceTree = "<group>"; };
 		E57B2B2E304470E600BA4D56 /* GoalDetailViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalDetailViewController.swift; sourceTree = "<group>"; };
@@ -11145,6 +11147,7 @@
 				E5F0D2003100000000000001 /* GoalPlanOverviewSnapshot.swift */,
 				E5F0D2003100000000000002 /* GoalOverviewCardView.swift */,
 				E576F4C430D2456400D61147 /* GoalOverviewCardTableCell.swift */,
+				E5F0D3003100000000000001 /* GoalPlanFocusStatsDataProvider.swift */,
 			);
 			path = Overview;
 			sourceTree = "<group>";
@@ -20911,6 +20914,7 @@
 				E5BB9DA32D3BF0C60089667A /* TPChevronExpandButton.swift in Sources */,
 				E500E3912FC5D73600252011 /* TodoStatsWeeklyViewController.swift in Sources */,
 				E576F4C530D2456400D61147 /* GoalOverviewCardTableCell.swift in Sources */,
+				E5F0D3003100000000000011 /* GoalPlanFocusStatsDataProvider.swift in Sources */,
 				E5D7D9082D43933600EC877A /* PomodoroTimerEditView.swift in Sources */,
 				E5E9F7842FBFF6F700717004 /* TodoStepImporterViewController.swift in Sources */,
 				E549438930B07BDC006EC04B /* CDDashboard+Extensions.swift in Sources */,

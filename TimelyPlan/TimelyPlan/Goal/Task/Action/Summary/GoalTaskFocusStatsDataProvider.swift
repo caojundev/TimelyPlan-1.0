@@ -16,6 +16,9 @@ final class GoalTaskFocusStatsDataProvider: FocusSessionProcessorDelegate {
     /// 目标任务
     var task: GoalTask
 
+    /// 请求管理，用于丢弃过期请求的结果
+    private let requestManager = TPRequestManager()
+
     // MARK: - 初始化
 
     init(task: GoalTask) {
@@ -27,8 +30,14 @@ final class GoalTaskFocusStatsDataProvider: FocusSessionProcessorDelegate {
 
     /// 异步获取目标任务的总专注时长
     func fetchDuration() {
+        let requestID = requestManager.executeRequest()
         FocusRepository.fetchDuration(forTask: task) { [weak self] duration in
-            self?.onDurationChanged?(duration)
+            guard let self = self,
+                  self.requestManager.shouldProceed(with: requestID) else {
+                return
+            }
+
+            self.onDurationChanged?(duration)
         }
     }
 
