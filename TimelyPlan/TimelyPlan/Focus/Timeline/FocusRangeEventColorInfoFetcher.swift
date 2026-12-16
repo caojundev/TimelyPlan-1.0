@@ -17,9 +17,7 @@ class FocusRangeEventColorInfoFetcher: CalendarRangeEventsProvider {
     
     func fetchRangeEventsInfo(in range: DateInterval, completion: @escaping (CalendarRangeEventsInfo) -> Void) {
         let dateRange = DateRange(startDate: range.start, endDate: range.end)
-        FocusRepository.fetchSessions(forTask: nil,
-                                      timer: nil,
-                                      dateRange: dateRange,
+        FocusRepository.fetchSessions(dateRange: dateRange,
                                       includeArchivedTimer: true) { sessions in
             guard let sessions = sessions else {
                 completion(.empty(with: range))

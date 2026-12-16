@@ -19,7 +19,7 @@ class FocusStatsMonthlyViewController: FocusStatsContentViewController {
     }
     
     override func fetchSectionControllers(completion: @escaping([TPCollectionBaseSectionController]) -> Void) {
-        FocusRepository.fetchMonthlyStats(forTask: task,
+        FocusRepository.fetchMonthlyStats(forTasks: tasks,
                                 timer: timer,
                                 inMonthContaining: date,
                                 includeArchivedTimer: showArchivedTimer) { dataItem in

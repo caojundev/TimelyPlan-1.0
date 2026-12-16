@@ -9,24 +9,24 @@ import Foundation
 import UIKit
 
 class FocusStatsBaseViewController: StatsMainViewController {
-
-    /// 任务
-    var task: TaskRepresentable?
+    
+    /// 任务数组
+    var tasks: [TaskRepresentable]?
     
     /// 计时器
     var timer: FocusTimer?
-
+    
     /// 是否可选分组类型
     var canSelectDetailGroupType: Bool = true
-
+    
     /// 分组类型
     var detailGroupType: FocusStatsDetailGroupType = .timer
     
     /// 允许的分组类型
     var allowDetailGroupTypes = FocusStatsDetailGroupType.allCases
     
-    init(task: TaskRepresentable? = nil, timer: FocusTimer? = nil, type: StatsType = .week, allowTypes: [StatsType] = StatsType.allCases, date: Date = .now) {
-        self.task = task
+    init(tasks: [TaskRepresentable]? = nil, timer: FocusTimer? = nil, type: StatsType = .week, allowTypes: [StatsType] = StatsType.allCases, date: Date = .now) {
+        self.tasks = tasks
         self.timer = timer
         super.init(type: type, allowTypes: allowTypes, date: date)
     }
@@ -67,7 +67,7 @@ class FocusStatsBaseViewController: StatsMainViewController {
 
     /// 配置视图控制器配置变量
     func configureStatsContentViewController(_ vc: FocusStatsContentViewController) {
-        vc.task = task
+        vc.tasks = tasks
         vc.timer = timer
         vc.canSelectGroupType = canSelectDetailGroupType
         vc.didSelectGroupType = {[weak self] groupType in

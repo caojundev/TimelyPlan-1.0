@@ -28,8 +28,7 @@ class FocusStatsSpecificViewController: FocusStatsBaseViewController,
     }
     
     init(task: TaskRepresentable) {
-        super.init(type: .week, allowTypes: StatsType.allCases, date: .now)
-        self.task = task
+        super.init(tasks: [task], type: .week, allowTypes: StatsType.allCases, date: .now)
         self.setupInfoView(task: task)
         self.canSelectDetailGroupType = false
         self.allowDetailGroupTypes = [.timer]

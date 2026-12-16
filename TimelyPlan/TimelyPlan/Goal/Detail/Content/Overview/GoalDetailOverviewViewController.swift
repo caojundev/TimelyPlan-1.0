@@ -47,12 +47,15 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
     /// 目标总专注时长条目
     private lazy var focusDurationCellItem: TPImageInfoTextValueTableCellItem = {
         let cellItem = TPImageInfoTextValueTableCellItem()
-        cellItem.selectionStyle = .none
         cellItem.imageName = "schedule_time_24"
         cellItem.title = resGetString("Total Duration")
         cellItem.valueConfig = self.makeDurationValueConfig(nil)
+        cellItem.isDisabled = true
         cellItem.updater = { [weak self] in
             self?.updateFocusDurationCellItem()
+        }
+        cellItem.didSelectHandler = { [weak self] in
+            self?.clickFocusDuration()
         }
         return cellItem
     }()
@@ -174,6 +177,7 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
     private func updateFocusDuration(with duration: Int64) {
         focusDuration = duration
         focusDurationCellItem.valueConfig = makeDurationValueConfig(duration)
+        focusDurationCellItem.isDisabled = false
         adapter.reloadCell(forItem: focusDurationCellItem, with: .none)
     }
 
@@ -203,6 +207,17 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
         var editingPlan = goalPlan.editingPlan
         editingPlan.note = note
         GoalRepository.updateGoalPlan(goalPlan, with: editingPlan)
+    }
+
+    /// 点击专注时长卡片，展示该目标计划的专注统计
+    private func clickFocusDuration() {
+        guard let provider = focusDurationProvider,
+              let goalPlan = interactor.goalPlan else {
+            return
+        }
+
+        let vc = GoalPlanFocusStatsViewController(goalPlan: goalPlan, tasks: provider.tasks)
+        vc.showAsNavigationRoot()
     }
 
     // MARK: - GoalPlanInteractorObserver

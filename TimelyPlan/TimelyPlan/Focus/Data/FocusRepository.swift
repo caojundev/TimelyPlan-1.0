@@ -201,13 +201,13 @@ class FocusRepository {
                                         completion: completion)
     }
     
-    /// 获取事项任务
-    static func fetchSessions(forTask task: TaskRepresentable? = nil,
-                       timer: FocusTimer? = nil,
-                       dateRange: DateRange,
-                       includeArchivedTimer: Bool,
-                       completion: @escaping([FocusSession]?) -> Void) {
-        sessionManager.fetchSessions(forTask: task,
+    /// 获取多个任务在日期区间内的会话
+    static func fetchSessions(forTasks tasks: [TaskRepresentable]? = nil,
+                              timer: FocusTimer? = nil,
+                              dateRange: DateRange,
+                              includeArchivedTimer: Bool,
+                              completion: @escaping([FocusSession]?) -> Void) {
+        sessionManager.fetchSessions(forTasks: tasks,
                                      timer: timer,
                                      dateRange: dateRange,
                                      includeArchivedTimer: includeArchivedTimer,
@@ -263,13 +263,13 @@ extension FocusRepository {
     
     // MARK: - 获取特定任务统计数据
     /// 获取日统计数据
-    static func fetchDailyStats(forTask task: TaskRepresentable? = nil,
+    static func fetchDailyStats(forTasks tasks: [TaskRepresentable]? = nil,
                                 timer: FocusTimer? = nil,
                                 on date: Date,
                                 includeArchivedTimer: Bool,
                                 completion: @escaping(FocusStatsDataItem) -> Void) {
         let dateRange = date.rangeOfThisDay()
-        fetchStats(forTask: task,
+        fetchStats(forTasks: tasks,
                    timer: timer,
                    dateRange: dateRange,
                    includeArchivedTimer: includeArchivedTimer,
@@ -277,14 +277,14 @@ extension FocusRepository {
     }
     
     /// 获取周统计数据
-    static func fetchWeeklyStats(forTask task: TaskRepresentable? = nil,
+    static func fetchWeeklyStats(forTasks tasks: [TaskRepresentable]? = nil,
                           timer: FocusTimer? = nil,
                           inWeekContaining date: Date,
                           firstWeekday: Weekday = .firstWeekday,
                           includeArchivedTimer: Bool,
                           completion: @escaping(FocusStatsDataItem) -> Void) {
         let dateRange = date.rangeOfThisWeek(firstWeekday: firstWeekday)
-        fetchStats(forTask: task,
+        fetchStats(forTasks: tasks,
                    timer: timer,
                    dateRange: dateRange,
                    includeArchivedTimer: includeArchivedTimer,
@@ -292,13 +292,13 @@ extension FocusRepository {
     }
     
     /// 获取月统计数据
-    static func fetchMonthlyStats(forTask task: TaskRepresentable? = nil,
+    static func fetchMonthlyStats(forTasks tasks: [TaskRepresentable]? = nil,
                            timer: FocusTimer? = nil,
                            inMonthContaining date: Date,
                            includeArchivedTimer: Bool,
                            completion: @escaping(FocusStatsDataItem) -> Void) {
         let dateRange = date.rangeOfThisMonth()
-        fetchStats(forTask: task,
+        fetchStats(forTasks: tasks,
                    timer: timer,
                    dateRange: dateRange,
                    includeArchivedTimer: includeArchivedTimer,
@@ -306,28 +306,29 @@ extension FocusRepository {
     }
     
     /// 获取年数据
-    static func fetchYearlyStats(forTask task: TaskRepresentable? = nil,
+    static func fetchYearlyStats(forTasks tasks: [TaskRepresentable]? = nil,
                           timer: FocusTimer? = nil,
                           inYearContaining date: Date,
                           includeArchivedTimer: Bool,
                           completion: @escaping(FocusStatsDataItem) -> Void) {
         let dateRange = date.rangeOfThisYear()
-        fetchStats(forTask: task,
+        fetchStats(forTasks: tasks,
                    timer: timer,
                    dateRange: dateRange,
                    includeArchivedTimer: includeArchivedTimer,
                    completion: completion)
     }
     
-    static func fetchStats(forTask task: TaskRepresentable? = nil,
+    static func fetchStats(forTasks tasks: [TaskRepresentable]? = nil,
                             timer: FocusTimer? = nil,
                             dateRange: DateRange,
                             includeArchivedTimer: Bool,
                             completion: @escaping(FocusStatsDataItem) -> Void) {
-        fetchSessions(forTask: task,
+        fetchSessions(forTasks: tasks,
                       timer: timer,
                       dateRange: dateRange,
                       includeArchivedTimer: includeArchivedTimer) { sessions in
+            let task = tasks?.count == 1 ? tasks?.first : nil
             let item = FocusStatsDataItem(task: task, timer: timer, dateRange: dateRange, sessions: sessions)
             completion(item)
         }

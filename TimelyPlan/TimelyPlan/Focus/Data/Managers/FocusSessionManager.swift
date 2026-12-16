@@ -89,28 +89,12 @@ class FocusSessionManager {
     }
     
     // MARK: - 获取会话
-    /// 异步获取任务在特定时间区间所有会话数组
-    func fetchSessions(forTask task: TaskRepresentable? = nil,
-                       timer: FocusTimer? = nil,
-                       fromDate: Date,
-                       toDate: Date,
-                       includeArchivedTimer: Bool,
-                       completion: @escaping([FocusSession]?) -> Void) {
-        CDFocusSession.fetchSessions(forTask: task,
-                                     timer: timer,
-                                     fromDate: fromDate,
-                                     toDate: toDate,
-                                     includeArchivedTimer: includeArchivedTimer) { results in
-            completion(results?.sessions)
-        }
-    }
-    
-    func fetchSessions(forTask task: TaskRepresentable? = nil,
+    func fetchSessions(forTasks tasks: [TaskRepresentable]? = nil,
                        timer: FocusTimer? = nil,
                        dateRange: DateRange,
                        includeArchivedTimer: Bool,
                        completion: @escaping([FocusSession]?) -> Void) {
-        CDFocusSession.fetchSessions(forTask: task,
+        CDFocusSession.fetchSessions(forTasks: tasks,
                                      timer: timer,
                                      dateRange: dateRange,
                                      includeArchivedTimer: includeArchivedTimer) { results in
@@ -175,9 +159,7 @@ class FocusSessionManager {
                        includeArchivedTimer: Bool,
                        completion: @escaping([FocusSession]?) -> Void) {
         let dateRange = date.rangeOfThisDay()
-        fetchSessions(forTask: nil,
-                      timer: nil,
-                      dateRange: dateRange,
+        fetchSessions(dateRange: dateRange,
                       includeArchivedTimer: includeArchivedTimer,
                       completion: completion)
     }

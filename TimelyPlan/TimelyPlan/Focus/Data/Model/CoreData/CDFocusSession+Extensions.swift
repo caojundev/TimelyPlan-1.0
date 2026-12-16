@@ -33,6 +33,18 @@ extension CDFocusSession {
         return conditions
     }
     
+    /// 获取多个任务对应的条件数组
+    /// - Note: 单个任务时沿用原任务条件逻辑
+    static func taskConditions(forTasks tasks: [TaskRepresentable]) -> [PredicateCondition] {
+        if tasks.count == 1, let task = tasks.first {
+            return taskConditions(for: task)
+        }
+        
+        let identifiers = tasks.map { $0.feature.identifier }
+        let condition: PredicateCondition = (FocusSessionKey.taskID, .belongsTo(identifiers))
+        return [condition]
+    }
+    
     static func timerCondition(for timer: FocusTimer) -> PredicateCondition? {
         return (FocusSessionKey.timerID, .equal(timer.identifier))
     }
@@ -65,9 +77,27 @@ extension CDFocusSession {
                           fromDate: Date?,
                           toDate: Date?,
                           includeArchivedTimer: Bool) -> NSPredicate {
-        var conditions = [PredicateCondition]()
+        var tasks: [TaskRepresentable]?
         if let task = task {
-            conditions.append(contentsOf: taskConditions(for: task))
+            tasks = [task]
+        }
+        
+        return predicate(forTasks: tasks,
+                         timer: timer,
+                         fromDate: fromDate,
+                         toDate: toDate,
+                         includeArchivedTimer: includeArchivedTimer)
+    }
+    
+    /// 多个任务在日期范围内所有会话
+    static func predicate(forTasks tasks: [TaskRepresentable]? = nil,
+                          timer: FocusTimer? = nil,
+                          fromDate: Date?,
+                          toDate: Date?,
+                          includeArchivedTimer: Bool) -> NSPredicate {
+        var conditions = [PredicateCondition]()
+        if let tasks = tasks, !tasks.isEmpty {
+            conditions.append(contentsOf: taskConditions(forTasks: tasks))
         }
         
         if let timer = timer, let condition = timerCondition(for: timer) {
@@ -84,23 +114,21 @@ extension CDFocusSession {
             }
         }
         
-        let predicate = conditions.andPredicate()
-        return predicate
+        return conditions.andPredicate()
     }
-    
     
 }
 
 extension CDFocusSession {
     // MARK: - 获取会话
-    /// 异步获取任务在特定时间区间所有会话数组
-    static func fetchSessions(forTask task: TaskRepresentable? = nil,
+    /// 异步获取多个任务在特定时间区间所有会话数组
+    static func fetchSessions(forTasks tasks: [TaskRepresentable]? = nil,
                               timer: FocusTimer? = nil,
                               fromDate: Date,
                               toDate: Date,
                               includeArchivedTimer: Bool,
                               completion: @escaping([CDFocusSession]?) -> Void) {
-        let predicate = predicate(forTask: task,
+        let predicate = predicate(forTasks: tasks,
                                   timer: timer,
                                   fromDate: fromDate,
                                   toDate: toDate,
@@ -110,7 +138,8 @@ extension CDFocusSession {
         }
     }
     
-    static func fetchSessions(forTask task: TaskRepresentable? = nil,
+    /// 异步获取多个任务在日期范围内所有会话数组
+    static func fetchSessions(forTasks tasks: [TaskRepresentable]? = nil,
                               timer: FocusTimer? = nil,
                               dateRange: DateRange,
                               includeArchivedTimer: Bool,
@@ -120,7 +149,7 @@ extension CDFocusSession {
             return
         }
         
-        fetchSessions(forTask: task,
+        fetchSessions(forTasks: tasks,
                       timer: timer,
                       fromDate: fromDate,
                       toDate: toDate,
@@ -148,9 +177,7 @@ extension CDFocusSession {
     /// 异步获取日期当日所有专注会话
     static func fetchSessions(for date: Date, includeArchivedTimer: Bool, completion: @escaping([CDFocusSession]?) -> Void) {
         let dateRange = date.rangeOfThisDay()
-        fetchSessions(forTask: nil,
-                      timer: nil,
-                      dateRange: dateRange,
+        fetchSessions(dateRange: dateRange,
                       includeArchivedTimer: includeArchivedTimer,
                       completion: completion)
     }
@@ -220,10 +247,12 @@ extension CDFocusSession {
             return
         }
 
-        /// 所有任务标识全局唯一，直接按任务标识集合查询
-        let identifiers = tasks.map { $0.feature.identifier }
-        let condition: PredicateCondition = (FocusSessionKey.taskID, .belongsTo(identifiers))
-        let predicate = NSPredicate.predicate(with: condition)
+        /// 单个任务沿用原任务条件逻辑，多个任务按任务标识集合查询
+        let predicate = predicate(forTasks: tasks,
+                                  timer: nil,
+                                  fromDate: nil,
+                                  toDate: nil,
+                                  includeArchivedTimer: true)
 
         performAggregateOperation(function: .sum,
                                   onAttribute: FocusSessionKey.duration,

@@ -18,8 +18,8 @@ final class GoalPlanFocusStatsDataProvider: FocusSessionProcessorDelegate {
     /// 目标计划
     var goalPlan: GoalPlan
 
-    /// 当前目标计划下的任务标识集合
-    private var taskIdentifiers = Set<String>()
+    /// 当前目标计划下的任务数组
+    private(set) var tasks: [TaskRepresentable] = []
 
     /// 请求管理，用于丢弃过期请求的结果
     private let requestManager = TPRequestManager()
@@ -43,8 +43,8 @@ final class GoalPlanFocusStatsDataProvider: FocusSessionProcessorDelegate {
                 return
             }
 
-            let tasks = tasks ?? []
-            self.taskIdentifiers = Set(tasks.map { $0.identifier })
+            let tasks = (tasks ?? []).map { $0 as TaskRepresentable }
+            self.tasks = tasks
 
             guard !tasks.isEmpty else {
                 self.notifyDurationChanged(0, requestID: requestID)
@@ -114,6 +114,6 @@ final class GoalPlanFocusStatsDataProvider: FocusSessionProcessorDelegate {
             return false
         }
 
-        return taskIdentifiers.contains(taskID)
+        return tasks.contains { $0.feature.identifier == taskID }
     }
 }

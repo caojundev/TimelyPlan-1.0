@@ -19,7 +19,7 @@ class FocusStatsWeeklyViewController: FocusStatsContentViewController {
     }
     
     override func fetchSectionControllers(completion: @escaping([TPCollectionBaseSectionController]) -> Void) {
-        FocusRepository.fetchWeeklyStats(forTask: task,
+        FocusRepository.fetchWeeklyStats(forTasks: tasks,
                                timer: timer,
                                inWeekContaining: date,
                                firstWeekday: firstWeekday,

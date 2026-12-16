@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 class FocusStatsDailyViewController: FocusStatsContentViewController {
 
@@ -18,7 +19,7 @@ class FocusStatsDailyViewController: FocusStatsContentViewController {
     }
     
     override func fetchSectionControllers(completion: @escaping([TPCollectionBaseSectionController]) -> Void) {
-        FocusRepository.fetchDailyStats(forTask: task,
+        FocusRepository.fetchDailyStats(forTasks: tasks,
                               timer: timer,
                               on: date,
                               includeArchivedTimer: showArchivedTimer) { dataItem in

@@ -10,8 +10,8 @@ import Foundation
 class FocusStatsContentViewController: StatsContentViewController,
                                         FocusSessionProcessorDelegate {
     
-    /// 任务
-    var task: TaskRepresentable?
+    /// 任务数组
+    var tasks: [TaskRepresentable]?
     
     /// 计时器
     var timer: FocusTimer?
@@ -27,7 +27,7 @@ class FocusStatsContentViewController: StatsContentViewController,
     
     /// 统计模式
     var mode: FocusStatsMode {
-        return .mode(timer: timer, task: task)
+        return .mode(timer: timer, task: tasks)
     }
     
     /// 是否显示已归档计时器
