@@ -14,13 +14,9 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
 
     // MARK: - 布局常量
 
-    private enum Metrics {
-        /// 卡片左右间距
-        static let horizontalPadding: CGFloat = 20.0
-        /// 卡片顶部间距
-        static let topPadding: CGFloat = 5.0
-        /// 卡片之间的间距
-        static let cardSpacing: CGFloat = 12.0
+    private enum Config {
+        /// 专注时长区块顶部间距
+        static let focusDurationHeaderHeight: CGFloat = 10.0
     }
 
     // MARK: - 数据
@@ -31,6 +27,9 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
     /// 当前概览快照，用于判断进度是否改变
     private var summarySnapshot: GoalSummarySnapshot?
 
+    /// 专注时长（秒）
+    private var focusDuration: Int64?
+
     /// 专注时长数据提供者
     private lazy var focusDurationProvider: GoalTaskFocusStatsDataProvider = {
         let provider = GoalTaskFocusStatsDataProvider(task: interactor.task)
@@ -40,16 +39,41 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
         return provider
     }()
 
-    // MARK: - 子视图
+    // MARK: - 单元格
 
-    /// 进度概览卡片
-    private let summaryCardView = GoalSummaryCardView()
+    /// 进度概览卡片条目
+    private let summaryCardItem = GoalSummaryCardTableCellItem()
 
-    /// 专注时长卡片
-    private let focusDurationCardView = GoalFocusDurationCardView()
+    /// 专注时长条目
+    private lazy var focusDurationCellItem: TPImageInfoTextValueTableCellItem = {
+        let cellItem = TPImageInfoTextValueTableCellItem()
+        cellItem.imageName = "schedule_time_24"
+        cellItem.title = resGetString("Focus Duration")
+        cellItem.valueConfig = self.makeDurationValueConfig(nil)
+        cellItem.updater = { [weak self] in
+            self?.updateFocusDurationCellItem()
+        }
+        cellItem.didSelectHandler = { [weak self] in
+            self?.clickFocusDuration()
+        }
+        return cellItem
+    }()
 
-    private let scrollView = UIScrollView()
-    private let contentView = UIView()
+    /// 进度概览区块控制器
+    private lazy var summarySectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.cellItems = [summaryCardItem]
+        return sectionController
+    }()
+
+    /// 专注时长区块控制器
+    private lazy var focusDurationSectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.height = Config.focusDurationHeaderHeight
+        sectionController.footerItem.height = 0.0
+        sectionController.cellItems = [focusDurationCellItem]
+        return sectionController
+    }()
 
     // MARK: - 生命周期
 
@@ -73,17 +97,9 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
         super.viewDidLoad()
 
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
-        adapter.reloadData()
-
-        scrollView.alwaysBounceVertical = true
-        view.addSubview(scrollView)
-        scrollView.addSubview(contentView)
-        contentView.addSubview(summaryCardView)
-        contentView.addSubview(focusDurationCardView)
-
-        focusDurationCardView.didClickHandler = { [weak self] in
-            self?.clickFocusDuration()
-        }
+        sectionControllers = [summarySectionController, focusDurationSectionController]
+        reloadData()
+        reloadSummaryCard()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -92,34 +108,6 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
         /// 每次展示都按最新任务刷新（进度可能在别的页签里被记录）
         reloadSummaryCard()
         focusDurationProvider.fetchDuration()
-    }
-
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-
-        scrollView.frame = view.bounds
-
-        let cardWidth = view.bounds.width - Metrics.horizontalPadding * 2
-        let cardSize = CGSize(width: cardWidth, height: .greatestFiniteMagnitude)
-
-        /// 进度概览卡片
-        let summaryCardHeight = summaryCardView.sizeThatFits(cardSize).height
-        summaryCardView.frame = CGRect(x: Metrics.horizontalPadding,
-                                       y: Metrics.topPadding,
-                                       width: cardWidth,
-                                       height: summaryCardHeight)
-
-        /// 专注时长卡片
-        focusDurationCardView.frame = CGRect(x: Metrics.horizontalPadding,
-                                             y: summaryCardView.frame.maxY + Metrics.cardSpacing,
-                                             width: cardWidth,
-                                             height: focusDurationCardView.preferredHeight(for: cardWidth))
-
-        contentView.frame = CGRect(x: 0.0,
-                                   y: 0.0,
-                                   width: view.bounds.width,
-                                   height: focusDurationCardView.frame.maxY + Metrics.topPadding)
-        scrollView.contentSize = contentView.bounds.size
     }
 
     // MARK: - 进度概览
@@ -146,14 +134,14 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
     /// 应用快照刷新进度概览卡片
     private func apply(_ snapshot: GoalSummarySnapshot) {
         summarySnapshot = snapshot
+        summaryCardItem.snapshot = snapshot
 
         /// 视图尚未加载时只记录快照，展示时再统一刷新
         guard isViewLoaded else {
             return
         }
 
-        summaryCardView.configure(with: snapshot)
-        view.setNeedsLayout()
+        adapter.reloadCell(forItem: summaryCardItem, with: .none)
     }
 
     /// 生成目标任务对应的进度快照
@@ -165,9 +153,30 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
 
     /// 刷新专注时长
     private func updateFocusDuration(with duration: Int64) {
-        focusDurationCardView.update(duration: Duration(duration))
-        /// 时长文本宽度变化可能影响卡片布局
-        view.setNeedsLayout()
+        focusDuration = duration
+        focusDurationCellItem.valueConfig = makeDurationValueConfig(duration)
+        guard isViewLoaded else {
+            return
+        }
+
+        adapter.reloadCell(forItem: focusDurationCellItem, with: .none)
+    }
+
+    /// 按当前时长刷新时长单元格配置
+    private func updateFocusDurationCellItem() {
+        guard let focusDuration = focusDuration else {
+            return
+        }
+
+        focusDurationCellItem.valueConfig = makeDurationValueConfig(focusDuration)
+    }
+
+    /// 生成时长值文本配置
+    private func makeDurationValueConfig(_ duration: Int64?) -> TPTextAccessoryConfig {
+        let text = duration.map { Duration(Int($0)).attributedTitle(symbolColor: .secondaryLabel) }
+        let config = TPTextAccessoryConfig.valueText(text)
+        config.valueMargins = UIEdgeInsets(left: 5.0, right: 15.0)
+        return config
     }
 
     // MARK: - GoalTaskEditInteractorObserver
@@ -194,80 +203,6 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
 
     override var themeNavigationBarBackgroundColor: UIColor? {
         return .systemGroupedBackground
-    }
-}
-
-// MARK: - 专注时长卡片视图
-
-/// 专注时长卡片：展示目标任务的总专注时长，点击查看该任务的专注统计
-private final class GoalFocusDurationCardView: TPBaseButton {
-
-    /// 布局常量
-    private enum Metrics {
-        /// 卡片圆角
-        static let cornerRadius: CGFloat = 12.0
-        /// 内容间距
-        static let contentPadding: CGFloat = 16.0
-    }
-
-    /// 信息视图
-    private let infoView: TPImageInfoTextValueView = {
-        let view = TPImageInfoTextValueView()
-        view.imageName = "schedule_time_24"
-        view.title = resGetString("Focus Duration")
-        view.padding = UIEdgeInsets(value: Metrics.contentPadding)
-        view.valueConfig = .valueText(nil)
-        return view
-    }()
-
-    // MARK: - 初始化
-
-    init() {
-        super.init(frame: .zero)
-        commonInit()
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    private func commonInit() {
-        /// 卡片样式与点击反馈
-        cornerRadius = Metrics.cornerRadius
-        normalBackgroundColor = .secondarySystemGroupedBackground
-        selectedBackgroundColor = .secondarySystemFill
-        preferredTappedScale = 1.0
-        impactFeedbackStyle = .light
-    }
-
-    // MARK: - 子视图
-
-    override func setupContentSubviews() {
-        super.setupContentSubviews()
-        contentView.addSubview(infoView)
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        infoView.frame = contentView.bounds
-    }
-
-    override func contentSizeThatFits(_ size: CGSize) -> CGSize {
-        return infoView.sizeThatFits(size)
-    }
-
-    // MARK: - 配置
-
-    /// 更新专注时长
-    func update(duration: Duration) {
-        let text = duration.attributedTitle(symbolColor: .secondaryLabel)
-        infoView.valueConfig = .valueText(text)
-    }
-
-    /// 指定宽度下的卡片高度
-    func preferredHeight(for width: CGFloat) -> CGFloat {
-        let size = CGSize(width: width, height: .greatestFiniteMagnitude)
-        return sizeThatFits(size).height
     }
 }
 

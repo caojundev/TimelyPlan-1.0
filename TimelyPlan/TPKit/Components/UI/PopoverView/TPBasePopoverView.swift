@@ -256,16 +256,41 @@ class TPBasePopoverView: UIView, TFPopoverContent {
         }
     }
     
+    /// 设置弹窗内容缩放比例
+    /// - Parameters:
+    ///   - scale: 缩放比例，1.0 为原始大小
+    ///   - animated: 是否使用动画
+    func setContentScale(_ scale: CGFloat, animated: Bool) {
+        let animations = {
+            self.transform = CGAffineTransform(scaleX: scale, y: scale)
+        }
+        
+        guard animated else {
+            animations()
+            return
+        }
+        
+        UIView.animate(withDuration: 0.25,
+                       delay: 0.0,
+                       options: [.beginFromCurrentState, .curveEaseInOut],
+                       animations: animations,
+                       completion: nil)
+    }
+    
     // MARK: -
     func updateFrame(animated: Bool) {
         let newFrame = popoverFrameInContainerView()
         self.contentWrapperView.layer.anchorPoint = anchorPoint(for: popoverPosition)
-        if self.frame == newFrame {
+        /// 使用 bounds 与 center 定位：本视图可能已缩放（transform 非 identity），此时设置 frame 会丢失缩放
+        let newSize = newFrame.size
+        let newCenter = CGPoint(x: newFrame.midX, y: newFrame.midY)
+        if self.bounds.size == newSize, self.center == newCenter {
             return
         }
-   
+  
         let animations = {
-            self.frame = newFrame
+            self.bounds.size = newSize
+            self.center = newCenter
         }
         
         if animated {

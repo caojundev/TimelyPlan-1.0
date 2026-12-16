@@ -33,6 +33,19 @@ class TPLevelMenuPopoverView: TPBasePopoverView {
         return parentMenuView?.rootMenuView ?? self
     }
     
+    /// 子菜单展开时本层菜单宽度缩小长度（单位 pt）
+    var subMenuShrinkInset: CGFloat = 8.0
+    
+    /// 子菜单展开时的缩放比例：按宽度缩小 subMenuShrinkInset 计算
+    private var subMenuScale: CGFloat {
+        let width = self.bounds.width > 0 ? self.bounds.width : menuContentWidth
+        guard width > 0 else {
+            return 1.0
+        }
+        
+        return (width - subMenuShrinkInset) / width
+    }
+    
     init(menuItems: [TPMenuItem]) {
         super.init(frame: .zero)
         self.contentView.backgroundColor = .secondarySystemGroupedBackground
@@ -113,6 +126,8 @@ class TPLevelMenuPopoverView: TPBasePopoverView {
         self.subMenuView = menuView
         /// 子菜单展示期间本层菜单不响应点击
         self.listView.isUserInteractionEnabled = false
+        /// 子菜单弹出时缩小本层菜单
+        self.setContentScale(subMenuScale, animated: true)
         menuView.menuContentWidth = menuContentWidth
         menuView.show(from: sourceView,
                       sourceRect: sourceView.bounds,
@@ -179,6 +194,8 @@ class TPLevelMenuPopoverView: TPBasePopoverView {
         subMenuView?.hide(animated: isHideWithAnimation)
         subMenuView = nil
         self.listView.isUserInteractionEnabled = true
+        /// 子菜单关闭后恢复本层菜单大小
+        self.setContentScale(1.0, animated: isHideWithAnimation)
     }
     
 }
