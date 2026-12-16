@@ -243,7 +243,7 @@ extension GoalPlan {
     /// 时间进度：已流逝时间占整体计划时长的比例，算法与 `GoalSummaryCalculator` 保持一致。
     /// - Note: 起止日期缺失时无法计算，按 0 计（等价于时间尚未推进）；
     ///         起止日期相同或倒置时视为已到期。
-    private var timeProgress: Double {
+    var timeProgress: Double {
         guard let startDate = startDate, let endDate = endDate else {
             return 0
         }

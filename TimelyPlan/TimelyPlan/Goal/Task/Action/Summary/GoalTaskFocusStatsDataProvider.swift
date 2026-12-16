@@ -1,5 +1,5 @@
 //
-//  GoalFocusStatsDataProvider.swift
+//  GoalTaskFocusStatsDataProvider.swift
 //  TimelyPlan
 //
 //  Created by caojun on 2026/10/14.
@@ -8,7 +8,7 @@
 import Foundation
 
 /// 目标任务专注时长数据提供者
-final class GoalFocusStatsDataProvider: FocusSessionProcessorDelegate {
+final class GoalTaskFocusStatsDataProvider: FocusSessionProcessorDelegate {
 
     /// 专注时长更新回调，参数为任务的总专注时长（秒）
     var onDurationChanged: ((Int64) -> Void)?

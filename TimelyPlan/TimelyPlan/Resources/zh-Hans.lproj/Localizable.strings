@@ -369,6 +369,7 @@
 "Past the end date but not finished, handle it as soon as possible" = "已过截止日期但任务尚未完成，需要尽快处理";
 
 "Task Completion Progress" = "任务完成进度";
+"Goal Completion Progress" = "目标完成进度";
 "Time Progress" = "时间进度";
 
 "Remaining" = "剩余量";

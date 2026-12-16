@@ -18,10 +18,17 @@ final class GoalSummaryLegendView: UIView {
         let color: UIColor
         /// 名称，如「任务完成进度」。
         let title: String
-        /// 副文案，如「0 → 16 · 6」「8月1日 - 12月31日」。
-        let subtitle: String
+        /// 副文案，如「0 → 16 · 6」「8月1日 - 12月31日」；为 nil 时不显示。
+        let subtitle: String?
         /// 数值，如「38%」。
         let value: String
+
+        init(color: UIColor, title: String, subtitle: String? = nil, value: String) {
+            self.color = color
+            self.title = title
+            self.subtitle = subtitle
+            self.value = value
+        }
     }
 
     var theme: GoalSummaryTheme = .standard {
@@ -34,15 +41,15 @@ final class GoalSummaryLegendView: UIView {
 
     private var rows: [RowView] = []
 
-    /// 单行高度：两行文案（名称 + 副文案），与 `RowView` 内的排版保持一致。
-    private var rowHeight: CGFloat { RowView.rowHeight }
-
     private let rowSpacing: CGFloat = 9
 
     /// 供卡片计算布局使用的高度。
     var preferredHeight: CGFloat {
         guard !items.isEmpty else { return 0 }
-        return CGFloat(items.count) * rowHeight + CGFloat(items.count - 1) * rowSpacing
+        let totalRowHeight = items.reduce(CGFloat(0)) { result, item in
+            return result + RowView.rowHeight(for: item)
+        }
+        return totalRowHeight + CGFloat(items.count - 1) * rowSpacing
     }
 
     override init(frame: CGRect) {
@@ -78,7 +85,8 @@ final class GoalSummaryLegendView: UIView {
         super.layoutSubviews()
 
         var y: CGFloat = 0
-        for row in rows {
+        for (row, item) in zip(rows, items) {
+            let rowHeight = RowView.rowHeight(for: item)
             row.frame = CGRect(x: 0, y: y, width: bounds.width, height: rowHeight)
             y += rowHeight + rowSpacing
         }
@@ -98,9 +106,22 @@ private final class RowView: UIView {
     /// 行内上下留白
     static let rowPadding: CGFloat = 4
 
-    /// 单行高度：名称行 + 间距 + 副文案行 + 上下留白，供 `GoalSummaryLegendView` 排版使用。
-    static var rowHeight: CGFloat {
+    /// 仅名称单行高度。
+    static var titleOnlyRowHeight: CGFloat {
+        ceil(titleFont.lineHeight) + rowPadding * 2
+    }
+
+    /// 名称 + 副文案两行高度。
+    static var twoLineRowHeight: CGFloat {
         ceil(titleFont.lineHeight) + subtitleSpacing + ceil(subtitleFont.lineHeight) + rowPadding * 2
+    }
+
+    /// 根据图例条目计算单行高度，供 `GoalSummaryLegendView` 排版使用。
+    static func rowHeight(for item: GoalSummaryLegendView.Item) -> CGFloat {
+        guard let subtitle = item.subtitle, !subtitle.isEmpty else {
+            return titleOnlyRowHeight
+        }
+        return twoLineRowHeight
     }
 
     private let dot = UIView()

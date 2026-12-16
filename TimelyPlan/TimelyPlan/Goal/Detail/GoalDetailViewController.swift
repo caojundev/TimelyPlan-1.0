@@ -19,13 +19,13 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         /// 顶部菜单水平边距
         static let horizontalMargin: CGFloat = 16.0
         /// 顶部菜单上边距
-        static let segmentedMenuTopMargin: CGFloat = 6.0
+        static let segmentedMenuTopMargin: CGFloat = 12.0
         /// 顶部菜单高度
         static let segmentedMenuHeight: CGFloat = 42.0
         /// 进度条高度
         static let progressHeight: CGFloat = 8.0
         /// 内容视图上边距
-        static let contentTopMargin: CGFloat = 6.0
+        static let contentTopMargin: CGFloat = 8.0
     }
 
     /// 进度条高度
@@ -85,7 +85,7 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
     let interactor: GoalPlanInteractor
 
     /// 已创建的内容视图控制器缓存
-    private var contentViewControllers: [GoalDetailContentType: GoalDetailContentViewController] = [:]
+    private var contentViewControllers: [GoalDetailContentType: UIViewController] = [:]
 
     /// 当前选中的内容类型
     private(set) var currentContentType: GoalDetailContentType = .task
@@ -258,7 +258,7 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
     }
 
     /// 获取内容视图控制器（懒创建并缓存）
-    private func makeContentViewController(for contentType: GoalDetailContentType) -> GoalDetailContentViewController {
+    private func makeContentViewController(for contentType: GoalDetailContentType) -> UIViewController {
         if let viewController = contentViewControllers[contentType] {
             return viewController
         }

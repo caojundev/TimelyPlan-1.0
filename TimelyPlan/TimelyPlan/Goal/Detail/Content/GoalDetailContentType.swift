@@ -41,7 +41,7 @@ struct GoalDetailContentContext {
 extension GoalDetailContentType {
 
     /// 使用上下文构建对应的内容视图控制器
-    func makeViewController(with context: GoalDetailContentContext) -> GoalDetailContentViewController {
+    func makeViewController(with context: GoalDetailContentContext) -> UIViewController {
         switch self {
         case .overview:
             return GoalDetailOverviewViewController(context: context)

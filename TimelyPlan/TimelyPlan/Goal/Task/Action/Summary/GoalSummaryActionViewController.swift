@@ -32,8 +32,8 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
     private var summarySnapshot: GoalSummarySnapshot?
 
     /// 专注时长数据提供者
-    private lazy var focusDurationProvider: GoalFocusStatsDataProvider = {
-        let provider = GoalFocusStatsDataProvider(task: interactor.task)
+    private lazy var focusDurationProvider: GoalTaskFocusStatsDataProvider = {
+        let provider = GoalTaskFocusStatsDataProvider(task: interactor.task)
         provider.onDurationChanged = { [weak self] duration in
             self?.updateFocusDuration(with: duration)
         }
