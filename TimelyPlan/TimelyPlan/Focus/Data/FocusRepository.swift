@@ -264,10 +264,10 @@ extension FocusRepository {
     // MARK: - 获取特定任务统计数据
     /// 获取日统计数据
     static func fetchDailyStats(forTask task: TaskRepresentable? = nil,
-                         timer: FocusTimer? = nil,
-                         on date: Date,
-                         includeArchivedTimer: Bool,
-                         completion: @escaping(FocusStatsDataItem) -> Void) {
+                                timer: FocusTimer? = nil,
+                                on date: Date,
+                                includeArchivedTimer: Bool,
+                                completion: @escaping(FocusStatsDataItem) -> Void) {
         let dateRange = date.rangeOfThisDay()
         fetchStats(forTask: task,
                    timer: timer,

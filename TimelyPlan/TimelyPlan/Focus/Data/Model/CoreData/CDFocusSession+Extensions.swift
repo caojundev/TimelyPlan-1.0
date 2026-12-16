@@ -220,26 +220,10 @@ extension CDFocusSession {
             return
         }
 
-        /// 按任务类型聚合，避免为每个任务分别查询
-        let groupedTasks = Dictionary(grouping: tasks) { task in
-            return task.feature.type.rawValue
-        }
-        let predicates = groupedTasks.map { _, groupedTasks -> NSPredicate in
-            let feature = groupedTasks[0].feature
-            let identifiers = groupedTasks.map { $0.feature.identifier }
-            let conditions: [PredicateCondition] = [
-                (FocusSessionKey.taskType, .equal(feature.type.rawValue)),
-                (FocusSessionKey.taskID, .belongsTo(identifiers))
-            ]
-            return conditions.andPredicate()
-        }
-
-        let predicate: NSPredicate
-        if predicates.count == 1 {
-            predicate = predicates[0]
-        } else {
-            predicate = NSCompoundPredicate(orPredicateWithSubpredicates: predicates)
-        }
+        /// 所有任务标识全局唯一，直接按任务标识集合查询
+        let identifiers = tasks.map { $0.feature.identifier }
+        let condition: PredicateCondition = (FocusSessionKey.taskID, .belongsTo(identifiers))
+        let predicate = NSPredicate.predicate(with: condition)
 
         performAggregateOperation(function: .sum,
                                   onAttribute: FocusSessionKey.duration,
