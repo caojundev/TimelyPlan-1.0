@@ -360,7 +360,7 @@
 		E518505B300E1FD400112DFC /* myDay_overlapping_12@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5185059300E1FD300112DFC /* myDay_overlapping_12@2x.png */; };
 		E518505C300E1FD400112DFC /* myDay_overlapping_12@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E518505A300E1FD300112DFC /* myDay_overlapping_12@3x.png */; };
 		E518505F300F0BA500112DFC /* MyDayTimelineNodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E518505E300F0BA500112DFC /* MyDayTimelineNodeView.swift */; };
-		E5185061300F0C0500112DFC /* TimelineEventCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5185060300F0C0500112DFC /* TimelineEventCell.swift */; };
+		E5185061300F0C0500112DFC /* MyDayTimelineEventCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5185060300F0C0500112DFC /* MyDayTimelineEventCell.swift */; };
 		E5185063300F11E100112DFC /* MyDayTimelineItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5185062300F11E100112DFC /* MyDayTimelineItem.swift */; };
 		E5185067300F12B100112DFC /* MyDayTimelineEventConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5185066300F12B100112DFC /* MyDayTimelineEventConverter.swift */; };
 		E5185069300F132200112DFC /* MyDayTimelineConnectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5185068300F132200112DFC /* MyDayTimelineConnectionCell.swift */; };
@@ -3608,7 +3608,7 @@
 		E5185059300E1FD300112DFC /* myDay_overlapping_12@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "myDay_overlapping_12@2x.png"; sourceTree = "<group>"; };
 		E518505A300E1FD300112DFC /* myDay_overlapping_12@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "myDay_overlapping_12@3x.png"; sourceTree = "<group>"; };
 		E518505E300F0BA500112DFC /* MyDayTimelineNodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimelineNodeView.swift; sourceTree = "<group>"; };
-		E5185060300F0C0500112DFC /* TimelineEventCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineEventCell.swift; sourceTree = "<group>"; };
+		E5185060300F0C0500112DFC /* MyDayTimelineEventCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimelineEventCell.swift; sourceTree = "<group>"; };
 		E5185062300F11E100112DFC /* MyDayTimelineItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimelineItem.swift; sourceTree = "<group>"; };
 		E5185066300F12B100112DFC /* MyDayTimelineEventConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimelineEventConverter.swift; sourceTree = "<group>"; };
 		E5185068300F132200112DFC /* MyDayTimelineConnectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyDayTimelineConnectionCell.swift; sourceTree = "<group>"; };
@@ -9804,7 +9804,7 @@
 		E54410673031B5F300E398BE /* EventCell */ = {
 			isa = PBXGroup;
 			children = (
-				E5185060300F0C0500112DFC /* TimelineEventCell.swift */,
+				E5185060300F0C0500112DFC /* MyDayTimelineEventCell.swift */,
 				E54410683031B61C00E398BE /* TimelineEventTimeView.swift */,
 			);
 			path = EventCell;
@@ -11149,13 +11149,29 @@
 			isa = PBXGroup;
 			children = (
 				E576F4CC30D2D7A700D61147 /* GoalDetailOverviewViewController.swift */,
-				E576F4CD30D2D7A700D61147 /* GoalOverviewCardView.swift */,
-				E576F4CE30D2D7A700D61147 /* GoalOverviewCardTableCell.swift */,
-				E576F4CF30D2D7A700D61147 /* GoalPlanOverviewSnapshot.swift */,
+				E576F4D930D2DB2100D61147 /* Card */,
+				E576F4D830D2DA8F00D61147 /* FocusStats */,
+			);
+			path = Overview;
+			sourceTree = "<group>";
+		};
+		E576F4D830D2DA8F00D61147 /* FocusStats */ = {
+			isa = PBXGroup;
+			children = (
 				E576F4D030D2D7A700D61147 /* GoalPlanFocusStatsDataProvider.swift */,
 				E576F4D130D2D7A700D61147 /* GoalPlanFocusStatsViewController.swift */,
 			);
-			path = Overview;
+			path = FocusStats;
+			sourceTree = "<group>";
+		};
+		E576F4D930D2DB2100D61147 /* Card */ = {
+			isa = PBXGroup;
+			children = (
+				E576F4CD30D2D7A700D61147 /* GoalOverviewCardView.swift */,
+				E576F4CE30D2D7A700D61147 /* GoalOverviewCardTableCell.swift */,
+				E576F4CF30D2D7A700D61147 /* GoalPlanOverviewSnapshot.swift */,
+			);
+			path = Card;
 			sourceTree = "<group>";
 		};
 		E57B2B2D304470E600BA4D56 /* Detail */ = {
@@ -21384,7 +21400,7 @@
 				E58C9E1D2F4AF0DC0096B842 /* FocusTimelineEventListView.swift in Sources */,
 				E5139EB5309E191D0026B60C /* WSTodoTagSelectedTagConfiguration.swift in Sources */,
 				E59243FF2F51572D00CA2393 /* HabitEditingTask.swift in Sources */,
-				E5185061300F0C0500112DFC /* TimelineEventCell.swift in Sources */,
+				E5185061300F0C0500112DFC /* MyDayTimelineEventCell.swift in Sources */,
 				E521E3592F6A50110071DA12 /* HabitReportYearlyMonthRender.swift in Sources */,
 				E5E5BDB72FE3E698008D3F64 /* CoreDataEntityName.swift in Sources */,
 				E5BB9E7E2D3BF0C70089667A /* StatsBarChartSectionController.swift in Sources */,

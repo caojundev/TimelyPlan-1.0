@@ -36,7 +36,7 @@ class GoalPlanListCell: TPCollectionCell {
     }
     
     /// 进度条高度
-    let progressHeight = 8.0
+    let progressHeight = 6.0
     
     let progressMargins = UIEdgeInsets(top: 8.0,
                                        left: 20.0,
@@ -62,8 +62,7 @@ class GoalPlanListCell: TPCollectionCell {
     /// 状态标签（圆角胶囊，标题与背景色取自目标计划状态）
     lazy var statusLabel: TPLabel = {
         let label = TPLabel()
-        label.font = .systemFont(ofSize: 10.0, weight: .medium)
-        label.textColor = .white
+        label.font = .systemFont(ofSize: 10.0, weight: .bold)
         label.textAlignment = .center
         label.edgeInsets = UIEdgeInsets(horizontal: 6.0, vertical: 5.0)
         return label
@@ -134,8 +133,10 @@ class GoalPlanListCell: TPCollectionCell {
         infoView.subtitle = GoalPlanDetailProvider.detail(for: goalPlan)
     
         let status = goalPlan.status
+        let statusColor = status.color
         statusLabel.text = status.title
-        statusLabel.layer.backgroundColor = status.backgroundColor.cgColor
+        statusLabel.textColor = statusColor
+        statusLabel.layer.backgroundColor = statusColor.withAlphaComponent(0.1).cgColor
     
         /// 标签宽度随状态文案变化，需要重新布局
         setNeedsLayout()

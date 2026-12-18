@@ -84,7 +84,7 @@ class WSGoalPlanDataItem: NSObject, WSPluginDataItem {
     
     /// 状态背景色
     var statusColor: UIColor {
-        return status.backgroundColor
+        return status.color
     }
 }
 

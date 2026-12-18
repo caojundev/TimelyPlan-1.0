@@ -93,6 +93,7 @@ class GoalDetailOverviewViewController: TPTableSectionsViewController,
     private lazy var noteSectionController: TPNoteTableSectionController = { [weak self] in
         let sectionController = TPNoteTableSectionController()
         sectionController.headerItem.padding = Config.noteHeaderPadding
+        sectionController.noteCellItem.font = .boldSystemFont(ofSize: 14.0)
         sectionController.noteCellItem.updater = { [weak self] in
             guard let self = self, !self.isEditingNote else {
                 return

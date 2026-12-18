@@ -135,8 +135,8 @@ class GanttTimelineLayout: UICollectionViewLayout {
 }
 
 // MARK: - 右侧时间轴 Cell（完善指示器显示逻辑）
-class TimelineCell: UICollectionViewCell {
-    static let reuseIdentifier = "TimelineCell"
+class GanttTimelineCell: UICollectionViewCell {
+    static let reuseIdentifier = "GanttTimelineCell"
     
     private var barView: UIView!
     private var progressView: UIView!
@@ -667,11 +667,11 @@ class GanttTimelineChartView: UIView {
         collectionView.showsVerticalScrollIndicator = true
         collectionView.showsHorizontalScrollIndicator = false
         collectionView.bounces = true
-        collectionView.alwaysBounceHorizontal = true
+        collectionView.alwaysBounceHorizontal = false
         collectionView.alwaysBounceVertical = true
         collectionView.contentInsetAdjustmentBehavior = .never
         collectionView.contentInset = UIEdgeInsets(bottom: GanttTimelineConfig.insetBottom)
-        collectionView.register(TimelineCell.self, forCellWithReuseIdentifier: TimelineCell.reuseIdentifier)
+        collectionView.register(GanttTimelineCell.self, forCellWithReuseIdentifier: GanttTimelineCell.reuseIdentifier)
         
         addSubview(collectionView)
     }
@@ -789,7 +789,7 @@ class GanttTimelineChartView: UIView {
     
     private func updateVisibleCellIndicators() {
         for cell in collectionView.visibleCells {
-            if let timelineCell = cell as? TimelineCell,
+            if let timelineCell = cell as? GanttTimelineCell,
                let indexPath = collectionView.indexPath(for: cell),
                let event = timelineLayout.eventAtIndex(indexPath.item) {
                 
@@ -829,9 +829,9 @@ extension GanttTimelineChartView: UICollectionViewDataSource, UICollectionViewDe
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(
-            withReuseIdentifier: TimelineCell.reuseIdentifier,
+            withReuseIdentifier: GanttTimelineCell.reuseIdentifier,
             for: indexPath
-        ) as! TimelineCell
+        ) as! GanttTimelineCell
         
         if let event = timelineLayout.eventAtIndex(indexPath.item) {
             let x = timelineLayout.xPositionForDate(event.startDate)
