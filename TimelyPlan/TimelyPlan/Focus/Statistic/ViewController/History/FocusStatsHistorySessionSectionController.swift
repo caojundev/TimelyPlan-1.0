@@ -47,7 +47,7 @@ class FocusStatsHistorySessionSectionController: FocusStatsHistorySectionControl
             return
         }
         
-        FocusPresenter.showRecords(forTask: dataItem?.task,
+        FocusPresenter.showRecords(forTasks: dataItem?.tasks,
                                    timer: dataItem?.timer,
                                    type: .day,
                                    date: date)

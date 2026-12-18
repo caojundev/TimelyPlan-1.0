@@ -174,6 +174,23 @@ extension CDFocusSession {
         }
     }
     
+    /// 获取多个任务按开始日期排序的专注会话
+    static func fetchSessionsSortedByStartDate(forTasks tasks: [TaskRepresentable]? = nil,
+                                               timer: FocusTimer? = nil,
+                                               fromDate: Date,
+                                               toDate: Date,
+                                               includeArchivedTimer: Bool,
+                                               completion: @escaping([CDFocusSession]?) -> Void) {
+        let predicate = predicate(forTasks: tasks,
+                                  timer: timer,
+                                  fromDate: fromDate,
+                                  toDate: toDate,
+                                  includeArchivedTimer: includeArchivedTimer)
+        fetchAll(matching: predicate, sortBy: FocusSessionKey.startDate, ascending: true) { results in
+            completion(results as? [CDFocusSession])
+        }
+    }
+    
     /// 异步获取日期当日所有专注会话
     static func fetchSessions(for date: Date, includeArchivedTimer: Bool, completion: @escaping([CDFocusSession]?) -> Void) {
         let dateRange = date.rangeOfThisDay()

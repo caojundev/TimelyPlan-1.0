@@ -116,7 +116,7 @@ class FocusUserTimerController {
     func showRecords(forTimer timer: FocusTimer? = nil,
                      type: StatsType = .week,
                      date: Date = .now) {
-        FocusPresenter.showRecords(forTask: nil, timer: timer, type: type, date: date)
+        FocusPresenter.showRecords(forTasks: nil, timer: timer, type: type, date: date)
     }
     
     func showStatistics(forTimer timer: FocusTimer) {

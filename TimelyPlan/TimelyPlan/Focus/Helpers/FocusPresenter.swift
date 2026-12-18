@@ -35,7 +35,7 @@ class FocusPresenter {
         }
         
         startVC.didClickRecord = {
-            FocusPresenter.showRecords(forTask: task,
+            FocusPresenter.showRecords(forTasks: [task],
                                        timer: nil,
                                        type: .week,
                                        date: .now)
@@ -100,11 +100,11 @@ class FocusPresenter {
     }
     
     /// 显示记录
-    static func showRecords(forTask task: TaskRepresentable? = nil,
+    static func showRecords(forTasks tasks: [TaskRepresentable]? = nil,
                             timer: FocusTimer? = nil,
                             type: StatsType = .week,
                             date: Date = .now) {
-        let vc = FocusRecordsViewController(task: task, timer: timer, type: type, date: date)
+        let vc = FocusRecordsViewController(tasks: tasks, timer: timer, type: type, date: date)
         let navController = UINavigationController(rootViewController: vc)
         navController.show()
     }

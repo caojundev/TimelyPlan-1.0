@@ -102,18 +102,18 @@ class FocusSessionManager {
         }
     }
     
-    /// 获取按日分组的专注会话字典
-    func fetchSessionsGroupedByDay(forTask task: TaskRepresentable? = nil,
-                                    timer: FocusTimer? = nil,
-                                    within dateRange: DateRange,
+    /// 获取多个任务按日分组的专注会话字典
+    func fetchSessionsGroupedByDay(forTasks tasks: [TaskRepresentable]? = nil,
+                                   timer: FocusTimer? = nil,
+                                   within dateRange: DateRange,
                                    includeArchivedTimer: Bool,
-                                    completion: @escaping ([Int32: [FocusSession]]?) -> Void) {
+                                   completion: @escaping ([Int32: [FocusSession]]?) -> Void) {
         guard let fromDate = dateRange.startDate, let toDate = dateRange.endDate else {
             completion(nil)
             return
         }
     
-        fetchSessionsSortedByStartDate(forTask: task,
+        fetchSessionsSortedByStartDate(forTasks: tasks,
                                        timer: timer,
                                        fromDate: fromDate,
                                        toDate: toDate,
@@ -146,6 +146,22 @@ class FocusSessionManager {
                                                 includeArchivedTimer: Bool,
                                                 completion: @escaping([FocusSession]?) -> Void) {
         CDFocusSession.fetchSessionsSortedByStartDate(forTask: task,
+                                                      timer: timer,
+                                                      fromDate: fromDate,
+                                                      toDate: toDate,
+                                                      includeArchivedTimer: includeArchivedTimer) { results in
+            completion(results?.sessions)
+        }
+    }
+    
+    /// 获取多个任务按开始日期排序的专注会话
+    private func fetchSessionsSortedByStartDate(forTasks tasks: [TaskRepresentable]? = nil,
+                                                timer: FocusTimer? = nil,
+                                                fromDate: Date,
+                                                toDate: Date,
+                                                includeArchivedTimer: Bool,
+                                                completion: @escaping([FocusSession]?) -> Void) {
+        CDFocusSession.fetchSessionsSortedByStartDate(forTasks: tasks,
                                                       timer: timer,
                                                       fromDate: fromDate,
                                                       toDate: toDate,

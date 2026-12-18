@@ -213,15 +213,14 @@ class FocusRepository {
                                      includeArchivedTimer: includeArchivedTimer,
                                      completion: completion)
     }
-        
     
-    /// 获取按日分组的专注会话字典
-    static func fetchSessionsGroupedByDay(forTask task: TaskRepresentable? = nil,
+    /// 获取多个任务按日分组的专注会话字典
+    static func fetchSessionsGroupedByDay(forTasks tasks: [TaskRepresentable]? = nil,
                                    timer: FocusTimer? = nil,
                                    within dateRange: DateRange,
                                    includeArchivedTimer: Bool = true,
                                    completion: @escaping ([Int32: [FocusSession]]?) -> Void) {
-        sessionManager.fetchSessionsGroupedByDay(forTask: task,
+        sessionManager.fetchSessionsGroupedByDay(forTasks: tasks,
                                                  timer: timer,
                                                  within: dateRange,
                                                  includeArchivedTimer: includeArchivedTimer,
@@ -328,8 +327,10 @@ extension FocusRepository {
                       timer: timer,
                       dateRange: dateRange,
                       includeArchivedTimer: includeArchivedTimer) { sessions in
-            let task = tasks?.count == 1 ? tasks?.first : nil
-            let item = FocusStatsDataItem(task: task, timer: timer, dateRange: dateRange, sessions: sessions)
+            let item = FocusStatsDataItem(tasks: tasks,
+                                          timer: timer,
+                                          dateRange: dateRange,
+                                          sessions: sessions)
             completion(item)
         }
     }

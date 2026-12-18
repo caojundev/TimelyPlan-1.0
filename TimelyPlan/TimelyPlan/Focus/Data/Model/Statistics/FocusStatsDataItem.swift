@@ -9,8 +9,8 @@ import Foundation
 
 class FocusStatsDataItem {
     
-    /// 当前任务
-    var task: TaskRepresentable?
+    /// 当前任务数组
+    var tasks: [TaskRepresentable]?
 
     /// 计时器
     var timer: FocusTimer?
@@ -20,6 +20,16 @@ class FocusStatsDataItem {
 
     /// 当前统计范围内所有会话数组
     var sessions: [FocusSession]?
+    
+    /// 当前任务
+    var task: TaskRepresentable? {
+        guard let tasks = tasks, tasks.count == 1 else {
+            return nil
+        }
+
+        /// 返回第一个任务
+        return tasks.first
+    }
     
     /// 当前周期专注次数
     var count: Int? {
@@ -166,8 +176,26 @@ class FocusStatsDataItem {
         return dic
     }
     
-    init(task: TaskRepresentable?, timer: FocusTimer?, dateRange: DateRange, sessions: [FocusSession]?) {
-        self.task = task
+    convenience init(task: TaskRepresentable?,
+                     timer: FocusTimer?,
+                     dateRange: DateRange,
+                     sessions: [FocusSession]?) {
+        var tasks: [TaskRepresentable]?
+        if let task = task {
+            tasks = [task]
+        }
+        
+        self.init(tasks: tasks,
+                  timer: timer,
+                  dateRange: dateRange,
+                  sessions: sessions)
+    }
+    
+    init(tasks: [TaskRepresentable]?,
+         timer: FocusTimer?,
+         dateRange: DateRange,
+         sessions: [FocusSession]?) {
+        self.tasks = tasks
         self.timer = timer
         self.dateRange = dateRange
         self.sessions = sessions ?? []
@@ -205,7 +233,6 @@ class FocusStatsDataItem {
         
         return results
     }
-
 }
 
 // MARK: - 图表

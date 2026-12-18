@@ -9,8 +9,8 @@ import Foundation
 
 class FocusRecordsViewController: StatsMainViewController {
 
-    /// 任务
-    var task: TaskRepresentable?
+    /// 任务数组
+    var tasks: [TaskRepresentable]?
     
     /// 计时器
     var timer: FocusTimer?
@@ -30,11 +30,11 @@ class FocusRecordsViewController: StatsMainViewController {
         return item
     }()
 
-    init(task: TaskRepresentable? = nil,
+    init(tasks: [TaskRepresentable]? = nil,
          timer: FocusTimer? = nil,
          type: StatsType = .week,
          date: Date = .now) {
-        self.task = task
+        self.tasks = tasks
         self.timer = timer
         super.init(type: type, allowTypes: [.day, .week, .month], date: date)
         self.setupInfoView()
@@ -51,12 +51,21 @@ class FocusRecordsViewController: StatsMainViewController {
         self.contentInset = UIEdgeInsets(bottom: 80.0)
     }
     
+    /// 单任务时用于显示任务信息和绑定手动记录
+    private var singleTask: TaskRepresentable? {
+        guard let tasks = tasks, tasks.count == 1 else {
+            return nil
+        }
+        
+        return tasks.first
+    }
+    
     private func setupInfoView() {
         var infoView: FocusStatsInfoView?
-        let mode: FocusStatsMode = .mode(timer: timer, task: task)
+        let mode: FocusStatsMode = .mode(timer: timer, task: tasks)
         if mode == .specificTimer, let timer = self.timer {
             infoView = FocusStatsSpecificTimerInfoView(timer: timer, showDuration: false)
-        } else if mode == .specificTask, let task = self.task {
+        } else if mode == .specificTask, let task = singleTask {
             infoView = FocusStatsSpecificTaskInfoView(task: task, showDuration: false)
         }
         
@@ -130,7 +139,7 @@ class FocusRecordsViewController: StatsMainViewController {
     
     private func setupListViewController(_ vc: FocusRecordListViewController) {
         vc.timer = timer
-        vc.task = task
+        vc.tasks = tasks
         if self.infoView != nil {
             /// 调整返回视图的间距不被信息视图遮挡
             vc.backViewMargins = UIEdgeInsets(top: 10.0, left: 16.0, bottom: 90.0, right: 16.0)
@@ -152,7 +161,7 @@ class FocusRecordsViewController: StatsMainViewController {
     
     private func addRecordManually() {
         let timerController = FocusUserTimerController()
-        timerController.addRecordManually(forTimer: timer, task: task)
+        timerController.addRecordManually(forTimer: timer, task: singleTask)
     }
    
     private func toggleShowDetail() {

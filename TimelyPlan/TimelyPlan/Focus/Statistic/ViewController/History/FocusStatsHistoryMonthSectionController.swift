@@ -61,7 +61,7 @@ class FocusStatsHistoryMonthSectionController: FocusStatsHistorySectionControlle
             return
         }
         
-        FocusPresenter.showRecords(forTask: dataItem?.task,
+        FocusPresenter.showRecords(forTasks: dataItem?.tasks,
                                    timer: dataItem?.timer,
                                    type: .month,
                                    date: cellItem.date)

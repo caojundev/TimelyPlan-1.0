@@ -12,8 +12,8 @@ class FocusRecordListViewController: StatsContentViewController,
                                      FocusSessionProcessorDelegate,
                                      SettingAgentObserver {
     
-    /// 任务
-    var task: TaskRepresentable?
+    /// 任务数组
+    var tasks: [TaskRepresentable]?
     
     /// 计时器
     var timer: FocusTimer?
@@ -48,7 +48,7 @@ class FocusRecordListViewController: StatsContentViewController,
     }
 
     override func fetchSectionControllers(completion: @escaping ([TPCollectionBaseSectionController]) -> Void) {
-        FocusRepository.fetchSessionsGroupedByDay(forTask: task, timer: timer, within: dateRange) { results in
+        FocusRepository.fetchSessionsGroupedByDay(forTasks: tasks, timer: timer, within: dateRange) { results in
             let sectionControllers: [FocusRecordListSectionController]
             if let results = results {
                 sectionControllers = self.sectionControllers(with: results)
