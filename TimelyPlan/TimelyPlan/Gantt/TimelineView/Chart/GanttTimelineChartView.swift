@@ -666,9 +666,9 @@ class GanttTimelineChartView: UIView {
         collectionView.dataSource = self
         collectionView.showsVerticalScrollIndicator = true
         collectionView.showsHorizontalScrollIndicator = false
-        collectionView.bounces = true
-        collectionView.alwaysBounceHorizontal = false
-        collectionView.alwaysBounceVertical = true
+        collectionView.bounces = false
+//        collectionView.alwaysBounceHorizontal = true
+//        collectionView.alwaysBounceVertical = true
         collectionView.contentInsetAdjustmentBehavior = .never
         collectionView.contentInset = UIEdgeInsets(bottom: GanttTimelineConfig.insetBottom)
         collectionView.register(GanttTimelineCell.self, forCellWithReuseIdentifier: GanttTimelineCell.reuseIdentifier)

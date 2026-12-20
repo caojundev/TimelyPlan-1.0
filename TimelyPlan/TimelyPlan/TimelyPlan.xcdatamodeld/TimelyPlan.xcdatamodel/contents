@@ -76,6 +76,7 @@
         <attribute name="order" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="progress" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
         <attribute name="startDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="reviews" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDGoalReview" inverseName="goalPlan" inverseEntity="CDGoalReview"/>
         <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="CDGoalTask" inverseName="goalPlan" inverseEntity="CDGoalTask"/>
     </entity>
     <entity name="CDGoalRecord" representedClassName="CDGoalRecord" syncable="YES" codeGenerationType="class">
@@ -86,7 +87,14 @@
         <relationship name="task" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CDGoalTask" inverseName="records" inverseEntity="CDGoalTask"/>
     </entity>
     <entity name="CDGoalReview" representedClassName="CDGoalReview" syncable="YES" codeGenerationType="class">
+        <attribute name="creationDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="diagnosis" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="focusDuration" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="snapshotsJSON" optional="YES" attributeType="String"/>
+        <attribute name="state" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="summary" optional="YES" attributeType="String"/>
+        <relationship name="goalPlan" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CDGoalPlan" inverseName="reviews" inverseEntity="CDGoalPlan"/>
     </entity>
     <entity name="CDGoalTask" representedClassName="CDGoalTask" syncable="YES" codeGenerationType="class">
         <attribute name="autoRecordValue" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
@@ -244,8 +252,9 @@
         <element name="CDDashboard" positionX="45" positionY="261" width="128" height="134"/>
         <element name="CDFocusSession" positionX="27" positionY="189" width="128" height="239"/>
         <element name="CDFocusTimer" positionX="18" positionY="180" width="128" height="239"/>
-        <element name="CDGoalPlan" positionX="45" positionY="261" width="128" height="209"/>
+        <element name="CDGoalPlan" positionX="45" positionY="261" width="128" height="224"/>
         <element name="CDGoalRecord" positionX="54" positionY="270" width="128" height="104"/>
+        <element name="CDGoalReview" positionX="45" positionY="261" width="128" height="149"/>
         <element name="CDGoalTask" positionX="45" positionY="261" width="128" height="479"/>
         <element name="CDHabitRecord" positionX="18" positionY="180" width="128" height="164"/>
         <element name="CDHabitSample" positionX="27" positionY="189" width="128" height="74"/>
@@ -257,6 +266,5 @@
         <element name="CDTodoTag" positionX="45" positionY="261" width="128" height="119"/>
         <element name="CDTodoTask" positionX="54" positionY="270" width="128" height="389"/>
         <element name="KeyValueStore" positionX="54" positionY="207" width="128" height="74"/>
-        <element name="CDGoalReview" positionX="45" positionY="261" width="128" height="44"/>
     </elements>
 </model>

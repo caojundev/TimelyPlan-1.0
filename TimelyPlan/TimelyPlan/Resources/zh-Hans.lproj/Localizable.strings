@@ -296,6 +296,15 @@
 "Edit Goal Task" = "编辑目标任务";
 "Enter task name" = "输入任务名称";
 
+"New Goal Review" = "新建复盘";
+"Edit Goal Review" = "编辑复盘";
+"Review Summary" = "总结";
+"Review Diagnosis" = "诊断";
+
+"Smooth" = "顺利";
+"Average" = "一般";
+"Blocked" = "受阻";
+
 "Delete Goal Plan" = "删除目标计划";
 "Delete Goal Task" = "删除目标任务";
 "Show in Timeline" = "在时间线显示";

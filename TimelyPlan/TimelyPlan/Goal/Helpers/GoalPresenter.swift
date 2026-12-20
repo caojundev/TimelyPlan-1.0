@@ -106,5 +106,14 @@ class GoalPresenter {
         
         navController.show()
     }
+
+    // MARK: - 复盘
+
+    /// 显示复盘编辑
+    static func showGoalReviewEdit() {
+        let vc = GoalReviewEditViewController()
+        vc.showAsNavigationRoot()
+    }
+
     
 }

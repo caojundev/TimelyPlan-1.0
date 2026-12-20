@@ -7,28 +7,204 @@
 
 import Foundation
 
-struct GoalReview: Codable {
-    
+struct GoalReviewKey {
+    static let goalPlan = "goalPlan"
+    static let goalPlanIdentifier = "goalPlan.identifier"
+    static let identifier = "identifier"
+    static let creationDate = "creationDate"
+    static let focusDuration = "focusDuration"
+    static let diagnosis = "diagnosis"
+    static let state = "state"
+    static let summary = "summary"
+    static let snapshotsJSON = "snapshotsJSON"
+}
+
+/// 目标复盘
+class GoalReview: NSObject {
+
     /// 诊断
-    enum Diagnosis: String, Codable {
+    enum Diagnosis: Int, Codable, TPMenuRepresentable {
         case smooth  // 顺利
         case average // 一般
         case blocked // 受阻
+
+        static func titles() -> [String] {
+            return ["Smooth",
+                    "Average",
+                    "Blocked"]
+        }
     }
 
     /// 快照
-    struct Snapshot: Codable {
-        let taskID: UUID   // 任务 id
+    struct Snapshot: Codable, Equatable {
+        let taskID: String // 任务 id
         let title: String  // 拷贝标题，改名不影响历史
         let amount: Int    // 有符号完成量
     }
-    
+
+    /// 复盘唯一标识
     let identifier: String
-    var occurredDate: Date      // 记录时刻
-    var focusDuration: Duration // 专注时长（秒）
-    var diagnosis: Diagnosis    // 诊断
-    var state: Int              // 状态从 1 到 5
-    var summary: String?        // 总结
-    var snapshots: [Snapshot]?  // 快照数组
-    var creationDate: Date?     // 创建日期
+
+    /// 记录时刻（创建日期）
+    var creationDate: Date?
+
+    /// 专注时长（秒）
+    var focusDuration: Duration
+
+    /// 诊断
+    var diagnosis: Diagnosis
+
+    /// 状态（1～5）
+    var state: Int
+
+    /// 总结
+    var summary: String?
+
+    /// 所属目标计划
+    var goalPlan: GoalPlanFeature?
+
+    /// 快照 JSON 字符串
+    private let snapshotsJSON: String?
+
+    /// 快照数组（懒加载，从 JSON 反序列化）
+    private(set) lazy var snapshots: [Snapshot]? = {
+        guard let json = snapshotsJSON else {
+            return nil
+        }
+
+        return [Snapshot].model(with: json)
+    }()
+
+    init(identifier: String = UUID().uuidString,
+         creationDate: Date? = nil,
+         focusDuration: Duration = 0,
+         diagnosis: Diagnosis = .average,
+         state: Int = 3,
+         summary: String? = nil,
+         snapshotsJSON: String? = nil,
+         goalPlan: GoalPlanFeature? = nil) {
+        self.identifier = identifier
+        self.creationDate = creationDate
+        self.focusDuration = focusDuration
+        self.diagnosis = diagnosis
+        self.state = state
+        self.summary = summary
+        self.snapshotsJSON = snapshotsJSON
+        self.goalPlan = goalPlan
+        super.init()
+    }
+
+    /// 根据 CoreData 目标复盘创建模型
+    convenience init(content: CDGoalReview) {
+        self.init(identifier: content.identifier ?? UUID().uuidString,
+                  creationDate: content.creationDate,
+                  focusDuration: Int(content.focusDuration),
+                  diagnosis: Diagnosis(rawValue: Int(content.diagnosis)) ?? .average,
+                  state: Int(content.state),
+                  summary: content.summary,
+                  snapshotsJSON: content.snapshotsJSON,
+                  goalPlan: content.goalPlan?.feature)
+    }
+
+    // MARK: - 等同性判断
+    override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(identifier)
+        hasher.combine(state)
+        return hasher.finalize()
+    }
+
+    override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? GoalReview else { return false }
+        if self === other { return true }
+        return editingReview == other.editingReview
+            && creationDate == other.creationDate
+    }
+
+    // MARK: - IGListDiffable
+    override func diffIdentifier() -> NSObjectProtocol {
+        return identifier as NSString
+    }
+
+    override func isEqual(toDiffableObject object: ListDiffable?) -> Bool {
+        guard let other = object as? GoalReview else { return false }
+        if self === other { return true }
+        return identifier == other.identifier
+            && editingReview == other.editingReview
+    }
+}
+
+/// 目标复盘编辑模型
+struct GoalEditingReview: Equatable {
+    
+    /// 诊断
+    var diagnosis: GoalReview.Diagnosis = .average
+
+    /// 专注时长（秒）
+    var focusDuration: Duration = 0
+
+    /// 状态（1～5）
+    var state: Int = 3
+
+    /// 总结
+    var summary: String?
+
+    /// 快照数组
+    var snapshots: [GoalReview.Snapshot]?
+
+    /// 所属目标计划
+    var goalPlan: GoalPlanFeature?
+
+    init(diagnosis: GoalReview.Diagnosis = .average,
+         focusDuration: Duration = 0,
+         state: Int = 3,
+         summary: String? = nil,
+         snapshots: [GoalReview.Snapshot]? = nil,
+         goalPlan: GoalPlanFeature? = nil) {
+        self.diagnosis = diagnosis
+        self.focusDuration = focusDuration
+        self.state = state
+        self.summary = summary
+        self.snapshots = snapshots
+        self.goalPlan = goalPlan
+    }
+
+    static func == (lhs: GoalEditingReview, rhs: GoalEditingReview) -> Bool {
+        return lhs.diagnosis == rhs.diagnosis
+            && lhs.focusDuration == rhs.focusDuration
+            && lhs.state == rhs.state
+            && lhs.summary == rhs.summary
+            && lhs.snapshots == rhs.snapshots
+            && lhs.goalPlan == rhs.goalPlan
+    }
+}
+
+// MARK: - 编辑复盘
+extension GoalReview {
+
+    /// 编辑目标复盘
+    var editingReview: GoalEditingReview {
+        var review = GoalEditingReview()
+        review.diagnosis = diagnosis
+        review.focusDuration = focusDuration
+        review.state = state
+        review.summary = summary
+        review.snapshots = snapshots
+        review.goalPlan = goalPlan
+        return review
+    }
+
+    /// 判断编辑内容是否与当前复盘相同
+    func isSameReview(as editingReview: GoalEditingReview) -> Bool {
+        let current = self.editingReview
+        return current == editingReview
+    }
+}
+
+extension Array where Element == GoalReview {
+
+    /// 所有标识
+    var identifiers: [String] {
+        return self.map { $0.identifier }
+    }
 }
