@@ -15,7 +15,7 @@ enum GoalTaskActionType: Int, TPMenuRepresentable {
     case note    /// 备注
     
     static func titles() -> [String] {
-        return ["Summary", "Steps", "Records", "Note"]
+        return ["Overview", "Steps", "Records", "Note"]
     }
 }
 

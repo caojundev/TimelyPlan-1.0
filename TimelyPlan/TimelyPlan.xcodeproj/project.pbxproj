@@ -2791,6 +2791,9 @@
 		E5D955FF3060143E00D5CAB0 /* CountdownReminderEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D955FE3060143E00D5CAB0 /* CountdownReminderEditViewController.swift */; };
 		E5D9560130601AFE00D5CAB0 /* CountdownMilestoneEditSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9560030601AFE00D5CAB0 /* CountdownMilestoneEditSectionController.swift */; };
 		E5D9560330601C8300D5CAB0 /* CountdownMilestonePickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9560230601C8300D5CAB0 /* CountdownMilestonePickerViewController.swift */; };
+		E5D9A00230D9000100133FDE /* GoalReviewStateIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9A00130D9000100133FDE /* GoalReviewStateIndicatorView.swift */; };
+		E5D9A00430D9000100133FDE /* GoalReviewStatePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9A00330D9000100133FDE /* GoalReviewStatePickerView.swift */; };
+		E5D9A00630D9000100133FDE /* GoalReviewStatePickerTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9A00530D9000100133FDE /* GoalReviewStatePickerTableCell.swift */; };
 		E5D9D59230769BC000479B2E /* calnedar_panelStyle_4_4_vertical@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D9D59030769BBF00479B2E /* calnedar_panelStyle_4_4_vertical@3x.png */; };
 		E5D9D59330769BC000479B2E /* calnedar_panelStyle_4_4_vertical@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D9D59130769BC000479B2E /* calnedar_panelStyle_4_4_vertical@2x.png */; };
 		E5D9D59830769E9A00479B2E /* calnedar_panelStyle_1_6@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D9D59430769E9700479B2E /* calnedar_panelStyle_1_6@3x.png */; };
@@ -2834,6 +2837,9 @@
 		E5DE23E5306A6D6F000BBE3F /* GoalStatsWeeklyViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DE23E4306A6D6F000BBE3F /* GoalStatsWeeklyViewController.swift */; };
 		E5DE23E7306A6D7E000BBE3F /* GoalStatsContentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DE23E6306A6D7E000BBE3F /* GoalStatsContentViewController.swift */; };
 		E5DE23E9306A6E16000BBE3F /* GoalStatsDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DE23E8306A6E16000BBE3F /* GoalStatsDataItem.swift */; };
+		E5E21C3F30D953380044C46C /* GoalReviewSnapshotSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E21C3E30D953380044C46C /* GoalReviewSnapshotSectionController.swift */; };
+		E5E21C4130D953570044C46C /* GoalReviewSnapshotView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E21C4030D953570044C46C /* GoalReviewSnapshotView.swift */; };
+		E5E21C4330D953BA0044C46C /* GoalReviewSnapshotTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E21C4230D953BA0044C46C /* GoalReviewSnapshotTableCell.swift */; };
 		E5E276EF2D3DF0B4004EC522 /* todo_list_inbox_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E276E92D3DF0B3004EC522 /* todo_list_inbox_24@3x.png */; };
 		E5E276F12D3DF0B4004EC522 /* todo_list_inbox_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E276EB2D3DF0B3004EC522 /* todo_list_inbox_24@2x.png */; };
 		E5E276F62D3DF2F3004EC522 /* todo_list_add_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5E276F42D3DF2F3004EC522 /* todo_list_add_24@3x.png */; };
@@ -6060,6 +6066,9 @@
 		E5D955FE3060143E00D5CAB0 /* CountdownReminderEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownReminderEditViewController.swift; sourceTree = "<group>"; };
 		E5D9560030601AFE00D5CAB0 /* CountdownMilestoneEditSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownMilestoneEditSectionController.swift; sourceTree = "<group>"; };
 		E5D9560230601C8300D5CAB0 /* CountdownMilestonePickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownMilestonePickerViewController.swift; sourceTree = "<group>"; };
+		E5D9A00130D9000100133FDE /* GoalReviewStateIndicatorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalReviewStateIndicatorView.swift; sourceTree = "<group>"; };
+		E5D9A00330D9000100133FDE /* GoalReviewStatePickerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalReviewStatePickerView.swift; sourceTree = "<group>"; };
+		E5D9A00530D9000100133FDE /* GoalReviewStatePickerTableCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalReviewStatePickerTableCell.swift; sourceTree = "<group>"; };
 		E5D9D59030769BBF00479B2E /* calnedar_panelStyle_4_4_vertical@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calnedar_panelStyle_4_4_vertical@3x.png"; sourceTree = "<group>"; };
 		E5D9D59130769BC000479B2E /* calnedar_panelStyle_4_4_vertical@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calnedar_panelStyle_4_4_vertical@2x.png"; sourceTree = "<group>"; };
 		E5D9D59430769E9700479B2E /* calnedar_panelStyle_1_6@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calnedar_panelStyle_1_6@3x.png"; sourceTree = "<group>"; };
@@ -6103,6 +6112,9 @@
 		E5DE23E4306A6D6F000BBE3F /* GoalStatsWeeklyViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStatsWeeklyViewController.swift; sourceTree = "<group>"; };
 		E5DE23E6306A6D7E000BBE3F /* GoalStatsContentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStatsContentViewController.swift; sourceTree = "<group>"; };
 		E5DE23E8306A6E16000BBE3F /* GoalStatsDataItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStatsDataItem.swift; sourceTree = "<group>"; };
+		E5E21C3E30D953380044C46C /* GoalReviewSnapshotSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewSnapshotSectionController.swift; sourceTree = "<group>"; };
+		E5E21C4030D953570044C46C /* GoalReviewSnapshotView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewSnapshotView.swift; sourceTree = "<group>"; };
+		E5E21C4230D953BA0044C46C /* GoalReviewSnapshotTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewSnapshotTableCell.swift; sourceTree = "<group>"; };
 		E5E276E92D3DF0B3004EC522 /* todo_list_inbox_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_inbox_24@3x.png"; sourceTree = "<group>"; };
 		E5E276EB2D3DF0B3004EC522 /* todo_list_inbox_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_inbox_24@2x.png"; sourceTree = "<group>"; };
 		E5E276F42D3DF2F3004EC522 /* todo_list_add_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_add_24@3x.png"; sourceTree = "<group>"; };
@@ -12834,6 +12846,8 @@
 			isa = PBXGroup;
 			children = (
 				E5B6AB8430D573D7006CAD89 /* GoalReviewEditViewController.swift */,
+				E5E21C3D30D952E30044C46C /* Snapshot */,
+				E5D9847530D8FBE400133FDE /* State */,
 			);
 			path = Edit;
 			sourceTree = "<group>";
@@ -16712,6 +16726,16 @@
 			path = Reminder;
 			sourceTree = "<group>";
 		};
+		E5D9847530D8FBE400133FDE /* State */ = {
+			isa = PBXGroup;
+			children = (
+				E5D9A00130D9000100133FDE /* GoalReviewStateIndicatorView.swift */,
+				E5D9A00330D9000100133FDE /* GoalReviewStatePickerView.swift */,
+				E5D9A00530D9000100133FDE /* GoalReviewStatePickerTableCell.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
 		E5DA03A62FA1955C00A58ACC /* ViewModel */ = {
 			isa = PBXGroup;
 			children = (
@@ -16804,6 +16828,16 @@
 				E5DE23DC306A6B3D000BBE3F /* FocusDurationLevel.swift */,
 			);
 			path = Calendar;
+			sourceTree = "<group>";
+		};
+		E5E21C3D30D952E30044C46C /* Snapshot */ = {
+			isa = PBXGroup;
+			children = (
+				E5E21C3E30D953380044C46C /* GoalReviewSnapshotSectionController.swift */,
+				E5E21C4230D953BA0044C46C /* GoalReviewSnapshotTableCell.swift */,
+				E5E21C4030D953570044C46C /* GoalReviewSnapshotView.swift */,
+			);
+			path = Snapshot;
 			sourceTree = "<group>";
 		};
 		E5E277102D3E099C004EC522 /* option */ = {
@@ -19453,6 +19487,7 @@
 				E5BB9E982D3BF0C80089667A /* ChartAxisLabelsView.swift in Sources */,
 				E5CFD2632F585DAF00A898CB /* HabitHomeWeekDayCell.swift in Sources */,
 				E541DC5F30591F73008BFAE0 /* TPLunarDatePickerTableCellItem.swift in Sources */,
+				E5E21C4330D953BA0044C46C /* GoalReviewSnapshotTableCell.swift in Sources */,
 				E59243E72F5077BB00CA2393 /* TPFlipBackTodayView.swift in Sources */,
 				E5DA03B52FA35D8000A58ACC /* HabitPeriodItemViewModel.swift in Sources */,
 				E5BB9EF82D3BF0C80089667A /* TPSlideInteractiveTransition.swift in Sources */,
@@ -19676,6 +19711,7 @@
 				E5FF4EC02FE9360300282416 /* LocalNotificationPreviewViewController.swift in Sources */,
 				E500E3A32FC7CD0400252011 /* TodoStatsDelayedTagDistribution.swift in Sources */,
 				E536329E2FAB84150095DFEC /* TodoDateInfoEditor.swift in Sources */,
+				E5E21C3F30D953380044C46C /* GoalReviewSnapshotSectionController.swift in Sources */,
 				E54A06A9303D2AD0001FF4A1 /* GanttTimelineConfig.swift in Sources */,
 				E5A625D23089B3CE003EB8BC /* WSDashboardManageViewController.swift in Sources */,
 				E5320C492FCC667A001DFE98 /* CalendarEventListHeaderView.swift in Sources */,
@@ -20999,6 +21035,7 @@
 				E5F0C102308E4F0000A0000A /* WSFocusSmallSystemTimerContentView.swift in Sources */,
 				E5F0C102308E4F0000A0000C /* WSIconInfoView.swift in Sources */,
 				E5F0C102308E4F0000A0000D /* WSFocusSystemTimerRowView.swift in Sources */,
+				E5E21C4130D953570044C46C /* GoalReviewSnapshotView.swift in Sources */,
 				E5F0C102308E4F0000A0000E /* WSFocusSystemTimerContentInteractor.swift in Sources */,
 				E5F0C102308E4F0000A0000F /* WSColumnIconInfoView.swift in Sources */,
 				E5F10002309000000000F001 /* WSRowListView.swift in Sources */,
@@ -21407,6 +21444,9 @@
 				E50D60642F7A186F00D5E0A4 /* TodoListNameEmojiEditCell.swift in Sources */,
 				E5F9E3BE301DD1D500EDC2A5 /* MyDayEventScheduleEditor.swift in Sources */,
 				E5BB9F072D3BF0C90089667A /* TPCollectionDragReorder.swift in Sources */,
+				E5D9A00230D9000100133FDE /* GoalReviewStateIndicatorView.swift in Sources */,
+				E5D9A00430D9000100133FDE /* GoalReviewStatePickerView.swift in Sources */,
+				E5D9A00630D9000100133FDE /* GoalReviewStatePickerTableCell.swift in Sources */,
 				E54C7C872F5C53E000263B82 /* TPRequestManager.swift in Sources */,
 				E50D60552F7A13F100D5E0A4 /* AlarmAbsoluteOffsetPickerView.swift in Sources */,
 				E50D60352F7A12B500D5E0A4 /* RepeatMonthOfYearSectionController.swift in Sources */,

@@ -298,12 +298,21 @@
 
 "New Goal Review" = "新建复盘";
 "Edit Goal Review" = "编辑复盘";
-"Review Summary" = "总结";
-"Review Diagnosis" = "诊断";
+"Summary" = "总结";
+"Diagnosis" = "诊断";
+"State" = "状态";
+"Snapshots" = "快照";
+"%ld more snapshots" = "剩余%ld个快照";
 
 "Smooth" = "顺利";
 "Average" = "一般";
 "Blocked" = "受阻";
+
+"Low" = "低谷";
+"Below Average" = "偏低";
+"Steady" = "平稳";
+"Good" = "良好";
+"High" = "高昂";
 
 "Delete Goal Plan" = "删除目标计划";
 "Delete Goal Task" = "删除目标任务";
@@ -926,7 +935,6 @@
 "Focus Rate" = "专注率";
 "Pause Count" = "暂停次数";
 "Pause Duration" = "暂停时长";
-"Summary" = "概览";
 "Detail" = "详情";
 "Start from %@" = "开始于%@";
 "Ended at %@" = "结束于%@";

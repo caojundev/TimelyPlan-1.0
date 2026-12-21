@@ -18,6 +18,8 @@ class TPDefaultInfoTableHeaderFooterItem: TPBaseTableHeaderFooterItem {
     
     var subtitleConfig: TPLabelConfig = .subtitleConfig
 
+    var valueConfig: TPTextAccessoryConfig?
+    
     override init() {
         super.init()
         self.registerClass = TPDefaultInfoTableHeaderFooterView.self
@@ -37,6 +39,7 @@ class TPDefaultInfoTableHeaderFooterView: TPBaseTableHeaderFooterView {
             subtitle = headerFooterItem.subtitle
             titleConfig = headerFooterItem.titleConfig
             subtitleConfig = headerFooterItem.subtitleConfig
+            valueConfig = headerFooterItem.valueConfig
         }
     }
     
@@ -80,9 +83,19 @@ class TPDefaultInfoTableHeaderFooterView: TPBaseTableHeaderFooterView {
         }
     }
     
+    var valueConfig: TPTextAccessoryConfig? {
+        get {
+            return infoView.valueConfig
+        }
+        
+        set {
+            infoView.valueConfig = newValue
+        }
+    }
+    
     /// 信息视图
-    lazy var infoView: TPInfoView = {
-        let view = TPInfoView()
+    lazy var infoView: TPInfoTextValueView = {
+        let view = TPInfoTextValueView()
         view.subtitleTopMargin = 5.0
         view.titleConfig.numberOfLines = 1
         view.subtitleConfig.numberOfLines = 1

@@ -48,7 +48,6 @@ extension MyDayTimelineBaseViewDelegate {
 }
 
 // MARK: - MyDayTimelineBaseView
-
 class MyDayTimelineBaseView: UIView,
                              TPCollectionViewAdapterDataSource,
                              TPCollectionViewAdapterDelegate,

@@ -37,7 +37,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 复盘总结区块控制器（显示及编辑 summary）
     lazy var summarySectionController: TPNoteTableSectionController = { [weak self] in
         let sectionController = TPNoteTableSectionController()
-        sectionController.headerItem.title = resGetString("Review Summary")
+        sectionController.headerItem.title = resGetString("Summary")
         sectionController.headerItem.padding = Config.sectionHeaderPadding
         sectionController.noteCellItem.font = .boldSystemFont(ofSize: 14.0)
         sectionController.noteCellItem.updater = {
@@ -101,14 +101,55 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
       /// 诊断区块控制器
     private lazy var diagnosisSectionController: TPTableItemSectionController = {
         let sectionController = TPTableItemSectionController()
-        sectionController.headerItem.title = resGetString("Review Diagnosis")
+        sectionController.headerItem.title = resGetString("Diagnosis")
         sectionController.headerItem.height = Config.sectionTitleHeaderHeight
         sectionController.headerItem.padding = Config.sectionHeaderPadding
         sectionController.footerItem.height = 0.0
         sectionController.cellItems = [diagnosisCellItem]
         return sectionController
     }()
-    
+
+    // MARK: - 状态
+
+    /// 状态条目
+    private lazy var stateCellItem: GoalReviewStatePickerTableCellItem = { [weak self] in
+        let cellItem = GoalReviewStatePickerTableCellItem()
+        cellItem.value = self?.editingReview.state ?? 3
+        cellItem.updater = { [weak self] in
+            guard let self = self else { return }
+            self.stateCellItem.value = self.editingReview.state
+        }
+
+        cellItem.valueDidChange = { [weak self] state in
+            guard let self = self else { return }
+            self.editingReview.state = state
+            self.updateStateHeader()
+            self.adapter.updateHeaderFooterView(forSectionObject: self.stateSectionController)
+        }
+
+        return cellItem
+    }()
+
+    /// 状态区块控制器
+    private lazy var stateSectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.title = resGetString("State")
+        sectionController.headerItem.height = Config.sectionTitleHeaderHeight
+        sectionController.headerItem.padding = Config.sectionHeaderPadding
+        sectionController.footerItem.height = 0.0
+        sectionController.cellItems = [stateCellItem]
+        return sectionController
+    }()
+
+    // MARK: - 快照
+
+    /// 快照区块控制器
+    private lazy var snapshotSectionController: GoalReviewSnapshotSectionController = { [weak self] in
+        let sectionController = GoalReviewSnapshotSectionController()
+        sectionController.snapshots = self?.editingReview.snapshots ?? []
+        return sectionController
+    }()
+
     // MARK: - Initialization
 
     init(review: GoalEditingReview? = nil) {
@@ -116,7 +157,15 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
             self.editingReview = review
             self.editType = .modify
         } else {
-            self.editingReview = GoalEditingReview()
+            var editingReview = GoalEditingReview()
+            editingReview.snapshots = [
+                GoalReview.Snapshot(colorHex: "456FEF", title: "阅读 30 分钟", amount: 30),
+                GoalReview.Snapshot(colorHex: "34D399", title: "跑步 5 公里", amount: 5),
+                GoalReview.Snapshot(colorHex: "F87171", title: "熬夜", amount: -1),
+                GoalReview.Snapshot(colorHex: "FBBF24", title: "背单词 50 个", amount: 50),
+                GoalReview.Snapshot(colorHex: "8B5CF6", title: "喝水 2 升", amount: 2000)
+            ]
+            self.editingReview = editingReview
         }
 
         super.init(style: .insetGrouped)
@@ -136,9 +185,12 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
         tableView.keyboardDismissMode = .onDrag
         updateTitle()
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
-        sectionControllers = [summarySectionController,
+        sectionControllers = [snapshotSectionController,
                               focusDurationSectionController,
-                              diagnosisSectionController]
+                              diagnosisSectionController,
+                              stateSectionController,
+                              summarySectionController]
+        updateStateHeader()
         reloadData()
     }
 
@@ -164,6 +216,19 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
         UIResponder.resignCurrentFirstResponder()
         didEndEditing?(editingReview)
         dismiss(animated: true, completion: nil)
+    }
+
+    // MARK: - 状态刷新
+
+    /// 更新状态区块标题文本
+    private func updateStateHeader() {
+        stateSectionController.headerItem.valueConfig = .valueText(stateText(for: editingReview.state))
+    }
+
+    /// 状态对应的文本信息
+    private func stateText(for state: Int) -> String {
+        let level = min(max(state, 1), GoalReviewStateLevel.names.count)
+        return resGetString(GoalReviewStateLevel.names[level - 1])
     }
 
     // MARK: - 专注时长刷新

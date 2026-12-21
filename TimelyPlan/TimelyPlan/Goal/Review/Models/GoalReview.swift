@@ -36,10 +36,10 @@ class GoalReview: NSObject {
     }
 
     /// 快照
-    struct Snapshot: Codable, Equatable {
-        let taskID: String // 任务 id
-        let title: String  // 拷贝标题，改名不影响历史
-        let amount: Int    // 有符号完成量
+    struct Snapshot: Codable, Equatable, TPHexColorConvertible {
+        var colorHex: String? // 十六进制颜色字符串
+        let title: String     // 标题
+        let amount: Int64     // 有符号完成量
     }
 
     /// 复盘唯一标识
