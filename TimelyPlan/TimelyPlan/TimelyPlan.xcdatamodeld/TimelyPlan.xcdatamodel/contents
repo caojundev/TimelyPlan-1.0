@@ -91,6 +91,7 @@
         <attribute name="diagnosis" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="focusDuration" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="reviewDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="snapshotsJSON" optional="YES" attributeType="String"/>
         <attribute name="state" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
         <attribute name="summary" optional="YES" attributeType="String"/>
@@ -254,7 +255,7 @@
         <element name="CDFocusTimer" positionX="18" positionY="180" width="128" height="239"/>
         <element name="CDGoalPlan" positionX="45" positionY="261" width="128" height="224"/>
         <element name="CDGoalRecord" positionX="54" positionY="270" width="128" height="104"/>
-        <element name="CDGoalReview" positionX="45" positionY="261" width="128" height="149"/>
+        <element name="CDGoalReview" positionX="45" positionY="261" width="128" height="164"/>
         <element name="CDGoalTask" positionX="45" positionY="261" width="128" height="479"/>
         <element name="CDHabitRecord" positionX="18" positionY="180" width="128" height="164"/>
         <element name="CDHabitSample" positionX="27" positionY="189" width="128" height="74"/>

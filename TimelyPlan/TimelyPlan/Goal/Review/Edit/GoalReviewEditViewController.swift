@@ -17,6 +17,8 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
                                                        left: 0.0,
                                                        bottom: 0.0,
                                                        right: 16.0)
+        /// 日期区块顶部间距
+        static let dateHeaderHeight: CGFloat = 10.0
         /// 专注时长区块顶部间距
         static let focusDurationHeaderHeight: CGFloat = 10.0
         /// 区块标题高度
@@ -31,6 +33,35 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
 
     /// 当前编辑的复盘
     var editingReview: GoalEditingReview
+
+    // MARK: - 日期
+
+    /// 日期条目
+    private lazy var dateCellItem: TPImageInfoTextValueTableCellItem = { [weak self] in
+        let cellItem = TPImageInfoTextValueTableCellItem()
+        cellItem.selectionStyle = .none
+        cellItem.imageName = "calendar_24"
+        cellItem.title = self?.reviewDateTitle ?? ""
+        cellItem.isDisabled = true
+        cellItem.updater = { [weak self] in
+            self?.dateCellItem.title = self?.reviewDateTitle ?? ""
+        }
+        return cellItem
+    }()
+
+    /// 日期区块控制器
+    private lazy var dateSectionController: TPTableItemSectionController = {
+        let sectionController = TPTableItemSectionController()
+        sectionController.headerItem.height = Config.dateHeaderHeight
+        sectionController.footerItem.height = 0.0
+        sectionController.cellItems = [dateCellItem]
+        return sectionController
+    }()
+
+    /// 复盘日期标题
+    private var reviewDateTitle: String {
+        return (editingReview.reviewDate ?? editingReview.creationDate)?.monthDayWeekdaySymbolString ?? ""
+    }
 
     // MARK: - 总结
 
@@ -56,10 +87,10 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 专注时长条目
     private lazy var focusDurationCellItem: TPImageInfoTextValueTableCellItem = {
         let cellItem = TPImageInfoTextValueTableCellItem()
+        cellItem.selectionStyle = .none
         cellItem.imageName = "schedule_time_24"
         cellItem.title = resGetString("Total Duration")
         cellItem.valueConfig = self.makeDurationValueConfig(self.editingReview.focusDuration)
-        cellItem.isDisabled = true
         cellItem.updater = { [weak self] in
             self?.updateFocusDurationCellItem()
         }
@@ -158,6 +189,8 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
             self.editType = .modify
         } else {
             var editingReview = GoalEditingReview()
+            editingReview.creationDate = .now
+            editingReview.reviewDate = .now
             editingReview.snapshots = [
                 GoalReview.Snapshot(colorHex: "456FEF", title: "阅读 30 分钟", amount: 30),
                 GoalReview.Snapshot(colorHex: "34D399", title: "跑步 5 公里", amount: 5),
@@ -185,7 +218,8 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
         tableView.keyboardDismissMode = .onDrag
         updateTitle()
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
-        sectionControllers = [snapshotSectionController,
+        sectionControllers = [dateSectionController,
+                              snapshotSectionController,
                               focusDurationSectionController,
                               diagnosisSectionController,
                               stateSectionController,

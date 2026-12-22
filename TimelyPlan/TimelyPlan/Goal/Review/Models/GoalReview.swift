@@ -12,6 +12,7 @@ struct GoalReviewKey {
     static let goalPlanIdentifier = "goalPlan.identifier"
     static let identifier = "identifier"
     static let creationDate = "creationDate"
+    static let reviewDate = "reviewDate"
     static let focusDuration = "focusDuration"
     static let diagnosis = "diagnosis"
     static let state = "state"
@@ -45,8 +46,11 @@ class GoalReview: NSObject {
     /// 复盘唯一标识
     let identifier: String
 
-    /// 记录时刻（创建日期）
+    /// 创建日期
     var creationDate: Date?
+
+    /// 复盘日期
+    var reviewDate: Date?
 
     /// 专注时长（秒）
     var focusDuration: Duration
@@ -77,6 +81,7 @@ class GoalReview: NSObject {
 
     init(identifier: String = UUID().uuidString,
          creationDate: Date? = nil,
+         reviewDate: Date? = nil,
          focusDuration: Duration = 0,
          diagnosis: Diagnosis = .average,
          state: Int = 3,
@@ -85,6 +90,7 @@ class GoalReview: NSObject {
          goalPlan: GoalPlanFeature? = nil) {
         self.identifier = identifier
         self.creationDate = creationDate
+        self.reviewDate = reviewDate
         self.focusDuration = focusDuration
         self.diagnosis = diagnosis
         self.state = state
@@ -98,6 +104,7 @@ class GoalReview: NSObject {
     convenience init(content: CDGoalReview) {
         self.init(identifier: content.identifier ?? UUID().uuidString,
                   creationDate: content.creationDate,
+                  reviewDate: content.reviewDate,
                   focusDuration: Int(content.focusDuration),
                   diagnosis: Diagnosis(rawValue: Int(content.diagnosis)) ?? .average,
                   state: Int(content.state),
@@ -136,7 +143,13 @@ class GoalReview: NSObject {
 
 /// 目标复盘编辑模型
 struct GoalEditingReview: Equatable {
-    
+
+    /// 创建日期
+    var creationDate: Date?
+
+    /// 复盘日期
+    var reviewDate: Date?
+
     /// 诊断
     var diagnosis: GoalReview.Diagnosis = .average
 
@@ -155,12 +168,16 @@ struct GoalEditingReview: Equatable {
     /// 所属目标计划
     var goalPlan: GoalPlanFeature?
 
-    init(diagnosis: GoalReview.Diagnosis = .average,
+    init(creationDate: Date? = nil,
+         reviewDate: Date? = nil,
+         diagnosis: GoalReview.Diagnosis = .average,
          focusDuration: Duration = 0,
          state: Int = 3,
          summary: String? = nil,
          snapshots: [GoalReview.Snapshot]? = nil,
          goalPlan: GoalPlanFeature? = nil) {
+        self.creationDate = creationDate
+        self.reviewDate = reviewDate
         self.diagnosis = diagnosis
         self.focusDuration = focusDuration
         self.state = state
@@ -170,7 +187,9 @@ struct GoalEditingReview: Equatable {
     }
 
     static func == (lhs: GoalEditingReview, rhs: GoalEditingReview) -> Bool {
-        return lhs.diagnosis == rhs.diagnosis
+        return lhs.creationDate == rhs.creationDate
+            && lhs.reviewDate == rhs.reviewDate
+            && lhs.diagnosis == rhs.diagnosis
             && lhs.focusDuration == rhs.focusDuration
             && lhs.state == rhs.state
             && lhs.summary == rhs.summary
@@ -185,6 +204,8 @@ extension GoalReview {
     /// 编辑目标复盘
     var editingReview: GoalEditingReview {
         var review = GoalEditingReview()
+        review.creationDate = creationDate
+        review.reviewDate = reviewDate
         review.diagnosis = diagnosis
         review.focusDuration = focusDuration
         review.state = state
