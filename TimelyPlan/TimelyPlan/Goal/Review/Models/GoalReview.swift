@@ -13,6 +13,7 @@ struct GoalReviewKey {
     static let identifier = "identifier"
     static let creationDate = "creationDate"
     static let reviewDate = "reviewDate"
+    static let reviewDay = "reviewDay"
     static let focusDuration = "focusDuration"
     static let diagnosis = "diagnosis"
     static let state = "state"
@@ -219,6 +220,56 @@ extension GoalReview {
     func isSameReview(as editingReview: GoalEditingReview) -> Bool {
         let current = self.editingReview
         return current == editingReview
+    }
+}
+
+/// 目标复盘改变
+enum GoalReviewChange: Equatable {
+
+    /// 内容（日期、诊断、状态、总结、快照、所属目标计划等整体更新）
+    case content(oldValue: GoalEditingReview, newValue: GoalEditingReview)
+}
+
+/// 目标复盘日分组
+class GoalReviewDayGroup: NSObject, GroupRepresentable {
+
+    /// 复盘日键
+    let day: DayIntegerKey
+
+    /// 当日复盘列表
+    var reviews: [GoalReview]
+    
+    init(day: DayIntegerKey, reviews: [GoalReview] = []) {
+        self.day = day
+        self.reviews = reviews
+        super.init()
+    }
+    
+    // MARK: - GroupRepresentable
+    var items: [ListDiffable]? {
+        return reviews
+    }
+    
+    // MARK: - 等同性判断
+    override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(day)
+        return hasher.finalize()
+    }
+    
+    override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? GoalReviewDayGroup else { return false }
+        if self === other { return true }
+        return day == other.day
+    }
+    
+    // MARK: - ListDiffable
+    override func diffIdentifier() -> NSObjectProtocol {
+        return String(day) as NSString
+    }
+    
+    override func isEqual(toDiffableObject object: ListDiffable?) -> Bool {
+        return isEqual(object)
     }
 }
 

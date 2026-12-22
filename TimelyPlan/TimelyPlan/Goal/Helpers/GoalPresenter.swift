@@ -110,10 +110,21 @@ class GoalPresenter {
     // MARK: - 复盘
 
     /// 显示复盘编辑
-    static func showGoalReviewEdit() {
-        let vc = GoalReviewEditViewController()
+    /// - Parameter goalPlan: 新复盘所属目标计划
+    static func showGoalReviewEdit(goalPlan: GoalPlanFeature) {
+        let vc = GoalReviewEditViewController(goalPlan: goalPlan)
+        vc.didEndEditing = { editingReview in
+            GoalRepository.createGoalReview(with: editingReview)
+        }
         vc.showAsNavigationRoot()
     }
 
-    
+    /// 编辑复盘
+    static func editGoalReview(_ goalReview: GoalReview) {
+        let vc = GoalReviewEditViewController(review: goalReview.editingReview)
+        vc.didEndEditing = { editingReview in
+            GoalRepository.updateGoalReview(goalReview, with: editingReview)
+        }
+        vc.showAsNavigationRoot()
+    }
 }

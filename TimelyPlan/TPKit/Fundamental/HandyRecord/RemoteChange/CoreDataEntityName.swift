@@ -17,6 +17,7 @@ enum EntityName: String, CaseIterable {
     case goalPlan = "CDGoalPlan"
     case goalTask = "CDGoalTask"
     case goalRecord = "CDGoalRecord"
+    case goalReview = "CDGoalReview"
     
     case focusSession = "CDFocusSession"
     case focusTimer = "CDFocusTimer"
@@ -41,7 +42,7 @@ extension EntityName {
         var entities: Set<EntityName> {
             switch self {
             case .focus:  return [.focusSession, .focusTimer]
-            case .goal:   return [.goalPlan, .goalTask, .goalRecord]
+            case .goal:   return [.goalPlan, .goalTask, .goalRecord, .goalReview]
             case .habit:  return [.habitRecord, .habitSample, .habitTask]
             case .todo:   return [.todoFilter, .todoList, .todoSection, .todoTag, .todoTask]
             case .storage: return [.keyValueStore]

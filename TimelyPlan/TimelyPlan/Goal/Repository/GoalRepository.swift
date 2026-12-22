@@ -11,14 +11,16 @@ struct GoalUpdaterOption: OptionSet {
     
     let rawValue: Int
     
-    static let plan = GoalUpdaterOption(rawValue: 1 << 1)
+    static let plan = GoalUpdaterOption(rawValue: 1 << 0)
     
-    static let task = GoalUpdaterOption(rawValue: 2 << 1)
+    static let task = GoalUpdaterOption(rawValue: 1 << 1)
     
-    static let record = GoalUpdaterOption(rawValue: 3 << 1)
+    static let record = GoalUpdaterOption(rawValue: 1 << 2)
+    
+    static let review = GoalUpdaterOption(rawValue: 1 << 3)
     
     /// 所有
-    static let all: GoalUpdaterOption = [.plan, .task, .record]
+    static let all: GoalUpdaterOption = [.plan, .task, .record, .review]
 }
 
 class GoalRepository {
@@ -39,6 +41,9 @@ class GoalRepository {
         manager.planUpdater = planManager.updater
         return manager
     }()
+    
+    /// 目标复盘管理器
+    private static let reviewManager = GoalReviewManager()
     
     // MARK: - 注册远程数据变更
     private static var isRemoteChangeObserved = false
@@ -64,6 +69,11 @@ class GoalRepository {
                 let results = changeInfo.extractGoalRecord()
                 recordManager.updater.didChangeRemoteGoalRecord(with: results)
             }
+            
+            if entityNames.contains(.goalReview) {
+                let results = changeInfo.extractGoalReview()
+                reviewManager.updater.didChangeRemoteGoalReview(with: results)
+            }
         }
     }
     
@@ -82,6 +92,10 @@ class GoalRepository {
         if option.contains(.record) {
             recordManager.updater.addDelegate(updater)
         }
+        
+        if option.contains(.review) {
+            reviewManager.updater.addDelegate(updater)
+        }
     }
     
     /// 移除更新器代理对象
@@ -89,6 +103,7 @@ class GoalRepository {
         planManager.updater.removeDelegate(updater)
         taskManager.updater.removeDelegate(updater)
         recordManager.updater.removeDelegate(updater)
+        reviewManager.updater.removeDelegate(updater)
     }
     
     // MARK: - 获取
@@ -415,5 +430,63 @@ extension GoalRepository {
                                           amount: amount,
                                           note: note,
                                           for: goalTask)
+    }
+}
+
+// MARK: - 目标复盘
+extension GoalRepository {
+    
+    // MARK: - 获取
+    
+    /// 异步获取目标复盘
+    /// - Parameters:
+    ///   - goalPlan: 所属目标计划，nil 表示不限制
+    ///   - fromDate: 复盘日期下界（含）
+    ///   - toDate: 复盘日期上界（含）
+    ///   - completion: 完成回调
+    static func fetchGoalReviews(for goalPlan: GoalPlan? = nil,
+                                 fromDate: Date? = nil,
+                                 toDate: Date? = nil,
+                                 completion: @escaping ([GoalReview]?) -> Void) {
+        reviewManager.fetchGoalReviews(for: goalPlan,
+                                       fromDate: fromDate,
+                                       toDate: toDate,
+                                       completion: completion)
+    }
+    
+    /// 异步获取按复盘日分组的目标复盘
+    /// - Parameters:
+    ///   - goalPlan: 所属目标计划，nil 表示不限制
+    ///   - fromDate: 复盘日期下界（含）
+    ///   - toDate: 复盘日期上界（含）
+    ///   - completion: 完成回调，按复盘日倒序分组
+    static func fetchGoalReviewDayGroups(for goalPlan: GoalPlan? = nil,
+                                         fromDate: Date? = nil,
+                                         toDate: Date? = nil,
+                                         completion: @escaping ([GoalReviewDayGroup]?) -> Void) {
+        reviewManager.fetchGoalReviewDayGroups(for: goalPlan,
+                                               fromDate: fromDate,
+                                               toDate: toDate,
+                                               completion: completion)
+    }
+    
+    // MARK: - 处理目标复盘
+    /// 创建目标复盘
+    @discardableResult
+    static func createGoalReview(with editingReview: GoalEditingReview) -> GoalReview? {
+        return reviewManager.createGoalReview(with: editingReview)
+    }
+    
+    /// 使用编辑模型整体更新目标复盘
+    @discardableResult
+    static func updateGoalReview(_ goalReview: GoalReview,
+                                 with editingReview: GoalEditingReview) -> GoalReview? {
+        return reviewManager.updateGoalReview(goalReview, with: editingReview)
+    }
+    
+    /// 删除目标复盘
+    @discardableResult
+    static func deleteGoalReview(_ goalReview: GoalReview) -> Bool {
+        return reviewManager.deleteGoalReview(goalReview)
     }
 }

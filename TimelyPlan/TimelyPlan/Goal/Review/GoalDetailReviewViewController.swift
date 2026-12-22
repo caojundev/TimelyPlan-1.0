@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-/// 目标详情「复盘」内容视图控制器（占位调试）
+/// 目标详情「复盘」内容视图控制器
 class GoalDetailReviewViewController: GoalDetailContentViewController {
 
     struct Config {
@@ -21,21 +21,45 @@ class GoalDetailReviewViewController: GoalDetailContentViewController {
     /// 添加视图
     private var addView: TPAddView?
 
+    /// 目标复盘列表视图
+    private lazy var listView: GoalReviewListView = {
+        let listView = GoalReviewListView(goalPlan: interactor.goalPlan)
+        listView.didSelectReview = { [weak self] review in
+            self?.handleSelectReview(review)
+        }
+        
+        return listView
+    }()
+
     // MARK: - Life Cycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        setupListView()
         setupAddView()
     }
 
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         layoutAddView()
+        layoutListView()
     }
 
     override var themeBackgroundColor: UIColor? {
-        /// 调试背景色，便于区分选项卡
-        return .systemOrange.withAlphaComponent(0.2)
+        return .systemGroupedBackground
+    }
+
+    // MARK: - 复盘列表
+
+    private func setupListView() {
+        view.addSubview(listView)
+    }
+
+    private func layoutListView() {
+        let layoutFrame = view.safeAreaFrame()
+        let insetBottom = layoutFrame.maxY - (addView?.top ?? layoutFrame.maxY)
+        listView.frame = view.bounds
+        listView.contentInset = UIEdgeInsets(bottom: max(insetBottom, 0.0))
     }
 
     // MARK: - 添加视图
@@ -64,6 +88,15 @@ class GoalDetailReviewViewController: GoalDetailContentViewController {
 
     /// 添加复盘
     private func handleAddReview() {
-        GoalPresenter.showGoalReviewEdit()
+        guard let goalPlan = interactor.goalPlan else {
+            return
+        }
+        
+        GoalPresenter.showGoalReviewEdit(goalPlan: goalPlan.feature)
+    }
+
+    /// 选择复盘
+    private func handleSelectReview(_ review: GoalReview) {
+        GoalPresenter.editGoalReview(review)
     }
 }

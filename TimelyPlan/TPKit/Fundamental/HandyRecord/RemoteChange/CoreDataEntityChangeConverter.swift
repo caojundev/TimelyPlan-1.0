@@ -110,6 +110,14 @@ struct GoalRecordConverter: CoreDataEntityConvertible {
     static func fromCoreData(_ object: CDGoalRecord) -> GoalRecord? { GoalRecord(content: object) }
 }
 
+// GoalReview
+struct GoalReviewConverter: CoreDataEntityConvertible {
+    typealias CoreDataType = CDGoalReview
+    typealias DomainType = GoalReview
+    static var entityName: String { EntityName.goalReview.rawValue }
+    static func fromCoreData(_ object: CDGoalReview) -> GoalReview? { GoalReview(content: object) }
+}
+
 // TodoFilter
 struct TodoFilterConverter: CoreDataEntityConvertible {
     typealias CoreDataType = CDTodoFilter
@@ -315,6 +323,11 @@ extension CoreDataRemoteChangeManager.ChangeInfo {
     func extractGoalRecord() -> EntityChangeResults<GoalRecord>? {
         guard let changes = changesByEntity[EntityName.goalRecord.rawValue] else { return nil }
         return EntityChangeConverter.shared.convert(changes: changes, converterType: GoalRecordConverter.self)
+    }
+    
+    func extractGoalReview() -> EntityChangeResults<GoalReview>? {
+        guard let changes = changesByEntity[EntityName.goalReview.rawValue] else { return nil }
+        return EntityChangeConverter.shared.convert(changes: changes, converterType: GoalReviewConverter.self)
     }
     
     func extractKeyValueStore() -> EntityChangeResults<KeyValueEntry>? {

@@ -32,7 +32,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     var editType: EditType = .create
 
     /// 当前编辑的复盘
-    var editingReview: GoalEditingReview
+    private(set) var editingReview: GoalEditingReview
 
     // MARK: - 日期
 
@@ -42,7 +42,6 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
         cellItem.selectionStyle = .none
         cellItem.imageName = "calendar_24"
         cellItem.title = self?.reviewDateTitle ?? ""
-        cellItem.isDisabled = true
         cellItem.updater = { [weak self] in
             self?.dateCellItem.title = self?.reviewDateTitle ?? ""
         }
@@ -183,24 +182,27 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
 
     // MARK: - Initialization
 
-    init(review: GoalEditingReview? = nil) {
-        if let review = review {
-            self.editingReview = review
-            self.editType = .modify
-        } else {
-            var editingReview = GoalEditingReview()
-            editingReview.creationDate = .now
-            editingReview.reviewDate = .now
-            editingReview.snapshots = [
-                GoalReview.Snapshot(colorHex: "456FEF", title: "阅读 30 分钟", amount: 30),
-                GoalReview.Snapshot(colorHex: "34D399", title: "跑步 5 公里", amount: 5),
-                GoalReview.Snapshot(colorHex: "F87171", title: "熬夜", amount: -1),
-                GoalReview.Snapshot(colorHex: "FBBF24", title: "背单词 50 个", amount: 50),
-                GoalReview.Snapshot(colorHex: "8B5CF6", title: "喝水 2 升", amount: 2000)
-            ]
-            self.editingReview = editingReview
-        }
+    /// 编辑已有复盘
+    init(review: GoalEditingReview) {
+        self.editingReview = review
+        self.editType = .modify
+        super.init(style: .insetGrouped)
+    }
 
+    /// 在指定目标计划下新建复盘
+    init(goalPlan: GoalPlanFeature) {
+        var editingReview = GoalEditingReview()
+        editingReview.creationDate = .now
+        editingReview.reviewDate = .now
+        editingReview.goalPlan = goalPlan
+        editingReview.snapshots = [
+            GoalReview.Snapshot(colorHex: "456FEF", title: "阅读 30 分钟", amount: 30),
+            GoalReview.Snapshot(colorHex: "34D399", title: "跑步 5 公里", amount: 5),
+            GoalReview.Snapshot(colorHex: "F87171", title: "熬夜", amount: -1),
+            GoalReview.Snapshot(colorHex: "FBBF24", title: "背单词 50 个", amount: 50),
+            GoalReview.Snapshot(colorHex: "8B5CF6", title: "喝水 2 升", amount: 2000)
+        ]
+        self.editingReview = editingReview
         super.init(style: .insetGrouped)
     }
 

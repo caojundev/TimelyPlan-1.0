@@ -1709,6 +1709,10 @@
 		E5B6AB8830D5786D006CAD89 /* GoalReviewListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B6AB8730D5786D006CAD89 /* GoalReviewListView.swift */; };
 		E5B6AB8A30D578F3006CAD89 /* GoalReviewListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B6AB8930D578F2006CAD89 /* GoalReviewListCell.swift */; };
 		E5B6B2812D6C9AB700DBBCB0 /* TPAutoScroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B6B2802D6C9AB700DBBCB0 /* TPAutoScroller.swift */; };
+		E5B7BC9C30DA567A000470A4 /* GoalReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B7BC9B30DA5679000470A4 /* GoalReviewManager.swift */; };
+		E5B7BC9E30DA56A2000470A4 /* CDGoalReview+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B7BC9D30DA56A2000470A4 /* CDGoalReview+Extensions.swift */; };
+		E5B7BCA030DA5AF0000470A4 /* GoalReviewProcessorUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B7BC9F30DA5AF0000470A4 /* GoalReviewProcessorUpdater.swift */; };
+		E5B7BCA230DA6705000470A4 /* GoalReviewViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B7BCA130DA6705000470A4 /* GoalReviewViewModel.swift */; };
 		E5B8C4CD306A9AAA0056CB04 /* calendar_panel_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5B8C4CB306A9AAA0056CB04 /* calendar_panel_24@2x.png */; };
 		E5B8C4CE306A9AAA0056CB04 /* calendar_panel_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5B8C4CC306A9AAA0056CB04 /* calendar_panel_24@3x.png */; };
 		E5B8C4D1306A9C490056CB04 /* CalendarPanelViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B8C4D0306A9C490056CB04 /* CalendarPanelViewController.swift */; };
@@ -4969,6 +4973,10 @@
 		E5B6AB8730D5786D006CAD89 /* GoalReviewListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewListView.swift; sourceTree = "<group>"; };
 		E5B6AB8930D578F2006CAD89 /* GoalReviewListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewListCell.swift; sourceTree = "<group>"; };
 		E5B6B2802D6C9AB700DBBCB0 /* TPAutoScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPAutoScroller.swift; sourceTree = "<group>"; };
+		E5B7BC9B30DA5679000470A4 /* GoalReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewManager.swift; sourceTree = "<group>"; };
+		E5B7BC9D30DA56A2000470A4 /* CDGoalReview+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CDGoalReview+Extensions.swift"; sourceTree = "<group>"; };
+		E5B7BC9F30DA5AF0000470A4 /* GoalReviewProcessorUpdater.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GoalReviewProcessorUpdater.swift; sourceTree = "<group>"; };
+		E5B7BCA130DA6705000470A4 /* GoalReviewViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewViewModel.swift; sourceTree = "<group>"; };
 		E5B8C4CB306A9AAA0056CB04 /* calendar_panel_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calendar_panel_24@2x.png"; sourceTree = "<group>"; };
 		E5B8C4CC306A9AAA0056CB04 /* calendar_panel_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "calendar_panel_24@3x.png"; sourceTree = "<group>"; };
 		E5B8C4D0306A9C490056CB04 /* CalendarPanelViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPanelViewController.swift; sourceTree = "<group>"; };
@@ -11303,6 +11311,7 @@
 		E57B2B4D30467AB700BA4D56 /* Updater */ = {
 			isa = PBXGroup;
 			children = (
+				E5B7BC9F30DA5AF0000470A4 /* GoalReviewProcessorUpdater.swift */,
 				E57B2B4E30467ADE00BA4D56 /* GoalPlanProcessorUpdater.swift */,
 				E5FAA9D4304AC4CF00C9CCD8 /* GoalTaskProcessorUpdater.swift */,
 				E5FAA9F7304E983D00C9CCD8 /* GoalRecordProcessorUpdater.swift */,
@@ -11316,6 +11325,7 @@
 				E57B2B5430467DEE00BA4D56 /* GoalPlanManager.swift */,
 				E5FAA9C7304A608500C9CCD8 /* GoalTaskManager.swift */,
 				E5FAA9F9304EAA7200C9CCD8 /* GoalRecordManager.swift */,
+				E5B7BC9B30DA5679000470A4 /* GoalReviewManager.swift */,
 			);
 			path = Managers;
 			sourceTree = "<group>";
@@ -11326,6 +11336,7 @@
 				E57B2B5230467DB400BA4D56 /* CDGoalPlan+Extensions.swift */,
 				E5FAA9D2304ABE1200C9CCD8 /* CDGoalTask+Extensions.swift */,
 				E5FAA9F5304E980F00C9CCD8 /* CDGoalRecord+Extensions.swift */,
+				E5B7BC9D30DA56A2000470A4 /* CDGoalReview+Extensions.swift */,
 			);
 			path = CoreData;
 			sourceTree = "<group>";
@@ -12857,6 +12868,7 @@
 			children = (
 				E5B6AB8730D5786D006CAD89 /* GoalReviewListView.swift */,
 				E5B6AB8930D578F2006CAD89 /* GoalReviewListCell.swift */,
+				E5B7BCA130DA6705000470A4 /* GoalReviewViewModel.swift */,
 			);
 			path = List;
 			sourceTree = "<group>";
@@ -19557,6 +19569,7 @@
 				E572C6A53061205E00624F65 /* CountdownMilestoneCollectionCell.swift in Sources */,
 				E51FF6592F57E970003CA953 /* HabitHomeWeekViewController.swift in Sources */,
 				E5BB9E022D3BF0C60089667A /* Codable+Extensions.swift in Sources */,
+				E5B7BC9C30DA567A000470A4 /* GoalReviewManager.swift in Sources */,
 				E53B11592F94D26C00701410 /* TodoFilterRulePriorityEditSectionController.swift in Sources */,
 				E5F155302F839F7C00116091 /* TodoTask+Extensions.swift in Sources */,
 				E54E63252F5A705300FCBCAE /* HabitManageActiveListViewController.swift in Sources */,
@@ -19829,6 +19842,7 @@
 				E5F1551F2F83681E00116091 /* TodoTaskSelectTableCell.swift in Sources */,
 				E5BB9F082D3BF0C90089667A /* TPDragFocusIndicatorView.swift in Sources */,
 				E5BB9D882D3BF0C60089667A /* UITableViewCell+Extension.swift in Sources */,
+				E5B7BCA230DA6705000470A4 /* GoalReviewViewModel.swift in Sources */,
 				E5D7D9162D43933700EC877A /* FocusStatsYearlyViewController.swift in Sources */,
 				E5B6AB8830D5786D006CAD89 /* GoalReviewListView.swift in Sources */,
 				E53B11562F94D26C00701410 /* TodoFilterRuleProgressEditSectionController.swift in Sources */,
@@ -20316,6 +20330,7 @@
 				E54A0687303BFD7F001FF4A1 /* GanttTimeScale.swift in Sources */,
 				E5BB9B542D3BEF920089667A /* Action.swift in Sources */,
 				E5E9F7B72FC3F69600717004 /* TodoSearchHistoryViewController.swift in Sources */,
+				E5B7BCA030DA5AF0000470A4 /* GoalReviewProcessorUpdater.swift in Sources */,
 				E57B2B5D3046D00A00BA4D56 /* GoalPlanOptionState.swift in Sources */,
 				E549B1752F88E4C00014BE85 /* TodoTaskEditInteractor.swift in Sources */,
 				E5BB9E962D3BF0C80089667A /* PieLineDrawer.swift in Sources */,
@@ -20951,6 +20966,7 @@
 				E55549312F7505F900C9460D /* FocusQuickStartUserTimerViewController.swift in Sources */,
 				E5BB9E6D2D3BF0C70089667A /* TPCollectionBaseSectionController.swift in Sources */,
 				E5BB9B482D3BEF920089667A /* ActionQueue.swift in Sources */,
+				E5B7BC9E30DA56A2000470A4 /* CDGoalReview+Extensions.swift in Sources */,
 				E5EFB16E2F597215000FFDF4 /* HabitTaskMenuActionType.swift in Sources */,
 				E5371DF92FF6653700BA9DEF /* HabitDayInfoMenuController.swift in Sources */,
 				E51B28F12FA7791D006B3352 /* TodoTaskBoardView.swift in Sources */,
