@@ -45,6 +45,11 @@ final class GoalReviewCardView: UIView {
     /// 点击查看全部快照回调
     var didClickViewAllSnapshots: ((GoalReview) -> Void)?
 
+    /// 更多按钮
+    var moreButton: TPDefaultButton {
+        return headerView.moreButton
+    }
+
     /// 头部视图
     private let headerView = GoalReviewCardHeaderView()
 

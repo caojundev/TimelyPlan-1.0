@@ -11,11 +11,11 @@ import UIKit
 /// 目标详情内容类型（顶部选项卡）
 enum GoalDetailContentType: Int, TPMenuRepresentable {
     case overview /// 概览
-    case review   /// 复盘
     case task     /// 任务
+    case review   /// 复盘
 
     static func titles() -> [String] {
-        return ["Overview", "Review", "Task"]
+        return ["Overview", "Task", "Review"]
     }
 }
 

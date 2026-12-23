@@ -56,7 +56,7 @@ class GoalPlanMenuController: TPBaseMenuController<GoalPlanMenuType> {
     }
     
     override func orderedMenuActionTypeLists() -> [Array<GoalPlanMenuType>] {
-        return [[.edit, .archive, .unarchive, .delete]]
+        return [[.edit, .archive, .unarchive], [.delete]]
     }
     
     override func menuActionTypes() -> [GoalPlanMenuType] {

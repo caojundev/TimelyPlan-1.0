@@ -30,6 +30,9 @@ class GoalReviewListView: TPGroupCollectionView {
     /// 布局管理器
     private let layoutManager = GoalReviewCardLayoutManager()
 
+    /// 菜单处理器
+    private let menuProcessor = GoalReviewMenuProcessor()
+
     /// 上次布局宽度
     private var layoutWidth: CGFloat = 0.0
     
@@ -163,6 +166,13 @@ class GoalReviewListView: TPGroupCollectionView {
         }
         
         cell.layout = layout(for: review)
+        cell.cardView.didClickMore = { [weak self, weak cell] review in
+            guard let self = self, let cell = cell else {
+                return
+            }
+
+            self.showMenu(for: review, sourceView: cell.cardView.moreButton)
+        }
     }
     
     override func adapter(_ adapter: TPCollectionViewAdapter, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -218,5 +228,15 @@ class GoalReviewListView: TPGroupCollectionView {
         let collectionSize = adapter.collectionViewSize()
         layoutManager.width = collectionSize.width - Config.sectionMargins.horizontalLength
         return layoutManager.layout(for: review)
+    }
+
+    /// 显示目标复盘操作菜单
+    private func showMenu(for review: GoalReview, sourceView: UIView) {
+        let menuController = GoalReviewMenuController(goalReview: review)
+        menuController.didSelectMenuActionType = { [weak self] type in
+            self?.menuProcessor.performMenuAction(type, for: review)
+        }
+
+        menuController.showMenu(from: sourceView)
     }
 }
