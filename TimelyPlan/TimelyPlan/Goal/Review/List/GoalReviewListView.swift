@@ -11,40 +11,36 @@ import UIKit
 /// 目标复盘列表视图
 ///
 /// 按复盘日分组展示目标复盘，区块头视图显示日期，数据由 `GoalReviewViewModel` 提供。
-class GoalReviewListView: TPGroupTableView {
+class GoalReviewListView: TPGroupCollectionView {
+    
     struct Config {
         /// 区块头高度
         static let headerHeight: CGFloat = 44.0
         /// 区块头内间距
         static let headerPadding = UIEdgeInsets(top: 10.0, left: 16.0, bottom: 0.0, right: 16.0)
-        /// 单元格高度
-        static let rowHeight: CGFloat = 60.0
+        /// 行间距
+        static let lineSpacing: CGFloat = 8.0
+        /// 区块边距
+        static let sectionMargins = UIEdgeInsets(top: 4.0, left: 15.0, bottom: 12.0, right: 15.0)
     }
     
     /// 选中复盘回调
     var didSelectReview: ((GoalReview) -> Void)?
 
-    /// 列表内容边距
-    var contentInset: UIEdgeInsets {
-        get {
-            return tableView.contentInset
-        }
+    /// 布局管理器
+    private let layoutManager = GoalReviewCardLayoutManager()
 
-        set {
-            tableView.contentInset = newValue
-        }
-    }
+    /// 上次布局宽度
+    private var layoutWidth: CGFloat = 0.0
     
     /// 列表 ViewModel
     private let viewModel: GoalReviewViewModel
     
     // MARK: - Initialization
     
-    init(goalPlan: GoalPlan? = nil,
-         frame: CGRect = .zero,
-         style: UITableView.Style = .insetGrouped) {
+    init(goalPlan: GoalPlan? = nil, frame: CGRect = .zero) {
         self.viewModel = GoalReviewViewModel(goalPlan: goalPlan)
-        super.init(frame: frame, style: style)
+        super.init(frame: frame)
         setup()
     }
     
@@ -55,8 +51,17 @@ class GoalReviewListView: TPGroupTableView {
     // MARK: - Setup
     
     private func setup() {
+        sectionLayout.edgeMargins = Config.sectionMargins
+        sectionLayout.lineSpacing = Config.lineSpacing
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
+        adapter.cellStyle.borderWidth = 1.0
+        adapter.cellStyle.borderColor = GoalReviewCardColors.separator
+        adapter.cellStyle.selectedBorderColor = GoalReviewCardColors.selectedSeparator
+        
         placeholderProvider = viewModel.placeholderProvider
+        shouldShowPlaceholder = { [weak self] in
+            return self?.showPlaceholder() ?? true
+        }
         addRefreshControl()
         
         refreshHandler = { [weak self] in
@@ -75,11 +80,35 @@ class GoalReviewListView: TPGroupTableView {
         viewModel.loadGoalReviews()
     }
     
+    // MARK: - Layout
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let width = bounds.width - Config.sectionMargins.horizontalLength
+        guard width > 0.0, abs(layoutWidth - width) > 0.5 else {
+            return
+        }
+        
+        layoutWidth = width
+        layoutManager.width = width
+        layoutManager.removeAllLayouts()
+        collectionViewLayout.invalidateLayout()
+    }
+    
     // MARK: - Public Methods
     
     /// 更新所属目标计划
     func updateGoalPlan(_ goalPlan: GoalPlan?) {
         viewModel.updateGoalPlan(goalPlan)
+    }
+    
+    /// 是否显示占位视图
+    private func showPlaceholder() -> Bool {
+        guard let groups = self.groups else {
+            return true
+        }
+        
+        return groups.count == 0
     }
     
     // MARK: - Data
@@ -92,6 +121,7 @@ class GoalReviewListView: TPGroupTableView {
             }
             
             self.groups = self.viewModel.dayGroups
+            self.layoutManager.removeAllLayouts()
             self.performUpdate()
         }
     }
@@ -108,37 +138,42 @@ class GoalReviewListView: TPGroupTableView {
     }
     
     /// 配置区块头视图
-    private func configureHeaderView(_ headerView: UITableViewHeaderFooterView, in section: Int) {
-        guard let headerView = headerView as? TPDefaultInfoTableHeaderFooterView,
+    private func configureHeaderView(_ headerView: UICollectionReusableView, in section: Int) {
+        guard let headerView = headerView as? TPCollectionHeaderFooterView,
               let group = sectionObject(at: section) as? GoalReviewDayGroup else {
             return
         }
         
         headerView.contentPadding = Config.headerPadding
-        headerView.titleConfig.font = .boldSystemFont(ofSize: 13.0)
+        headerView.titleConfig.font = .boldSystemFont(ofSize: 15.0)
         headerView.titleConfig.textColor = resGetColor(.title)
         headerView.title = dateTitle(for: group.day)
     }
     
-    // MARK: - TPTableViewAdapterDelegate
+    // MARK: - TPCollectionViewAdapterDelegate
     
-    override func adapter(_ adapter: TPTableViewAdapter, classForCellAt indexPath: IndexPath) -> AnyClass? {
+    override func adapter(_ adapter: TPCollectionViewAdapter, classForCellAt indexPath: IndexPath) -> AnyClass? {
         return GoalReviewListCell.self
     }
     
-    override func adapter(_ adapter: TPTableViewAdapter, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return Config.rowHeight
-    }
-    
-    override func adapter(_ adapter: TPTableViewAdapter, didDequeCell cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        guard let cell = cell as? GoalReviewListCell else {
+    override func adapter(_ adapter: TPCollectionViewAdapter, didDequeCell cell: UICollectionViewCell, at indexPath: IndexPath) {
+        guard let cell = cell as? GoalReviewListCell,
+              let review = adapter.item(at: indexPath) as? GoalReview else {
             return
         }
         
-        cell.review = adapter.item(at: indexPath) as? GoalReview
+        cell.layout = layout(for: review)
     }
     
-    override func adapter(_ adapter: TPTableViewAdapter, didSelectRowAt indexPath: IndexPath) {
+    override func adapter(_ adapter: TPCollectionViewAdapter, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        guard let review = adapter.item(at: indexPath) as? GoalReview else {
+            return .zero
+        }
+        
+        return layout(for: review).size
+    }
+    
+    override func adapter(_ adapter: TPCollectionViewAdapter, didSelectItemAt indexPath: IndexPath) {
         guard let review = adapter.item(at: indexPath) as? GoalReview else {
             return
         }
@@ -147,31 +182,41 @@ class GoalReviewListView: TPGroupTableView {
         didSelectReview?(review)
     }
     
-    override func adapter(_ adapter: TPTableViewAdapter, classForHeaderInSection section: Int) -> AnyClass? {
+    override func adapter(_ adapter: TPCollectionViewAdapter, classForHeaderInSection section: Int) -> AnyClass? {
         guard adapter.object(at: section) is GoalReviewDayGroup else {
-            return UITableViewHeaderFooterView.self
+            return UICollectionReusableView.self
         }
         
-        return TPDefaultInfoTableHeaderFooterView.self
+        return TPCollectionHeaderFooterView.self
     }
     
-    override func adapter(_ adapter: TPTableViewAdapter, heightForHeaderInSection section: Int) -> CGFloat {
+    override func adapter(_ adapter: TPCollectionViewAdapter, sizeForHeaderInSection section: Int) -> CGSize {
         guard adapter.object(at: section) is GoalReviewDayGroup else {
-            return 0.0
+            return .zero
         }
         
-        return Config.headerHeight
+        let collectionSize = adapter.collectionViewSize()
+        return CGSize(width: collectionSize.width, height: Config.headerHeight)
     }
     
-    override func adapter(_ adapter: TPTableViewAdapter, didDequeHeader headerView: UITableViewHeaderFooterView, inSection section: Int) {
+    override func adapter(_ adapter: TPCollectionViewAdapter, didDequeHeader headerView: UICollectionReusableView, inSection section: Int) {
+        super.adapter(adapter, didDequeHeader: headerView, inSection: section)
         configureHeaderView(headerView, in: section)
     }
     
-    override func adapter(_ adapter: TPTableViewAdapter, updateHeaderInSection section: Int) {
-        guard let headerView = adapter.headerView(in: section) else {
-            return
+    override func adapter(_ adapter: TPCollectionViewAdapter, updateHeaderInSection section: Int) {
+        super.adapter(adapter, updateHeaderInSection: section)
+        if let headerView = adapter.headerView(in: section) {
+            configureHeaderView(headerView, in: section)
         }
-        
-        configureHeaderView(headerView, in: section)
+    }
+    
+    // MARK: - Helpers
+
+    /// 获取目标复盘对应的卡片布局
+    private func layout(for review: GoalReview) -> GoalReviewCardInfoLayout {
+        let collectionSize = adapter.collectionViewSize()
+        layoutManager.width = collectionSize.width - Config.sectionMargins.horizontalLength
+        return layoutManager.layout(for: review)
     }
 }

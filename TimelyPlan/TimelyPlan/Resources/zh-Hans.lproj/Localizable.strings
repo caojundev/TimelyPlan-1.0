@@ -304,6 +304,11 @@
 "State" = "状态";
 "Snapshots" = "快照";
 "%ld more snapshots" = "剩余%ld个快照";
+"Task Snapshots" = "任务快照";
+"%ld items" = "%ld 项";
+"Remaining %ld items" = "其余 %ld 项";
+"View All %ld" = "查看全部 %ld 项";
+"Daily Focus" = "当日专注";
 
 "Smooth" = "顺利";
 "Average" = "一般";

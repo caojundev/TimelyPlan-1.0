@@ -32,7 +32,8 @@ final class GoalReviewStateIndicatorView: UIView {
         static let height: CGFloat = 18
     }
 
-    private let inactiveColor = UIColor(white: 1, alpha: 0.15)
+    /// 未高亮圆点颜色（浅色模式使用深色半透明，深色模式使用白色半透明）
+    private let inactiveColor = Color(light: 0x000000, 0.12, dark: 0xffffff, 0.15)
     private var dotViews: [UIView] = []
 
     /// 状态值（1...5）

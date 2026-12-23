@@ -40,8 +40,14 @@ final class GoalReviewStatePickerView: UIView {
     private var dotLayers: [CALayer] = []
     private var ringLayers: [CALayer] = []
 
-    private let inactiveFill = UIColor(hex: 0x23232D)
-    private let inactiveBorder = UIColor(white: 1, alpha: 0.13).cgColor
+    /// 轨道连接线颜色（浅色使用深色半透明，深色使用白色半透明）
+    private let trackColor = Color(light: 0x000000, 0.10, dark: 0xffffff, 0.08)
+
+    /// 未填充圆点填充色（浅色显示浅灰色，深色显示深灰色）
+    private let inactiveFill = Color(light: 0xE5E6EB, dark: 0x23232D)
+
+    /// 未填充圆点边框色
+    private let inactiveBorder = Color(light: 0x000000, 0.12, dark: 0xffffff, 0.13)
 
     // MARK: - 初始化
 
@@ -71,7 +77,6 @@ final class GoalReviewStatePickerView: UIView {
     }
 
     private func buildLayers() {
-        trackLayer.backgroundColor = UIColor(white: 1, alpha: 0.08).cgColor
         trackLayer.cornerRadius = 1
         layer.addSublayer(trackLayer)
 
@@ -82,7 +87,6 @@ final class GoalReviewStatePickerView: UIView {
             dot.masksToBounds = false
             ring.backgroundColor = UIColor.clear.cgColor
             ring.borderWidth = 1.5
-            ring.borderColor = inactiveBorder
             layer.addSublayer(gap)
             layer.addSublayer(dot)
             layer.addSublayer(ring)
@@ -90,6 +94,28 @@ final class GoalReviewStatePickerView: UIView {
             dotLayers.append(dot)
             ringLayers.append(ring)
         }
+        updateAppearance()
+    }
+
+    /// 按当前样式解析颜色，适配浅色 / 深色模式切换
+    private func resolvedCGColor(_ color: UIColor) -> CGColor {
+        return color.resolvedColor(with: traitCollection).cgColor
+    }
+
+    /// 更新轨道与未填充圆点边框颜色
+    private func updateAppearance() {
+        trackLayer.backgroundColor = resolvedCGColor(trackColor)
+        let borderColor = resolvedCGColor(inactiveBorder)
+        for ring in ringLayers {
+            ring.borderColor = borderColor
+        }
+    }
+
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        updateAppearance()
+        apply(animated: false)
+        setNeedsLayout()
     }
 
     // MARK: - 布局（纯 frame）
@@ -115,12 +141,14 @@ final class GoalReviewStatePickerView: UIView {
         trackLayer.frame = CGRect(x: firstX, y: centerY - 1,
                                   width: max(0, lastX - firstX), height: 2)
 
+        updateAppearance()
+        let gapCGColor = resolvedCGColor(gapColor)
         let gapSize = dot + Metrics.gap * 2
         for i in 0..<count {
             let center = CGPoint(x: cell * (CGFloat(i) + 0.5), y: centerY)
 
             let gap = gapLayers[i]
-            gap.backgroundColor = gapColor.cgColor
+            gap.backgroundColor = gapCGColor
             gap.bounds = CGRect(x: 0, y: 0, width: gapSize, height: gapSize)
             gap.cornerRadius = gapSize / 2
             gap.position = center
@@ -164,9 +192,9 @@ final class GoalReviewStatePickerView: UIView {
                 let isCurrent = i == self.value - 1
                 let dot = self.dotLayers[i]
 
-                dot.backgroundColor = (filled ? color : self.inactiveFill).cgColor
+                dot.backgroundColor = (filled ? color : self.inactiveFill).resolvedColor(with: self.traitCollection).cgColor
                 dot.borderWidth = filled ? 0 : 1.5
-                dot.borderColor = self.inactiveBorder
+                dot.borderColor = self.resolvedCGColor(self.inactiveBorder)
                 dot.shadowColor = color.cgColor
                 dot.shadowOpacity = filled ? 0.6 : 0
                 dot.shadowRadius = 5

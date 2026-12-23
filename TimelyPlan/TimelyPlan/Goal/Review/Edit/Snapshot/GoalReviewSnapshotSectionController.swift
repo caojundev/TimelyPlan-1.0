@@ -188,7 +188,9 @@ final class GoalReviewSnapshotFooterView: UITableViewHeaderFooterView {
     }
 
     private func setupUI() {
-        backgroundColor = .clear
+        let backgroundView = UIView()
+        backgroundView.backgroundColor = .clear
+        self.backgroundView = backgroundView
         contentView.addSubview(toggleButton)
         toggleButton.addTarget(self, action: #selector(toggleButtonTapped), for: .touchUpInside)
     }
