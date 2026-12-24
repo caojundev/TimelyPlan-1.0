@@ -111,12 +111,18 @@ class GoalPresenter {
 
     /// 显示复盘编辑
     /// - Parameter goalPlan: 新复盘所属目标计划
-    static func showGoalReviewEdit(goalPlan: GoalPlanFeature) {
-        let vc = GoalReviewEditViewController(goalPlan: goalPlan)
-        vc.didEndEditing = { editingReview in
-            GoalRepository.createGoalReview(with: editingReview)
+    static func createGoalReview(for goalPlan: GoalPlan) {
+        TPLoadingIndicator.showLoading(resGetString("Loading......"))
+        GoalReviewInfoFetcher.fetchInfo(for: goalPlan) { info in
+            TPLoadingIndicator.hideLoading()
+
+            let editingReview = info.makeEditingReview(goalPlan: goalPlan.feature)
+            let vc = GoalReviewEditViewController(review: editingReview, editType: .create)
+            vc.didEndEditing = { editingReview in
+                GoalRepository.createGoalReview(with: editingReview)
+            }
+            vc.showAsNavigationRoot()
         }
-        vc.showAsNavigationRoot()
     }
 
     /// 编辑复盘

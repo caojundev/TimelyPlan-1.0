@@ -92,7 +92,7 @@ class GoalDetailReviewViewController: GoalDetailContentViewController {
             return
         }
         
-        GoalPresenter.showGoalReviewEdit(goalPlan: goalPlan.feature)
+        GoalPresenter.createGoalReview(for: goalPlan)
     }
 
     /// 选择复盘

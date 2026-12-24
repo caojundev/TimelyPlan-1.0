@@ -6,3 +6,41 @@
 //
 
 import Foundation
+
+/// 目标复盘专注时长获取器
+///
+/// 异步获取目标计划下所有目标任务的总专注时长。
+final class GoalReviewFocusDurationFetcher {
+
+    /// 异步获取指定目标计划下所有任务的总专注时长
+    /// - Parameters:
+    ///   - goalPlan: 所属目标计划
+    ///   - completion: 完成回调，返回总专注时长（秒）
+    static func fetchDuration(for goalPlan: GoalPlan,
+                              completion: @escaping (Duration) -> Void) {
+        GoalRepository.fetchGoalTasks(of: goalPlan) { tasks in
+            let tasks = (tasks ?? []).map { $0 as TaskRepresentable }
+            guard !tasks.isEmpty else {
+                notifyOnMain {
+                    completion(0)
+                }
+                return
+            }
+
+            FocusRepository.fetchDuration(forTasks: tasks) { duration in
+                notifyOnMain {
+                    completion(Duration(duration))
+                }
+            }
+        }
+    }
+
+    /// 保证在主线程执行回调
+    private static func notifyOnMain(_ handler: @escaping () -> Void) {
+        if Thread.isMainThread {
+            handler()
+        } else {
+            DispatchQueue.main.async(execute: handler)
+        }
+    }
+}

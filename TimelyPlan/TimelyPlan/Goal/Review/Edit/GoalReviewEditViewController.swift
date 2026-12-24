@@ -182,27 +182,13 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
 
     // MARK: - Initialization
 
-    /// 编辑已有复盘
-    init(review: GoalEditingReview) {
+    /// 使用编辑模型初始化复盘编辑页
+    /// - Parameters:
+    ///   - review: 编辑模型
+    ///   - editType: 编辑类型（新建 / 编辑）
+    init(review: GoalEditingReview, editType: EditType = .modify) {
         self.editingReview = review
-        self.editType = .modify
-        super.init(style: .insetGrouped)
-    }
-
-    /// 在指定目标计划下新建复盘
-    init(goalPlan: GoalPlanFeature) {
-        var editingReview = GoalEditingReview()
-        editingReview.creationDate = .now
-        editingReview.reviewDate = .now
-        editingReview.goalPlan = goalPlan
-        editingReview.snapshots = [
-            GoalReview.Snapshot(colorHex: "456FEF", title: "阅读 30 分钟", amount: 30),
-            GoalReview.Snapshot(colorHex: "34D399", title: "跑步 5 公里", amount: 5),
-            GoalReview.Snapshot(colorHex: "F87171", title: "熬夜", amount: -1),
-            GoalReview.Snapshot(colorHex: "FBBF24", title: "背单词 50 个", amount: 50),
-            GoalReview.Snapshot(colorHex: "8B5CF6", title: "喝水 2 升", amount: 2000)
-        ]
-        self.editingReview = editingReview
+        self.editType = editType
         super.init(style: .insetGrouped)
     }
 
