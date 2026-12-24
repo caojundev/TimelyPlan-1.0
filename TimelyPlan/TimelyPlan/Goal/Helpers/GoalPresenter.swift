@@ -127,4 +127,10 @@ class GoalPresenter {
         }
         vc.showAsNavigationRoot()
     }
+
+    /// 显示复盘全部快照列表
+    static func showGoalReviewSnapshots(_ goalReview: GoalReview) {
+        let vc = GoalReviewSnapshotViewController(goalReview: goalReview)
+        vc.showAsNavigationRoot()
+    }
 }

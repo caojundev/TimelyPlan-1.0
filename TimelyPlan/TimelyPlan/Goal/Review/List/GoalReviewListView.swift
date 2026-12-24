@@ -173,6 +173,9 @@ class GoalReviewListView: TPGroupCollectionView {
 
             self.showMenu(for: review, sourceView: cell.cardView.moreButton)
         }
+        cell.cardView.didClickViewAllSnapshots = { review in
+            GoalPresenter.showGoalReviewSnapshots(review)
+        }
     }
     
     override func adapter(_ adapter: TPCollectionViewAdapter, sizeForItemAt indexPath: IndexPath) -> CGSize {

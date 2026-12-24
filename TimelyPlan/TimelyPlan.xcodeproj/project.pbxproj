@@ -762,6 +762,11 @@
 		E53966E42D671D66008CC13B /* todo_list_option_layout_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E53966E22D671D65008CC13B /* todo_list_option_layout_24@2x.png */; };
 		E53966E52D671D66008CC13B /* todo_list_option_layout_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E53966E32D671D66008CC13B /* todo_list_option_layout_24@3x.png */; };
 		E539C878308CE5B40077FE8A /* WSFocusUserTimersPluginProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E539C877308CE5B40077FE8A /* WSFocusUserTimersPluginProvider.swift */; };
+		E539D00F30DCC9D900C253AA /* GoalReviewSnapshotViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E539D00E30DCC9D900C253AA /* GoalReviewSnapshotViewController.swift */; };
+		E539D01230DCCE2F00C253AA /* GoalReviewInfoFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E539D01130DCCE2F00C253AA /* GoalReviewInfoFetcher.swift */; };
+		E539D01430DCCE5D00C253AA /* GoalReviewSnapshotFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E539D01330DCCE5D00C253AA /* GoalReviewSnapshotFetcher.swift */; };
+		E539D01630DCCE8000C253AA /* GoalReviewInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E539D01530DCCE8000C253AA /* GoalReviewInfo.swift */; };
+		E539D01830DCCF7C00C253AA /* GoalReviewFocusDurationFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E539D01730DCCF7C00C253AA /* GoalReviewFocusDurationFetcher.swift */; };
 		E53A15E12D45DF0300474F94 /* archivedList_80@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E53A15DD2D45DF0200474F94 /* archivedList_80@2x.png */; };
 		E53A15E22D45DF0300474F94 /* archivedList_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E53A15DE2D45DF0300474F94 /* archivedList_24@2x.png */; };
 		E53A15E32D45DF0300474F94 /* archivedList_80@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E53A15DF2D45DF0300474F94 /* archivedList_80@3x.png */; };
@@ -4033,6 +4038,11 @@
 		E53966E22D671D65008CC13B /* todo_list_option_layout_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_option_layout_24@2x.png"; sourceTree = "<group>"; };
 		E53966E32D671D66008CC13B /* todo_list_option_layout_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_list_option_layout_24@3x.png"; sourceTree = "<group>"; };
 		E539C877308CE5B40077FE8A /* WSFocusUserTimersPluginProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WSFocusUserTimersPluginProvider.swift; sourceTree = "<group>"; };
+		E539D00E30DCC9D900C253AA /* GoalReviewSnapshotViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewSnapshotViewController.swift; sourceTree = "<group>"; };
+		E539D01130DCCE2F00C253AA /* GoalReviewInfoFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewInfoFetcher.swift; sourceTree = "<group>"; };
+		E539D01330DCCE5D00C253AA /* GoalReviewSnapshotFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewSnapshotFetcher.swift; sourceTree = "<group>"; };
+		E539D01530DCCE8000C253AA /* GoalReviewInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewInfo.swift; sourceTree = "<group>"; };
+		E539D01730DCCF7C00C253AA /* GoalReviewFocusDurationFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalReviewFocusDurationFetcher.swift; sourceTree = "<group>"; };
 		E53A15DD2D45DF0200474F94 /* archivedList_80@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "archivedList_80@2x.png"; sourceTree = "<group>"; };
 		E53A15DE2D45DF0300474F94 /* archivedList_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "archivedList_24@2x.png"; sourceTree = "<group>"; };
 		E53A15DF2D45DF0300474F94 /* archivedList_80@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "archivedList_80@3x.png"; sourceTree = "<group>"; };
@@ -9423,6 +9433,17 @@
 			path = Provider;
 			sourceTree = "<group>";
 		};
+		E539D01030DCCE0500C253AA /* Fetcher */ = {
+			isa = PBXGroup;
+			children = (
+				E539D01130DCCE2F00C253AA /* GoalReviewInfoFetcher.swift */,
+				E539D01530DCCE8000C253AA /* GoalReviewInfo.swift */,
+				E539D01330DCCE5D00C253AA /* GoalReviewSnapshotFetcher.swift */,
+				E539D01730DCCF7C00C253AA /* GoalReviewFocusDurationFetcher.swift */,
+			);
+			path = Fetcher;
+			sourceTree = "<group>";
+		};
 		E53ABEBD3007C36800EB8632 /* myDay */ = {
 			isa = PBXGroup;
 			children = (
@@ -12856,6 +12877,7 @@
 			isa = PBXGroup;
 			children = (
 				E5F0D1003100000000000005 /* GoalDetailReviewViewController.swift */,
+				E539D01030DCCE0500C253AA /* Fetcher */,
 				E5D1C4FD30DB9D6A00D4BCB8 /* Menu */,
 				E5B6AB8030D57018006CAD89 /* Models */,
 				E5B6AB8630D57834006CAD89 /* List */,
@@ -12885,11 +12907,12 @@
 		E5B6AB8630D57834006CAD89 /* List */ = {
 			isa = PBXGroup;
 			children = (
+				E5B7BCA130DA6705000470A4 /* GoalReviewViewModel.swift */,
 				E5B6AB8730D5786D006CAD89 /* GoalReviewListView.swift */,
 				E5B6AB8930D578F2006CAD89 /* GoalReviewListCell.swift */,
+				E539D00E30DCC9D900C253AA /* GoalReviewSnapshotViewController.swift */,
 				E5B7BCA530DAB13E000470A4 /* CardView */,
 				E5C0FFEE30DB000100000003 /* Layout */,
-				E5B7BCA130DA6705000470A4 /* GoalReviewViewModel.swift */,
 			);
 			path = List;
 			sourceTree = "<group>";
@@ -19951,6 +19974,7 @@
 				E5BB9E632D3BF0C70089667A /* TPCollectionCell.swift in Sources */,
 				E5BB9B372D3BEF920089667A /* IGListMoveIndex.m in Sources */,
 				E53F32982F68E88000B85B65 /* HabitReportYearlySectionController.swift in Sources */,
+				E539D01830DCCF7C00C253AA /* GoalReviewFocusDurationFetcher.swift in Sources */,
 				E5BB9DA92D3BF0C60089667A /* FlipClockCardElementView.swift in Sources */,
 				E51E5F803035E42900ACF30C /* IAPContinueView.swift in Sources */,
 				E5D7D8B62D43933600EC877A /* FocusRunningTimerNameView.swift in Sources */,
@@ -20474,6 +20498,7 @@
 				E53B11392F94D1B300701410 /* TodoFilterProgressEditViewController.swift in Sources */,
 				E58F46C72F7B9DCC0046FA96 /* TodoUpdaterOption.swift in Sources */,
 				E55549612F76899B00C9460D /* SearchHighlightable.swift in Sources */,
+				E539D01230DCCE2F00C253AA /* GoalReviewInfoFetcher.swift in Sources */,
 				E541DC67305A33CC008BFAE0 /* CountdownRepeatCustomViewController.swift in Sources */,
 				E51E5F8B3037FE3C00ACF30C /* MyDayTimelineAllDayFooterView.swift in Sources */,
 				E53632912FAB73C50095DFEC /* TodoFilterRule+Quadrant.swift in Sources */,
@@ -20639,6 +20664,7 @@
 				E5F078CF2F972A3400F94BDF /* TodoSingleScheduleEditViewController.swift in Sources */,
 				E5B499572FDAA00800F3A9BD /* CalendarMoreViewController.swift in Sources */,
 				E558978230554BC7001F8F22 /* MyDayGoalBindSearchResultSectionController.swift in Sources */,
+				E539D01630DCCE8000C253AA /* GoalReviewInfo.swift in Sources */,
 				E5FAA9EA304E47B900C9CCD8 /* GoalTaskGroupType.swift in Sources */,
 				E51E5F723035625F00ACF30C /* IAPProductSelectorView.swift in Sources */,
 				E5320C332FCAC443001DFE98 /* TodoTaskImporterViewController.swift in Sources */,
@@ -21262,6 +21288,7 @@
 				E5CBA1673092000100E35B41 /* WSGoalTaskBriefRowView.swift in Sources */,
 				E5CBA1683092000100E35B41 /* WSGoalTaskRowsContentView.swift in Sources */,
 				E5CBA1693092000100E35B41 /* WSGoalTaskListContentView.swift in Sources */,
+				E539D01430DCCE5D00C253AA /* GoalReviewSnapshotFetcher.swift in Sources */,
 				E5CBA16A3092000100E35B41 /* WSGoalTaskMultiSelectionViewController.swift in Sources */,
 				E5CBA16B3092000100E35B41 /* WSGoalTaskSelectedConfigViewController.swift in Sources */,
 				E5CBA16C3092000100E35B41 /* WSGoalTaskSmallTaskListPluginProvider.swift in Sources */,
@@ -21384,6 +21411,7 @@
 				E5F9E3D830219D6000EDC2A5 /* MyDayHabitTaskBindCell.swift in Sources */,
 				E505D9392F9A1DC8004469DC /* TodoHomeSectionType.swift in Sources */,
 				E5BB9DA52D3BF0C60089667A /* TPBaseButton.swift in Sources */,
+				E539D00F30DCC9D900C253AA /* GoalReviewSnapshotViewController.swift in Sources */,
 				E5E9F7AD2FC32A3D00717004 /* TodoTaskSearchResultListView.swift in Sources */,
 				E536327F2FAB72C00095DFEC /* QuadrantTaskMoveController.swift in Sources */,
 				E5BB9B432D3BEF920089667A /* CGRectExtension.swift in Sources */,

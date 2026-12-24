@@ -8,7 +8,6 @@
 import Foundation
 
 protocol MyDayEventProvider {
-    
     /// 获取特定日期范围的事项
     func fetchMyDayEvents(in range: DateInterval, completion: @escaping([MyDayEvent]?) -> Void)
 }
