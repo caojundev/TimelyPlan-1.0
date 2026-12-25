@@ -66,7 +66,7 @@ class GoalDetailReviewViewController: GoalDetailContentViewController {
 
     private func setupAddView() {
         let addView = TPAddView()
-        addView.normalBackgroundColor = configuration.addButtonBackColor()
+        addView.normalBackgroundColor = .greenPrimary
         addView.didClickAdd = { [weak self] _ in
             self?.handleAddReview()
         }

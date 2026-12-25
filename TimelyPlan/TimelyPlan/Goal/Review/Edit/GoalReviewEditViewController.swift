@@ -19,8 +19,6 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
                                                        right: 16.0)
         /// 日期区块顶部间距
         static let dateHeaderHeight: CGFloat = 10.0
-        /// 专注时长区块顶部间距
-        static let focusDurationHeaderHeight: CGFloat = 10.0
         /// 区块标题高度
         static let sectionTitleHeaderHeight: CGFloat = 50.0
     }
@@ -88,8 +86,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
         let cellItem = TPImageInfoTextValueTableCellItem()
         cellItem.selectionStyle = .none
         cellItem.imageName = "schedule_time_24"
-        cellItem.title = resGetString("Total Duration")
-        cellItem.valueConfig = self.makeDurationValueConfig(self.editingReview.focusDuration)
+        cellItem.title = self.makeDurationTitle(self.editingReview.focusDuration)
         cellItem.updater = { [weak self] in
             self?.updateFocusDurationCellItem()
         }
@@ -99,8 +96,9 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 专注时长区块控制器
     private lazy var focusDurationSectionController: TPTableItemSectionController = {
         let sectionController = TPTableItemSectionController()
-        sectionController.headerItem.height = Config.focusDurationHeaderHeight
-        sectionController.footerItem.height = 0.0
+        sectionController.headerItem.title = resGetString("Focus Duration")
+        sectionController.headerItem.height = Config.sectionTitleHeaderHeight
+        sectionController.headerItem.padding = Config.sectionHeaderPadding
         sectionController.cellItems = [focusDurationCellItem]
         return sectionController
     }()
@@ -110,8 +108,12 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 诊断条目
     private lazy var diagnosisCellItem: TPFullSizeSegmentedMenuTableCellItem = { [weak self] in
         let cellItem = TPFullSizeSegmentedMenuTableCellItem()
+        cellItem.segmentedImageConfig.size = .size(5)
         cellItem.cornerRadius = AppLayout.Cell.segmentedMenuCornerRadius
-        cellItem.menuItems = GoalReview.Diagnosis.segmentedMenuItems()
+        cellItem.menuItems = GoalReview.Diagnosis.segmentedMenuItems(style: .iconAndTitle, updater: { diagnosis, menuItem in
+            menuItem.activeBackgroundColor = diagnosis.color
+        })
+        
         cellItem.updater = { [weak self] in
             guard let self = self else { return }
             self.diagnosisCellItem.selectedMenuTag = self.editingReview.diagnosis.tag
@@ -257,14 +259,11 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
 
     /// 刷新专注时长单元格
     private func updateFocusDurationCellItem() {
-        focusDurationCellItem.valueConfig = makeDurationValueConfig(editingReview.focusDuration)
+        focusDurationCellItem.title = makeDurationTitle(editingReview.focusDuration)
     }
 
-    /// 生成时长值文本配置
-    private func makeDurationValueConfig(_ duration: Duration?) -> TPTextAccessoryConfig {
-        let text = duration.map { Duration($0).attributedTitle(symbolColor: .secondaryLabel) }
-        let config = TPTextAccessoryConfig.valueText(text)
-        config.valueMargins = UIEdgeInsets(left: 5.0, right: 15.0)
-        return config
+    /// 生成专注时长富文本
+    private func makeDurationTitle(_ duration: Duration) -> ASAttributedString {
+        return Duration(duration).attributedTitle(symbolColor: .secondaryLabel)
     }
 }

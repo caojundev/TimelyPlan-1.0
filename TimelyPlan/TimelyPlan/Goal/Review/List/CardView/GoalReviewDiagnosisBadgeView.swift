@@ -25,13 +25,14 @@ final class GoalReviewDiagnosisBadgeView: TPImageTitleView {
     }
 
     func configure(title: String,
+                   iconName: String?,
                    color: UIColor,
                    config: GoalReviewCardLayoutConfig) {
         self.config = config
         self.title = title
         titleConfig.font = config.diagnosisFont
         titleConfig.textColor = color
-        image = resGetImage("checkmark_circle_fill_24")
+        imageName = iconName
         imageConfig.size = config.diagnosisIconSize
         imageConfig.margins = UIEdgeInsets(left: 0.0, right: config.diagnosisIconSpacing)
         imageConfig.shouldRenderImageWithColor = true

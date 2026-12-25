@@ -16,7 +16,8 @@ class GoalReviewSnapshotViewController: TPTableSectionsViewController {
 
     /// 快照区块控制器
     private lazy var snapshotSectionController: GoalReviewSnapshotSectionController = {
-        let sectionController = GoalReviewSnapshotSectionController()
+        /// 不显示区块头信息
+        let sectionController = GoalReviewSnapshotSectionController(showsHeader: false)
         /// 展示全部快照，不限制显示数量且隐藏展开/收起 Footer
         sectionController.maxVisibleCount = nil
         sectionController.snapshots = goalReview.snapshots ?? []
@@ -36,8 +37,8 @@ class GoalReviewSnapshotViewController: TPTableSectionsViewController {
         super.viewDidLoad()
         navigationItem.leftBarButtonItem = chevronDownCancelButtonItem
         title = resGetString("Task Snapshots")
+        
         setupActionsBar(actions: [doneAction])
-        snapshotSectionController.headerItem.title = nil
         adapter.cellStyle.backgroundColor = .secondarySystemGroupedBackground
         sectionControllers = [snapshotSectionController]
         reloadData()

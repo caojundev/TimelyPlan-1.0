@@ -125,6 +125,12 @@
 		E509CA062F6F9EDC00F53FDD /* HabitTask+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E509CA052F6F9EDC00F53FDD /* HabitTask+Extensions.swift */; };
 		E50A7CED2F8A36C70074F1A3 /* TodoStepParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50A7CEC2F8A36C70074F1A3 /* TodoStepParser.swift */; };
 		E50A7CEF2F8A401D0074F1A3 /* TodoTaskEditStepSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50A7CEE2F8A401D0074F1A3 /* TodoTaskEditStepSectionController.swift */; };
+		E50A894930DD51EB009577F7 /* goal_review_diagnosis_average_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E50A894330DD51EB009577F7 /* goal_review_diagnosis_average_24@3x.png */; };
+		E50A894A30DD51EB009577F7 /* goal_review_diagnosis_average_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E50A894430DD51EB009577F7 /* goal_review_diagnosis_average_24@2x.png */; };
+		E50A894B30DD51EB009577F7 /* goal_review_diagnosis_smooth_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E50A894530DD51EB009577F7 /* goal_review_diagnosis_smooth_24@3x.png */; };
+		E50A894C30DD51EB009577F7 /* goal_review_diagnosis_smooth_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E50A894630DD51EB009577F7 /* goal_review_diagnosis_smooth_24@2x.png */; };
+		E50A894D30DD51EB009577F7 /* goal_review_diagnosis_blocked_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E50A894730DD51EB009577F7 /* goal_review_diagnosis_blocked_24@3x.png */; };
+		E50A894E30DD51EB009577F7 /* goal_review_diagnosis_blocked_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E50A894830DD51EB009577F7 /* goal_review_diagnosis_blocked_24@2x.png */; };
 		E50BB6762D57043000D316FD /* TPSeparatorTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50BB6752D57043000D316FD /* TPSeparatorTableCell.swift */; };
 		E50BB6782D5706FE00D316FD /* TPSeparatorSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50BB6772D5706FE00D316FD /* TPSeparatorSectionController.swift */; };
 		E50BB67C2D5751B600D316FD /* TPImageInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50BB67B2D5751B600D316FD /* TPImageInfoView.swift */; };
@@ -3398,6 +3404,12 @@
 		E509CA052F6F9EDC00F53FDD /* HabitTask+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HabitTask+Extensions.swift"; sourceTree = "<group>"; };
 		E50A7CEC2F8A36C70074F1A3 /* TodoStepParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoStepParser.swift; sourceTree = "<group>"; };
 		E50A7CEE2F8A401D0074F1A3 /* TodoTaskEditStepSectionController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TodoTaskEditStepSectionController.swift; sourceTree = "<group>"; };
+		E50A894330DD51EB009577F7 /* goal_review_diagnosis_average_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_review_diagnosis_average_24@3x.png"; sourceTree = "<group>"; };
+		E50A894430DD51EB009577F7 /* goal_review_diagnosis_average_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_review_diagnosis_average_24@2x.png"; sourceTree = "<group>"; };
+		E50A894530DD51EB009577F7 /* goal_review_diagnosis_smooth_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_review_diagnosis_smooth_24@3x.png"; sourceTree = "<group>"; };
+		E50A894630DD51EB009577F7 /* goal_review_diagnosis_smooth_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_review_diagnosis_smooth_24@2x.png"; sourceTree = "<group>"; };
+		E50A894730DD51EB009577F7 /* goal_review_diagnosis_blocked_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_review_diagnosis_blocked_24@3x.png"; sourceTree = "<group>"; };
+		E50A894830DD51EB009577F7 /* goal_review_diagnosis_blocked_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_review_diagnosis_blocked_24@2x.png"; sourceTree = "<group>"; };
 		E50BB6752D57043000D316FD /* TPSeparatorTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPSeparatorTableCell.swift; sourceTree = "<group>"; };
 		E50BB6772D5706FE00D316FD /* TPSeparatorSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPSeparatorSectionController.swift; sourceTree = "<group>"; };
 		E50BB67B2D5751B600D316FD /* TPImageInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPImageInfoView.swift; sourceTree = "<group>"; };
@@ -6955,6 +6967,19 @@
 				E5F9E3F130261D6100EDC2A5 /* HabitRecordProgressInfoView.swift */,
 			);
 			path = Popup;
+			sourceTree = "<group>";
+		};
+		E50A894230DD51EB009577F7 /* review */ = {
+			isa = PBXGroup;
+			children = (
+				E50A894330DD51EB009577F7 /* goal_review_diagnosis_average_24@3x.png */,
+				E50A894430DD51EB009577F7 /* goal_review_diagnosis_average_24@2x.png */,
+				E50A894530DD51EB009577F7 /* goal_review_diagnosis_smooth_24@3x.png */,
+				E50A894630DD51EB009577F7 /* goal_review_diagnosis_smooth_24@2x.png */,
+				E50A894730DD51EB009577F7 /* goal_review_diagnosis_blocked_24@3x.png */,
+				E50A894830DD51EB009577F7 /* goal_review_diagnosis_blocked_24@2x.png */,
+			);
+			path = review;
 			sourceTree = "<group>";
 		};
 		E50BB6792D57178F00D316FD /* Layout */ = {
@@ -17982,6 +18007,7 @@
 		E5FAA9C9304AA0C700C9CCD8 /* goal */ = {
 			isa = PBXGroup;
 			children = (
+				E50A894230DD51EB009577F7 /* review */,
 				E5FAA9CB304AA0C700C9CCD8 /* goal_24@2x.png */,
 				E5FAA9CC304AA0C700C9CCD8 /* goal_24@3x.png */,
 				E5FAA9CA304AA0C700C9CCD8 /* goal_placeholder_80@2x.png */,
@@ -18435,6 +18461,7 @@
 				E5BB9ABB2D3BEF0D0089667A /* todo_task_action_move_24@3x.png in Resources */,
 				E5FC6BA22F64EFBC00D5A5EA /* habit_status_skipped_36@3x.png in Resources */,
 				E5A307B330B99C2E00A279A8 /* sideMenu_settings_40@2x.png in Resources */,
+				E50A894930DD51EB009577F7 /* goal_review_diagnosis_average_24@3x.png in Resources */,
 				E5E9F7902FC03FCA00717004 /* todo_step_copyAsMarkdown_24@2x.png in Resources */,
 				E5A307AF30B99C2E00A279A8 /* sideMenu_habit_40@3x.png in Resources */,
 				E5259B1030184EA600A6D253 /* myDay_repeat_24@2x.png in Resources */,
@@ -18680,6 +18707,7 @@
 				E5A307B230B99C2E00A279A8 /* sideMenu_habit_40@2x.png in Resources */,
 				E58389742F776404003C30A4 /* focus_quickStart_record_24@3x.png in Resources */,
 				E500DE562DB09D4500EAEAF7 /* todo_filter_indicator_tag_12@3x.png in Resources */,
+				E50A894C30DD51EB009577F7 /* goal_review_diagnosis_smooth_24@2x.png in Resources */,
 				E5185078300F6DFD00112DFC /* todo_circle_normal_24@2x.png in Resources */,
 				E555282F2FB5C81E0093DD7E /* todo_smartlist_completed_80@3x.png in Resources */,
 				E55E4BCE2F9336170068E032 /* calendar_4_24@3x.png in Resources */,
@@ -18902,6 +18930,7 @@
 				E5FEC62230AC4B3700138DBF /* plugin_focus_48@2x.png in Resources */,
 				E58F46A12F7AA0B50046FA96 /* todo_list_ungroup_24@3x.png in Resources */,
 				E5BB9A872D3BEF0D0089667A /* todo_smartlist_inbox_24@2x.png in Resources */,
+				E50A894A30DD51EB009577F7 /* goal_review_diagnosis_average_24@2x.png in Resources */,
 				E55528202FB5C4BF0093DD7E /* todo_smartlist_trash_80@3x.png in Resources */,
 				E515AD5D2D3CBC3500AA9AF2 /* todo_task_step_addPosition_24@3x.png in Resources */,
 				E58389732F776404003C30A4 /* focus_quickStart_record_24@2x.png in Resources */,
@@ -18953,6 +18982,7 @@
 				E55CE3642D8BC4BB0083316E /* quadrant_circle_II@2x.png in Resources */,
 				E53A15E22D45DF0300474F94 /* archivedList_24@2x.png in Resources */,
 				E55528412FB5D37C0093DD7E /* todo_tag_80@3x.png in Resources */,
+				E50A894D30DD51EB009577F7 /* goal_review_diagnosis_blocked_24@3x.png in Resources */,
 				E5C76BA92F74C0DD003FCCE3 /* focus_stats_group_timer_24@3x.png in Resources */,
 				E5BB9A962D3BEF0D0089667A /* todo_list_layout_board_96@3x.png in Resources */,
 				E5BB9A982D3BEF0D0089667A /* todo_list_24@3x.png in Resources */,
@@ -19024,6 +19054,7 @@
 				E5FC6BA72F64EFBC00D5A5EA /* habit_status_skipped_36@2x.png in Resources */,
 				E55CE3682D8BC4BB0083316E /* quadrant_circle_II@3x.png in Resources */,
 				E5BB9ECE2D3BF0C80089667A /* Wheat02@2x.png in Resources */,
+				E50A894E30DD51EB009577F7 /* goal_review_diagnosis_blocked_24@2x.png in Resources */,
 				E50D94D82D45268B00F57957 /* chart_bar_24@2x.png in Resources */,
 				E55E78042D8ABB09005E3DED /* quadrant_option_edit_24@3x.png in Resources */,
 				E5C92F4F2FD164FA0051F355 /* todo_section_24@3x.png in Resources */,
@@ -19306,6 +19337,7 @@
 				E55E4BD52F9336170068E032 /* calendar_4_24@2x.png in Resources */,
 				E5D8339C2DAB64D60012ABF3 /* todo_task_progress_initialValue_24@2x.png in Resources */,
 				E55CE3672D8BC4BB0083316E /* quadrant_circle_III@3x.png in Resources */,
+				E50A894B30DD51EB009577F7 /* goal_review_diagnosis_smooth_24@3x.png in Resources */,
 				E547C7262F3DA2F00095918C /* sort_order_ascending_24@2x.png in Resources */,
 				E55E4BD12F9336170068E032 /* calendar_16_24@2x.png in Resources */,
 				E5BB9AC02D3BEF0D0089667A /* todo_task_action_trash_24@3x.png in Resources */,

@@ -303,6 +303,7 @@
 "Diagnosis" = "诊断";
 "State" = "状态";
 "Snapshots" = "快照";
+"No Snapshots" = "无快照";
 "%ld more snapshots" = "剩余%ld个快照";
 "Task Snapshots" = "任务快照";
 "%ld items" = "%ld 项";

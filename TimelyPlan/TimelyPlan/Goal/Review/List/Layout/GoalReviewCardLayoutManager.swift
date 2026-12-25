@@ -239,6 +239,9 @@ class GoalReviewCardInfoLayout {
     /// 诊断标题文本
     private(set) var diagnosisTitle: String = ""
 
+    /// 诊断图标名称
+    private(set) var diagnosisIconName: String?
+
     /// 诊断主色
     private(set) var diagnosisColor: UIColor = .primary
 
@@ -371,7 +374,8 @@ class GoalReviewCardInfoLayout {
         let date = review.reviewDate ?? review.creationDate
         timeText = date?.timeString ?? ""
         diagnosisTitle = review.diagnosis.title
-        diagnosisColor = review.diagnosis.cardColor
+        diagnosisIconName = review.diagnosis.iconName
+        diagnosisColor = review.diagnosis.color
     }
 
     /// 计算总结高度
@@ -423,22 +427,5 @@ class GoalReviewCardInfoLayout {
             + snapshotHeaderHeight
             + snapshotRowsHeight
             + snapshotFooterHeight
-    }
-}
-
-// MARK: - 诊断展示色
-
-extension GoalReview.Diagnosis {
-
-    /// 卡片诊断标签主色
-    var cardColor: UIColor {
-        switch self {
-        case .smooth:
-            return Color(light: 0x16A34A, dark: 0x4ADE80)
-        case .average:
-            return Color(light: 0xD97706, dark: 0xFBBF24)
-        case .blocked:
-            return Color(light: 0xDC2626, dark: 0xF87171)
-        }
     }
 }

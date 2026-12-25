@@ -137,6 +137,13 @@ class GoalPresenter {
     /// 显示复盘全部快照列表
     static func showGoalReviewSnapshots(_ goalReview: GoalReview) {
         let vc = GoalReviewSnapshotViewController(goalReview: goalReview)
-        vc.showAsNavigationRoot()
+        let navController = UINavigationController(rootViewController: vc)
+        if let sheet = navController.sheetPresentationController {
+            sheet.prefersGrabberVisible = true
+            sheet.detents = [.medium(), .large()]
+            sheet.prefersScrollingExpandsWhenScrolledToEdge = true
+        }
+
+        navController.show()
     }
 }

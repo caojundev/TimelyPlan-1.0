@@ -59,6 +59,7 @@ final class GoalReviewCardHeaderView: UIView {
         timeLabel.font = config.timeFont
         timeLabel.text = layout.timeText
         diagnosisBadgeView.configure(title: layout.diagnosisTitle,
+                                     iconName: layout.diagnosisIconName,
                                      color: layout.diagnosisColor,
                                      config: config)
         setNeedsLayout()

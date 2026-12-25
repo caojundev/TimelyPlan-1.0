@@ -67,8 +67,8 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         return activeButton?.tag
     }
 
-    private var menuButtons: [TPDefaultButton] = []
-    private var activeButton: TPDefaultButton?
+    private var menuButtons: [TPSegmentedButton] = []
+    private var activeButton: TPSegmentedButton?
     private let activeLayer: CALayer = CALayer()
     
     private var containerView = UIView()
@@ -107,14 +107,18 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         self.contentView.frame = self.containerView.bounds
         self.layoutButtons()
         if let activeButton = activeButton {
-            self.activeLayer.frame = activeButton.frame
-            self.activeLayer.cornerRadius = innerRadius
-            self.activeLayer.position = activeButton.center
+            activeLayer.frame = activeButton.frame
+            activeLayer.cornerRadius = innerRadius
+            activeLayer.position = activeButton.center
         }
 
+        activeLayer.backgroundColor = activeBackgroundColor?.cgColor
         layer.backgroundColor = normalBackgroundColor?.cgColor
-        activeLayer.backgroundColor = selectedBackgroundColor?.cgColor
         CATransaction.commit()
+    }
+    
+    var activeBackgroundColor: UIColor? {
+        return activeButton?.menuItem.activeBackgroundColor ?? selectedBackgroundColor
     }
     
     var preferredInnerRadius: CGFloat?
@@ -138,7 +142,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         let cornerRadius = innerRadius
         
         var contentWidth = 0.0
-        var buttonLayouts = [(button: TPDefaultButton, width: CGFloat)]()
+        var buttonLayouts = [(button: TPSegmentedButton, width: CGFloat)]()
         for (index, button) in menuButtons.enumerated() {
             let buttonSize = fitSizeOf(button: button)
             buttonLayouts.append((button, buttonSize.width))
@@ -171,7 +175,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         contentView.contentSize = CGSize(width: contentWidth, height: contentView.height)
     }
     
-    private func fitSizeOf(button: TPDefaultButton) -> CGSize {
+    private func fitSizeOf(button: TPSegmentedButton) -> CGSize {
         let fitSize = button.sizeThatFits(CGSize(width: CGFloat.greatestFiniteMagnitude,
                                                  height: buttonHeight))
         let width = min(max(fitSize.width, minButtonWidth), maxButtonWidth)
@@ -205,7 +209,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
     }
 
     func selectMenu(withTag tag: Int, animated: Bool = true) {
-        var activeButton: TPDefaultButton? = nil
+        var activeButton: TPSegmentedButton? = nil
         for button in menuButtons {
             if button.tag == tag {
                 activeButton = button
@@ -240,8 +244,8 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         setNeedsLayout()
     }
     
-    func buttonWithMenuItem(_ menuItem: TPSegmentedMenuItem) -> TPDefaultButton {
-        let button = TPDefaultButton()
+    func buttonWithMenuItem(_ menuItem: TPSegmentedMenuItem) -> TPSegmentedButton {
+        let button = TPSegmentedButton(menuItem: menuItem)
         button.padding = .zero
         button.normalBackgroundColor = buttonNormalBackgroundColor
         button.selectedBackgroundColor = buttonHighlightedBackgroundColor
@@ -256,7 +260,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
     }
 
     // MARK: - Event Response
-    @objc func clickMenuButton(_ button: TPDefaultButton) {
+    @objc func clickMenuButton(_ button: TPSegmentedButton) {
         if activeButton != button {
             TPImpactFeedback.impactWithLightStyle()
             setActiveButton(button, animated: true)
@@ -284,7 +288,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         return preferredAnimateScaleValues
     }
 
-    func setActiveButton(_ activeButton: TPDefaultButton, animated: Bool = false) {
+    func setActiveButton(_ activeButton: TPSegmentedButton, animated: Bool = false) {
         if self.activeButton != activeButton {
             self.activeButton?.normalBackgroundColor = buttonNormalBackgroundColor
             self.activeButton?.selectedBackgroundColor = buttonHighlightedBackgroundColor
@@ -301,6 +305,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
             let handler = {
                 currActiveButton.alpha = 1.0
                 self.activeLayer.frame = currActiveButton.frame
+                self.activeLayer.backgroundColor = self.activeBackgroundColor?.cgColor
                 self.scrollSelectedMenuToVisible(animated: false)
             }
             
@@ -331,7 +336,7 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         contentView.scrollRectToVisibleCenter(activeButton.frame, animated: animated)
     }
     
-    private func scaleAnimateButton(_ button: TPDefaultButton) {
+    private func scaleAnimateButton(_ button: TPSegmentedButton) {
         let animation = CAKeyframeAnimation(keyPath: "transform.scale")
         animation.values = animateScaleValues(for: button)
         animation.duration = 0.4
@@ -342,5 +347,19 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
     // MTPageMenuProtocol
     func selectItem(at index: Int, animated: Bool) {
         selectMenu(at: index)
+    }
+}
+
+final class TPSegmentedButton: TPDefaultButton {
+    
+    let menuItem: TPSegmentedMenuItem
+    
+    init(menuItem: TPSegmentedMenuItem) {
+        self.menuItem = menuItem
+        super.init(frame: .zero)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
 }

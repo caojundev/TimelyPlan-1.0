@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 enum TPSegmentedMenuStyle {
     case iconAndTitle
@@ -31,6 +32,9 @@ class TPSegmentedMenuItem: NSObject {
     
     /// 副标题
     var subtitle: String?
+    
+    /// 活动状态时的背景色
+    var activeBackgroundColor: UIColor?
 }
 
 extension TPSegmentedMenuItem {
@@ -44,7 +48,8 @@ extension TPSegmentedMenuItem {
     }
     
     class func items<T: TPMenuRepresentable>(with types: [T],
-                                             style: TPSegmentedMenuStyle = .title) -> [TPSegmentedMenuItem] {
+                                             style: TPSegmentedMenuStyle = .title,
+                                             updater: ((T, TPSegmentedMenuItem) -> Void)? = nil) -> [TPSegmentedMenuItem] {
         var menuItems = [TPSegmentedMenuItem]()
         for type in types {
             let menuItem = TPSegmentedMenuItem()
@@ -58,6 +63,7 @@ extension TPSegmentedMenuItem {
                 menuItem.iconName = type.iconName
             }
             
+            updater?(type, menuItem)
             menuItems.append(menuItem)
         }
         
@@ -67,16 +73,18 @@ extension TPSegmentedMenuItem {
 
 extension RawRepresentable where Self: TPMenuRepresentable {
     
-    static func segmentedMenuItems(style: TPSegmentedMenuStyle = .iconAndTitle) -> [TPSegmentedMenuItem] {
+    static func segmentedMenuItems(style: TPSegmentedMenuStyle = .iconAndTitle,
+                                   updater: ((Self, TPSegmentedMenuItem) -> Void)? = nil) -> [TPSegmentedMenuItem] {
         let types = Self.allCases as! [Self]
-        let items = TPSegmentedMenuItem.items(with: types, style: style)
+        let items = TPSegmentedMenuItem.items(with: types, style: style, updater: updater)
         return items
     }
 }
 
 extension Array where Element: TPMenuRepresentable {
     
-    func segmentedMenuItems(style: TPSegmentedMenuStyle = .iconAndTitle) -> [TPSegmentedMenuItem] {
-        return TPSegmentedMenuItem.items(with: self, style: style)
+    func segmentedMenuItems(style: TPSegmentedMenuStyle = .iconAndTitle,
+                            updater: ((Element, TPSegmentedMenuItem) -> Void)? = nil) -> [TPSegmentedMenuItem] {
+        return TPSegmentedMenuItem.items(with: self, style: style, updater: updater)
     }
 }

@@ -35,6 +35,29 @@ class GoalReview: NSObject {
                     "Average",
                     "Blocked"]
         }
+        
+        var iconName: String? {
+            switch self {
+            case .smooth:
+                return "goal_review_diagnosis_smooth_24"
+            case .average:
+                return "goal_review_diagnosis_average_24"
+            case .blocked:
+                return "goal_review_diagnosis_blocked_24"
+            }
+        }
+        
+        /// 卡片诊断标签主色
+        var color: UIColor {
+            switch self {
+            case .smooth:
+                return Color(light: 0x16A34A, dark: 0x4ADE80)
+            case .average:
+                return Color(light: 0xD97706, dark: 0xFBBF24)
+            case .blocked:
+                return Color(light: 0xDC2626, dark: 0xF87171)
+            }
+        }
     }
 
     /// 快照

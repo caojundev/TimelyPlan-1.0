@@ -49,14 +49,29 @@ class GoalReviewSnapshotSectionController: TPTableItemSectionController {
         }
     }
 
+    /// 是否显示区块头信息，初始化时确定
+    let showsHeader: Bool
+
     /// 是否已展开
     private(set) var isExpanded: Bool = false
 
     /// 全部快照条目
     private var allCellItems: [GoalReviewSnapshotTableCellItem] = []
 
+    /// 无快照占位单元格
+    lazy var noSnapshotCellItem: TFPlaceholderTableCellItem = {
+        let cellItem = TFPlaceholderTableCellItem()
+        cellItem.height = 80.0
+        cellItem.placeholderTitle = resGetString("No Snapshots")
+        return cellItem
+    }()
+    
     override var cellItems: [TPBaseTableCellItem]? {
         get {
+            guard visibleItemCount > 0 else {
+                return [noSnapshotCellItem]
+            }
+            
             return visibleCellItems()
         }
 
@@ -65,7 +80,10 @@ class GoalReviewSnapshotSectionController: TPTableItemSectionController {
 
     // MARK: - Initialization
 
-    override init() {
+    /// 初始化快照区块控制器
+    /// - Parameter showsHeader: 是否显示区块头信息，默认显示
+    init(showsHeader: Bool = true) {
+        self.showsHeader = showsHeader
         super.init()
         headerItem.title = resGetString("Snapshots")
         headerItem.height = Config.headerHeight
@@ -78,6 +96,11 @@ class GoalReviewSnapshotSectionController: TPTableItemSectionController {
 
     /// 更新区块标题信息
     private func updateHeaderItem() {
+        guard !snapshots.isEmpty else {
+            headerItem.valueConfig = .valueText(nil)
+            return
+        }
+
         headerItem.valueConfig = .valueText("\(snapshots.count)")
     }
 
@@ -132,6 +155,24 @@ class GoalReviewSnapshotSectionController: TPTableItemSectionController {
     private func toggleExpansion() {
         isExpanded.toggle()
         reloadSectionIfNeeded()
+    }
+
+    // MARK: - Header
+
+    override func heightForHeader() -> CGFloat {
+        return showsHeader ? headerItem.height : 0.0
+    }
+
+    override func classForHeader() -> AnyClass? {
+        return showsHeader ? headerItem.registerClass : nil
+    }
+
+    override func didDequeHeader(_ headerView: UITableViewHeaderFooterView) {
+        guard showsHeader else {
+            return
+        }
+
+        super.didDequeHeader(headerView)
     }
 
     // MARK: - Footer
