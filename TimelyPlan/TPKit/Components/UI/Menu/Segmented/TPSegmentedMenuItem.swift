@@ -28,7 +28,7 @@ class TPSegmentedMenuItem: NSObject {
     var iconName: String?
 
     /// 标题
-    var title: String?
+    var title: TextRepresentable?
     
     /// 副标题
     var subtitle: String?

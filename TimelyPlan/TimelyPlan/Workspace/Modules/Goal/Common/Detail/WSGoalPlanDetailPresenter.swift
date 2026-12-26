@@ -33,6 +33,10 @@ private class WSGoalPlanDetailSheetViewController: GoalDetailViewController {
     override func leftBarButtonItems() -> [UIBarButtonItem]? {
         return [chevronDownCancelButtonItem]
     }
+    
+    override func goalPlanInteractorDidDeleteGoalPlan(_ interactor: GoalPlanInteractor) {
+        self.dismissAll(animated: true, completion: nil)
+    }
 }
 
 /// 弹窗形态的收件箱详情
@@ -40,5 +44,9 @@ private class WSGoalInboxDetailSheetViewController: GoalInboxViewController {
     
     override func leftBarButtonItems() -> [UIBarButtonItem]? {
         return [chevronDownCancelButtonItem]
+    }
+    
+    override func goalPlanInteractorDidDeleteGoalPlan(_ interactor: GoalPlanInteractor) {
+        self.dismissAll(animated: true, completion: nil)
     }
 }

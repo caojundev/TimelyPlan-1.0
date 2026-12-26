@@ -129,6 +129,14 @@ extension CDGoalReview {
         return getItem(with: identifier)
     }
     
+    /// 同步获取指定目标计划的复盘数目
+    /// - Parameter goalPlan: 所属目标计划
+    /// - Returns: 复盘数目（查询失败时为 0）
+    static func getNumberOfGoalReviews(for goalPlan: GoalPlan) -> Int {
+        let predicate = reviewPredicate(for: goalPlan)
+        return countOfEntries(with: predicate, in: .defaultContext)
+    }
+    
     // MARK: - 异步获取
     /// 异步获取复盘
     /// - Parameters:

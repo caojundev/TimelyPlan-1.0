@@ -64,7 +64,8 @@ class GoalPlanListCell: TPCollectionCell {
         let label = TPLabel()
         label.font = .systemFont(ofSize: 10.0, weight: .bold)
         label.textAlignment = .center
-        label.edgeInsets = UIEdgeInsets(horizontal: 6.0, vertical: 5.0)
+        label.layer.borderWidth = 1.0
+        label.edgeInsets = UIEdgeInsets(horizontal: 8.0, vertical: 5.0)
         return label
     }()
     
@@ -136,6 +137,7 @@ class GoalPlanListCell: TPCollectionCell {
         let statusColor = status.color
         statusLabel.text = status.title
         statusLabel.textColor = statusColor
+        statusLabel.layer.borderColor = statusColor.cgColor
         statusLabel.layer.backgroundColor = statusColor.withAlphaComponent(0.1).cgColor
     
         /// 标签宽度随状态文案变化，需要重新布局

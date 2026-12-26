@@ -214,6 +214,17 @@ extension GoalRepository {
                                            completion: completion)
     }
     
+    /// 同步获取指定目标计划的任务数目
+    /// - Parameters:
+    ///   - goalPlan: 目标计划
+    ///   - showCompleted: 是否包含已完成任务
+    /// - Returns: 任务数目（查询失败时为 0）
+    static func getNumberOfGoalTasks(for goalPlan: GoalPlan,
+                                    showCompleted: Bool = true) -> Int {
+        return taskManager.getNumberOfGoalTasks(withPlanIdentifier: goalPlan.identifier,
+                                                showCompleted: showCompleted)
+    }
+    
     /// 异步获取所有收件箱目标任务（未归属任何目标计划）
     static func fetchInboxGoalTasks(completion: @escaping ([GoalTask]?) -> Void) {
         taskManager.fetchInboxGoalTasks(completion: completion)
@@ -223,6 +234,12 @@ extension GoalRepository {
     /// - Parameter completion: 完成回调，返回任务数目（查询失败时为 0）
     static func fetchNumberOfInboxGoalTasks(completion: @escaping (Int) -> Void) {
         taskManager.fetchNumberOfInboxGoalTasks(completion: completion)
+    }
+    
+    /// 同步获取收件箱目标任务数目
+    /// - Returns: 任务数目（查询失败时为 0）
+    static func getNumberOfInboxGoalTasks() -> Int {
+        return taskManager.getNumberOfInboxGoalTasks()
     }
     
     /// 获取特定日期区间内的目标任务
@@ -437,6 +454,12 @@ extension GoalRepository {
 extension GoalRepository {
     
     // MARK: - 获取
+    /// 同步获取指定目标计划的复盘数目
+    /// - Parameter goalPlan: 所属目标计划
+    /// - Returns: 复盘数目（查询失败时为 0）
+    static func getNumberOfGoalReviews(for goalPlan: GoalPlan) -> Int {
+        return reviewManager.getNumberOfGoalReviews(for: goalPlan)
+    }
     
     /// 异步获取目标复盘
     /// - Parameters:

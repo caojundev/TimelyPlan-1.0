@@ -29,6 +29,13 @@ class GoalReviewManager {
         return GoalReview(content: content)
     }
     
+    /// 同步获取指定目标计划的复盘数目
+    /// - Parameter goalPlan: 所属目标计划
+    /// - Returns: 复盘数目（查询失败时为 0）
+    func getNumberOfGoalReviews(for goalPlan: GoalPlan) -> Int {
+        return CDGoalReview.getNumberOfGoalReviews(for: goalPlan)
+    }
+    
     /// 异步获取目标复盘
     /// - Parameters:
     ///   - goalPlan: 所属目标计划，nil 表示不限制

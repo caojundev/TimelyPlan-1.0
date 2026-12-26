@@ -68,9 +68,6 @@ final class GoalReviewStatePickerView: UIView {
     private func commonInit() {
         backgroundColor = .clear
         isOpaque = false
-        isAccessibilityElement = true
-        accessibilityLabel = "状态"
-        accessibilityTraits = [.adjustable]
         buildLayers()
         apply(animated: false)
         updateAccessibility()

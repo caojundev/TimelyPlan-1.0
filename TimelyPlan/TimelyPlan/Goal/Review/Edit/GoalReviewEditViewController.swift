@@ -57,7 +57,16 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
 
     /// 复盘日期标题
     private var reviewDateTitle: String {
-        return (editingReview.reviewDate ?? editingReview.creationDate)?.monthDayWeekdaySymbolString ?? ""
+        guard let date = editingReview.reviewDate ?? editingReview.creationDate else {
+            return ""
+        }
+        
+        let string = date.yearMonthDayWeekdaySymbolString(style: .full,
+                                                          omitYear: true,
+                                                          showRelativeDate: true,
+                                                          slashFormatted: false)
+        
+        return "\(string), \(date.timeString)"
     }
 
     // MARK: - 总结
@@ -86,7 +95,6 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
         let cellItem = TPImageInfoTextValueTableCellItem()
         cellItem.selectionStyle = .none
         cellItem.imageName = "schedule_time_24"
-        cellItem.title = self.makeDurationTitle(self.editingReview.focusDuration)
         cellItem.updater = { [weak self] in
             self?.updateFocusDurationCellItem()
         }
@@ -108,6 +116,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 诊断条目
     private lazy var diagnosisCellItem: TPFullSizeSegmentedMenuTableCellItem = { [weak self] in
         let cellItem = TPFullSizeSegmentedMenuTableCellItem()
+        cellItem.height = 50.0
         cellItem.segmentedImageConfig.size = .size(5)
         cellItem.cornerRadius = AppLayout.Cell.segmentedMenuCornerRadius
         cellItem.menuItems = GoalReview.Diagnosis.segmentedMenuItems(style: .iconAndTitle, updater: { diagnosis, menuItem in
@@ -146,6 +155,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 状态条目
     private lazy var stateCellItem: GoalReviewStatePickerTableCellItem = { [weak self] in
         let cellItem = GoalReviewStatePickerTableCellItem()
+        cellItem.height = 50.0
         cellItem.value = self?.editingReview.state ?? 3
         cellItem.updater = { [weak self] in
             guard let self = self else { return }
@@ -259,11 +269,6 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
 
     /// 刷新专注时长单元格
     private func updateFocusDurationCellItem() {
-        focusDurationCellItem.title = makeDurationTitle(editingReview.focusDuration)
-    }
-
-    /// 生成专注时长富文本
-    private func makeDurationTitle(_ duration: Duration) -> ASAttributedString {
-        return Duration(duration).attributedTitle(symbolColor: .secondaryLabel)
+        focusDurationCellItem.title = Duration(editingReview.focusDuration).localizedTitle
     }
 }

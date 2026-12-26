@@ -52,9 +52,16 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
     var buttonNormalBackgroundColor: UIColor = .clear
     var buttonHighlightedBackgroundColor: UIColor = .clear
     
+    /// 是否正在更新单个菜单项（此时跳过菜单项数组变化引起的全部重建）
+    private var isUpdatingMenuItem = false
+    
     /// 菜单条目数组
     var menuItems: [TPSegmentedMenuItem] = [] {
         didSet {
+            guard !isUpdatingMenuItem else {
+                return
+            }
+            
             setupButtons()
         }
     }
@@ -220,6 +227,27 @@ class TPSegmentedMenuView: UIView, TPPageMenuRepresentable {
         if let activeButton = activeButton {
             setActiveButton(activeButton, animated: animated)
         }
+    }
+    
+    /// 更新指定标识菜单项的标题，仅刷新对应按钮，不重建全部菜单
+    /// - Parameters:
+    ///   - identifier: 菜单项标识
+    ///   - title: 新标题
+    func updateMenuItem(withIdentifier identifier: String, title: TextRepresentable?) {
+        guard let index = menuItems.firstIndex(where: { $0.identifier == identifier }) else {
+            return
+        }
+        
+        isUpdatingMenuItem = true
+        menuItems[index].title = title
+        isUpdatingMenuItem = false
+        
+        guard index < menuButtons.count else {
+            return
+        }
+        
+        menuButtons[index].title = title
+        setNeedsLayout()
     }
 
     // 初始化按钮

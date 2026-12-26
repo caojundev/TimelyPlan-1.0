@@ -129,12 +129,11 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         super.viewDidLoad()
         navigationItem.titleView = titleView
         navigationItem.rightBarButtonItem = moreBarButtonItem
-
         interactor.addObserver(self)
+        updateInitialContent()
         setupSegmentedMenuView()
         setupProgressView()
         updateGoalInfo()
-        updateInitialContent()
     }
 
     override func viewWillLayoutSubviews() {
@@ -163,9 +162,47 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         guard showsSegmentedMenuView else {
             return
         }
-
-        segmentedMenuView.menuItems = detailContentTypes.segmentedMenuItems(style: .title)
+        
+        /// 首次构建菜单项，后续数目变化仅更新对应菜单项
+        let menuItems = detailContentTypes.map { type -> TPSegmentedMenuItem in
+            let menuItem = TPSegmentedMenuItem()
+            menuItem.identifier = type.identifier
+            menuItem.tag = type.tag
+            menuItem.title = segmentedTitle(for: type)
+            return menuItem
+        }
+        
+        segmentedMenuView.menuItems = menuItems
+        segmentedMenuView.selectMenu(withTag: currentContentType.tag, animated: false)
         view.addSubview(segmentedMenuView)
+    }
+    
+    /// 更新指定内容类型的菜单项标题（仅刷新该菜单项）
+    private func updateSegmentedMenuItem(for type: GoalDetailContentType) {
+        guard showsSegmentedMenuView,
+              detailContentTypes.contains(type) else {
+            return
+        }
+        
+        segmentedMenuView.updateMenuItem(withIdentifier: type.identifier,
+                                         title: segmentedTitle(for: type))
+    }
+    
+    private func segmentedTitle(for type: GoalDetailContentType) -> TextRepresentable {
+        let titleString = type.title.attributedString
+        let count: Int
+        switch type {
+        case .overview:
+            return titleString
+        case .task:
+            count = interactor.numberOfGoalTasks()
+        case .review:
+            count = interactor.numberOfGoalReviews()
+        }
+        
+        let countFont = UIFont.systemFont(ofSize: 10.0, weight: .medium)
+        let countString: ASAttributedString = "\("(\(count))", .font(countFont))"
+        return titleString + countString
     }
 
     private func setupProgressView() {
@@ -230,11 +267,7 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
            let firstType = detailContentTypes.first {
             currentContentType = firstType
         }
-
-        if showsSegmentedMenuView {
-            segmentedMenuView.selectMenu(withTag: currentContentType.tag, animated: false)
-        }
-
+        
         updateContentViewController(with: .none)
     }
 
@@ -308,6 +341,18 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
         updateGoalInfo(animated: true)
     }
 
+    func goalPlanInteractorDidChangeReviewCount(_ interactor: GoalPlanInteractor) {
+        updateSegmentedMenuItem(for: .review)
+    }
+
+    func goalPlanInteractorDidChangeTaskCount(_ interactor: GoalPlanInteractor) {
+        updateSegmentedMenuItem(for: .task)
+    }
+
+    func goalPlanInteractorDidDeleteGoalPlan(_ interactor: GoalPlanInteractor) {
+        
+    }
+    
     // MARK: - Event Response
 
     /// 点击更多

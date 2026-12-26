@@ -403,8 +403,8 @@ extension CDGoalTask {
     /// 获取指定目标计划对应任务数目
     /// - Note: 直接在存储层执行计数查询，不抓取托管对象；结果在主线程回调
     static func fetchNumberOfGoalTasks(withPlanIdentifier identifier: String,
-                                       showCompleted: Bool = true,
-                                       completion: @escaping (Int) -> Void) {
+                                      showCompleted: Bool = true,
+                                      completion: @escaping (Int) -> Void) {
         let predicate = taskPredicate(forPlanIdentifier: identifier,
                                       showCompleted: showCompleted)
         fetchCount(withPredicate: predicate) { count in
@@ -412,6 +412,15 @@ extension CDGoalTask {
                 completion(count)
             }
         }
+    }
+    
+    /// 同步获取指定目标计划对应任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象
+    static func getNumberOfGoalTasks(withPlanIdentifier identifier: String,
+                                    showCompleted: Bool = true) -> Int {
+        let predicate = taskPredicate(forPlanIdentifier: identifier,
+                                      showCompleted: showCompleted)
+        return countOfEntries(with: predicate, in: .defaultContext)
     }
     
     /// 获取所有收件箱任务（未归属任何目标计划）
@@ -431,6 +440,12 @@ extension CDGoalTask {
                 completion(count)
             }
         }
+    }
+    
+    /// 同步获取收件箱任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象
+    static func getNumberOfInboxGoalTasks() -> Int {
+        return countOfEntries(with: inboxGoalTaskPredicate, in: .defaultContext)
     }
     
     

@@ -58,6 +58,17 @@ class GoalTaskManager {
                                           completion: completion)
     }
     
+    /// 同步获取指定标识目标计划的任务数目
+    /// - Parameters:
+    ///   - identifier: 目标计划标识
+    ///   - showCompleted: 是否包含已完成任务
+    /// - Returns: 任务数目（查询失败时为 0）
+    func getNumberOfGoalTasks(withPlanIdentifier identifier: String,
+                              showCompleted: Bool = true) -> Int {
+        return CDGoalTask.getNumberOfGoalTasks(withPlanIdentifier: identifier,
+                                               showCompleted: showCompleted)
+    }
+    
     /// 异步获取所有收件箱目标任务（未归属任何目标计划）
     func fetchInboxGoalTasks(completion: @escaping ([GoalTask]?) -> Void) {
         CDGoalTask.fetchInboxGoalTasks { results in
@@ -68,6 +79,12 @@ class GoalTaskManager {
     /// 异步获取收件箱目标任务数目
     func fetchNumberOfInboxGoalTasks(completion: @escaping (Int) -> Void) {
         CDGoalTask.fetchNumberOfInboxGoalTasks(completion: completion)
+    }
+    
+    /// 同步获取收件箱目标任务数目
+    /// - Returns: 任务数目（查询失败时为 0）
+    func getNumberOfInboxGoalTasks() -> Int {
+        return CDGoalTask.getNumberOfInboxGoalTasks()
     }
     
     

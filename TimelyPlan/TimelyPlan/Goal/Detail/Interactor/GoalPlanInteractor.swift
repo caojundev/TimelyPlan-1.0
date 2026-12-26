@@ -14,17 +14,34 @@ enum GoalPlanTaskChange {
 
 /// 目标计划交互器观察者
 protocol GoalPlanInteractorObserver: AnyObject {
+    
     /// 目标信息改变
     func goalPlanInteractorDidChangeGoalInfo(_ interactor: GoalPlanInteractor)
 
+    /// 复盘数目改变
+    func goalPlanInteractorDidChangeReviewCount(_ interactor: GoalPlanInteractor)
+
+    /// 任务数目改变
+    func goalPlanInteractorDidChangeTaskCount(_ interactor: GoalPlanInteractor)
+
     /// 目标任务分组改变
     func goalPlanInteractor(_ interactor: GoalPlanInteractor, didChangeGroups change: GoalPlanTaskChange?)
+
+    /// 目标计划被删除
+    func goalPlanInteractorDidDeleteGoalPlan(_ interactor: GoalPlanInteractor)
 }
 
 extension GoalPlanInteractorObserver {
+    
     func goalPlanInteractorDidChangeGoalInfo(_ interactor: GoalPlanInteractor) {}
 
+    func goalPlanInteractorDidChangeReviewCount(_ interactor: GoalPlanInteractor) {}
+
+    func goalPlanInteractorDidChangeTaskCount(_ interactor: GoalPlanInteractor) {}
+
     func goalPlanInteractor(_ interactor: GoalPlanInteractor, didChangeGroups change: GoalPlanTaskChange?) {}
+
+    func goalPlanInteractorDidDeleteGoalPlan(_ interactor: GoalPlanInteractor) {}
 }
 
 class GoalPlanInteractor {
@@ -66,6 +83,25 @@ class GoalPlanInteractor {
         return (configuration as? GoalPlanConfiguration)?.goalPlan
     }
     
+    // MARK: - 数目
+    /// 获取当前目标任务数目（收件箱配置下为收件箱任务数目）
+    func numberOfGoalTasks() -> Int {
+        if let goalPlan = goalPlan {
+            return GoalRepository.getNumberOfGoalTasks(for: goalPlan)
+        }
+        
+        return GoalRepository.getNumberOfInboxGoalTasks()
+    }
+    
+    /// 获取当前目标复盘数目（收件箱配置下为 0）
+    func numberOfGoalReviews() -> Int {
+        guard let goalPlan = goalPlan else {
+            return 0
+        }
+        
+        return GoalRepository.getNumberOfGoalReviews(for: goalPlan)
+    }
+    
     init(configuration: GoalListConfiguration) {
         self.configuration = configuration
         self.planOptionState = GoalState.shared.planOptionState(for: configuration) ?? GoalPlanOptionState()
@@ -96,11 +132,42 @@ class GoalPlanInteractor {
             observer.goalPlanInteractorDidChangeGoalInfo(self)
         }
     }
+    
+    private func notifyReviewCountChanged() {
+        observers.notifyDelegates { (observer: GoalPlanInteractorObserver) in
+            observer.goalPlanInteractorDidChangeReviewCount(self)
+        }
+    }
+    
+    private func notifyTaskCountChanged() {
+        observers.notifyDelegates { (observer: GoalPlanInteractorObserver) in
+            observer.goalPlanInteractorDidChangeTaskCount(self)
+        }
+    }
 
     private func notifyGroupsChanged(_ change: GoalPlanTaskChange?) {
         observers.notifyDelegates { (observer: GoalPlanInteractorObserver) in
             observer.goalPlanInteractor(self, didChangeGroups: change)
         }
+    }
+
+    private func notifyGoalPlanDeleted() {
+        observers.notifyDelegates { (observer: GoalPlanInteractorObserver) in
+            observer.goalPlanInteractorDidDeleteGoalPlan(self)
+        }
+    }
+    
+    // 目标计划刷新
+    @discardableResult
+    func refreshGoalPlanInfo() -> Bool {
+        guard let configuration = configuration as? GoalPlanConfiguration,
+              let goalPlan = GoalRepository.getGoalPlan(withIdentifier: configuration.identifier) else {
+            return false
+        }
+        
+        configuration.updateGoalPlan(goalPlan)
+        notifyGoalInfoChanged()
+        return true
     }
 
     func resetLoadingState() {
@@ -233,50 +300,126 @@ extension GoalPlanInteractor: GoalTaskProcessorDelegate {
     func didChangeRemoteGoalTask(with results: EntityChangeResults<GoalTask>?) {
         setNeedsRefresh()
         loadGroups()
+        notifyTaskCountChanged()
     }
       
     func didCreateGoalTask(_ goalTask: GoalTask) {
         setNeedsRefresh()
         loadGroups(with: .create(goalTask))
+        
+        if isCurrentGoalPlanTask(goalTask) {
+            notifyTaskCountChanged()
+        }
     }
     
     func didUpdateGoalTask(_ goalTask: GoalTask, with change: GoalTaskChange) {
         setNeedsRefresh()
         loadGroups(with: .update(goalTask, change))
+        
+        if isGoalPlanTaskInfoChanged(for: goalTask, with: change) {
+            notifyTaskCountChanged()
+        }
     }
     
     func didUpdateGoalTasks(with changeInfos: [GoalTaskChangeInfo]) {
         setNeedsRefresh()
         loadGroups()
+        
+        let bChanged = changeInfos.anySatisfy {
+            isGoalPlanTaskInfoChanged(for: $0.goalTask, with: $0.change)
+        }
+    
+        if bChanged {
+            notifyTaskCountChanged()
+        }
     }
     
     func didDeleteGoalTasks(_ goalTasks: [GoalTask]) {
         setNeedsRefresh()
         loadGroups()
+        
+        let bChanged = goalTasks.anySatisfy {
+            isCurrentGoalPlanTask($0)
+        }
+        
+        if bChanged {
+            notifyTaskCountChanged()
+        }
+    }
+    
+    /// 判断目标任务是否属于当前目标计划
+    private func isCurrentGoalPlanTask(_ goalTask: GoalTask) -> Bool {
+        return goalTask.planFeature.identifier == configuration.identifier
+    }
+    
+    private func isGoalPlanTaskInfoChanged(for goalTask: GoalTask,
+                                           with change: GoalTaskChange) -> Bool {
+        if isCurrentGoalPlanTask(goalTask) {
+            return true
+        }
+        
+        switch change {
+        case let .move(oldValue, newValue):
+            return oldValue?.identifier == configuration.identifier
+                || newValue?.identifier == configuration.identifier
+        default:
+            return false
+        }
     }
 }
 
 extension GoalPlanInteractor: GoalPlanProcessorDelegate {
     
     func didChangeRemoteGoalPlan(with results: EntityChangeResults<GoalPlan>?) {
-        guard let configuration = configuration as? GoalPlanConfiguration,
-              let goalPlan = GoalRepository.getGoalPlan(withIdentifier: configuration.identifier) else {
+        guard configuration is GoalPlanConfiguration else {
             return
         }
         
-        configuration.updateGoalPlan(goalPlan)
-        notifyGoalInfoChanged()
+        guard refreshGoalPlanInfo() else {
+            /// 获取不到当前目标计划，视为已删除
+            notifyGoalPlanDeleted()
+            return
+        }
     }
     
     func didUpdateGoalPlan(_ goalPlan: GoalPlan, with change: GoalPlanChange) {
-        guard let configuration = configuration as? GoalPlanConfiguration,
-              goalPlan.identifier == configuration.identifier,
-              let goalPlan = GoalRepository.getGoalPlan(withIdentifier: goalPlan.identifier) else {
+        guard goalPlan.identifier == configuration.identifier else {
             return
         }
         
-        configuration.updateGoalPlan(goalPlan)
-        notifyGoalInfoChanged()
+        refreshGoalPlanInfo()
+    }
+    
+    func didDeleteGoalPlan(_ goalPlan: GoalPlan) {
+        guard let configuration = configuration as? GoalPlanConfiguration,
+              goalPlan.identifier == configuration.identifier else {
+            return
+        }
+        
+        notifyGoalPlanDeleted()
+    }
+}
+
+extension GoalPlanInteractor: GoalReviewProcessorDelegate {
+    
+    func didChangeRemoteGoalReview(with results: EntityChangeResults<GoalReview>?) {
+        notifyReviewCountChanged()
+    }
+    
+    func didCreateGoalReview(_ goalReview: GoalReview) {
+        guard goalReview.goalPlan?.identifier == configuration.identifier else {
+            return
+        }
+        
+        notifyReviewCountChanged()
+    }
+    
+    func didDeleteGoalReview(_ goalReview: GoalReview) {
+        guard goalReview.goalPlan?.identifier == configuration.identifier else {
+            return
+        }
+        
+        notifyReviewCountChanged()
     }
 }
 

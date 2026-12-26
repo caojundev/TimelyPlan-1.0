@@ -10,13 +10,13 @@ import UIKit
 
 /// 复盘状态色阶
 enum GoalReviewStateLevel {
-    /// 1...5 对应的填充色：红 / 橙 / 琥珀 / 绿 / 紫
+    /// 1...5 对应的填充色：红 / 橙 / 琥珀 / 紫 / 绿（加深饱和度，提升小圆点可辨识度）
     static let colors: [UIColor] = [
-        UIColor(hex: 0xF87171),
-        UIColor(hex: 0xFB923C),
-        UIColor(hex: 0xFBBF24),
-        UIColor(hex: 0x4ADE80),
-        UIColor(hex: 0xC4B5FD)
+        UIColor(hex: 0xDC2626),
+        UIColor(hex: 0xEA580C),
+        UIColor(hex: 0xD97706),
+        UIColor(hex: 0x7C3AED),
+        UIColor(hex: 0x16A34A)
     ]
     
     static let names = ["Low", "Below Average", "Steady", "Good", "High"]
