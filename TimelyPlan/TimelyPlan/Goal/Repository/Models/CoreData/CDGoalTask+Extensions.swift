@@ -423,6 +423,16 @@ extension CDGoalTask {
         return countOfEntries(with: predicate, in: .defaultContext)
     }
     
+    /// 同步获取指定目标计划已完成任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象
+    static func getNumberOfCompletedGoalTasks(withPlanIdentifier identifier: String) -> Int {
+        let conditions: [PredicateCondition] = [
+            (GoalTaskKey.goalPlanIdentifier, .equal(identifier)),
+            completedCondition
+        ]
+        return countOfEntries(with: conditions.andPredicate(), in: .defaultContext)
+    }
+    
     /// 获取所有收件箱任务（未归属任何目标计划）
     static func fetchInboxGoalTasks(completion: @escaping ([CDGoalTask]?) -> Void) {
         fetchAll(matching: inboxGoalTaskPredicate,
@@ -446,6 +456,16 @@ extension CDGoalTask {
     /// - Note: 直接在存储层执行计数查询，不抓取托管对象
     static func getNumberOfInboxGoalTasks() -> Int {
         return countOfEntries(with: inboxGoalTaskPredicate, in: .defaultContext)
+    }
+    
+    /// 同步获取收件箱已完成任务数目
+    /// - Note: 直接在存储层执行计数查询，不抓取托管对象
+    static func getNumberOfCompletedInboxGoalTasks() -> Int {
+        let conditions: [PredicateCondition] = [
+            (GoalTaskKey.goalPlan, .isEmpty),
+            completedCondition
+        ]
+        return countOfEntries(with: conditions.andPredicate(), in: .defaultContext)
     }
     
     

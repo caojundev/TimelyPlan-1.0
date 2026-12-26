@@ -93,6 +93,15 @@ class GoalPlanInteractor {
         return GoalRepository.getNumberOfInboxGoalTasks()
     }
     
+    /// 获取当前目标已完成任务数目（收件箱配置下为收件箱已完成任务数目）
+    func numberOfCompletedGoalTasks() -> Int {
+        if let goalPlan = goalPlan {
+            return GoalRepository.getNumberOfCompletedGoalTasks(for: goalPlan)
+        }
+        
+        return GoalRepository.getNumberOfCompletedInboxGoalTasks()
+    }
+    
     /// 获取当前目标复盘数目（收件箱配置下为 0）
     func numberOfGoalReviews() -> Int {
         guard let goalPlan = goalPlan else {
@@ -352,13 +361,13 @@ extension GoalPlanInteractor: GoalTaskProcessorDelegate {
         return goalTask.planFeature.identifier == configuration.identifier
     }
     
+    /// 判断任务改变是否影响当前目标计划的任务数目或已完成任务数目
     private func isGoalPlanTaskInfoChanged(for goalTask: GoalTask,
                                            with change: GoalTaskChange) -> Bool {
-        if isCurrentGoalPlanTask(goalTask) {
-            return true
-        }
-        
         switch change {
+        case .completed(_, _):
+            /// 完成状态变化仅影响任务所属的目标计划
+            return isCurrentGoalPlanTask(goalTask)
         case let .move(oldValue, newValue):
             return oldValue?.identifier == configuration.identifier
                 || newValue?.identifier == configuration.identifier

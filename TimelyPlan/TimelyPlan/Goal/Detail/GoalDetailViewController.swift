@@ -190,18 +190,20 @@ class GoalDetailViewController: TPMultiColumnDetailViewController,
     
     private func segmentedTitle(for type: GoalDetailContentType) -> TextRepresentable {
         let titleString = type.title.attributedString
-        let count: Int
+        let countText: String
         switch type {
         case .overview:
             return titleString
         case .task:
-            count = interactor.numberOfGoalTasks()
+            let completedCount = interactor.numberOfCompletedGoalTasks()
+            let totalCount = interactor.numberOfGoalTasks()
+            countText = "\(completedCount)/\(totalCount)"
         case .review:
-            count = interactor.numberOfGoalReviews()
+            countText = "\(interactor.numberOfGoalReviews())"
         }
         
         let countFont = UIFont.systemFont(ofSize: 10.0, weight: .medium)
-        let countString: ASAttributedString = "\("(\(count))", .font(countFont))"
+        let countString: ASAttributedString = "\("(\(countText))", .font(countFont))"
         return titleString + countString
     }
 

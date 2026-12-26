@@ -225,6 +225,13 @@ extension GoalRepository {
                                                 showCompleted: showCompleted)
     }
     
+    /// 同步获取指定目标计划的已完成任务数目
+    /// - Parameter goalPlan: 目标计划
+    /// - Returns: 已完成任务数目（查询失败时为 0）
+    static func getNumberOfCompletedGoalTasks(for goalPlan: GoalPlan) -> Int {
+        return taskManager.getNumberOfCompletedGoalTasks(withPlanIdentifier: goalPlan.identifier)
+    }
+    
     /// 异步获取所有收件箱目标任务（未归属任何目标计划）
     static func fetchInboxGoalTasks(completion: @escaping ([GoalTask]?) -> Void) {
         taskManager.fetchInboxGoalTasks(completion: completion)
@@ -240,6 +247,12 @@ extension GoalRepository {
     /// - Returns: 任务数目（查询失败时为 0）
     static func getNumberOfInboxGoalTasks() -> Int {
         return taskManager.getNumberOfInboxGoalTasks()
+    }
+    
+    /// 同步获取收件箱已完成任务数目
+    /// - Returns: 已完成任务数目（查询失败时为 0）
+    static func getNumberOfCompletedInboxGoalTasks() -> Int {
+        return taskManager.getNumberOfCompletedInboxGoalTasks()
     }
     
     /// 获取特定日期区间内的目标任务
