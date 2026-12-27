@@ -109,6 +109,18 @@ extension Date {
         let weekdaySymbol = weekdaySymbol(style: style)
         return dateString + ", " + weekdaySymbol
     }
+
+    /// 返回“年+月+天+时间+周几”字符串
+    func yearMonthDayTimeWeekdaySymbolString(style: WeekdaySymbolStyle = .short,
+                                             omitYear: Bool = true,
+                                             showRelativeDate: Bool = false,
+                                             slashFormatted: Bool = false) -> String {
+        let dateTimeString = yearMonthDayTimeString(omitYear: omitYear,
+                                                    showRelativeDate: showRelativeDate,
+                                                    slashFormatted: slashFormatted)
+        let weekdaySymbol = weekdaySymbol(style: style)
+        return dateTimeString + ", " + weekdaySymbol
+    }
     
     func yearMonthDayTimeString(omitYear: Bool, showRelativeDate: Bool = false, slashFormatted: Bool = false) -> String {
         let string = yearMonthDayString(omitYear: omitYear,

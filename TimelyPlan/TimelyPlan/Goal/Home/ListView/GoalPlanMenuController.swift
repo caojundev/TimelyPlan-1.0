@@ -9,6 +9,7 @@ import Foundation
 
 /// 目标计划操作菜单
 enum GoalPlanMenuType: String, TPMenuRepresentable {
+    case focusStats   /// 查看专注统计
     case edit         /// 编辑
     case archive      /// 归档
     case unarchive    /// 取消归档
@@ -16,6 +17,8 @@ enum GoalPlanMenuType: String, TPMenuRepresentable {
     
     var title: String {
         switch self {
+        case .focusStats:
+            return resGetString("Focus Statistics")
         case .edit:
             return resGetString("Edit")
         case .archive:
@@ -29,6 +32,8 @@ enum GoalPlanMenuType: String, TPMenuRepresentable {
     
     var iconName: String? {
         switch self {
+        case .focusStats:
+            return "chart_pie_24"
         case .delete:
             return "shred_24"
         default:
@@ -56,11 +61,13 @@ class GoalPlanMenuController: TPBaseMenuController<GoalPlanMenuType> {
     }
     
     override func orderedMenuActionTypeLists() -> [Array<GoalPlanMenuType>] {
-        return [[.edit, .archive, .unarchive], [.delete]]
+        return [[.focusStats],
+                [.edit, .archive, .unarchive],
+                [.delete]]
     }
     
     override func menuActionTypes() -> [GoalPlanMenuType] {
-        var types: [GoalPlanMenuType] = [.delete]
+        var types: [GoalPlanMenuType] = [.focusStats, .delete]
         if goalPlan.isArchived {
             /// 取消归档
             types.append(.unarchive)

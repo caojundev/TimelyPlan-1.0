@@ -60,7 +60,7 @@ class TPLoadingIndicator {
             
             // 创建活动指示器
             let indicator = UIActivityIndicatorView(style: .large)
-            indicator.color = .systemBlue
+            indicator.color = .label
             indicator.startAnimating()
             indicator.translatesAutoresizingMaskIntoConstraints = false
             

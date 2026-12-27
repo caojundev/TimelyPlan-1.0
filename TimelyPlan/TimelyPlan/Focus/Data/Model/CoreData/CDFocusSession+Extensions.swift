@@ -259,6 +259,17 @@ extension CDFocusSession {
     /// 异步获取多个任务的总专注时长
     static func fetchDuration(forTasks tasks: [TaskRepresentable],
                               completion: @escaping (Int64) -> Void) {
+        fetchDuration(forTasks: tasks,
+                      fromDate: nil,
+                      toDate: nil,
+                      completion: completion)
+    }
+
+    /// 异步获取多个任务在日期范围内的专注时长
+    static func fetchDuration(forTasks tasks: [TaskRepresentable],
+                              fromDate: Date?,
+                              toDate: Date?,
+                              completion: @escaping (Int64) -> Void) {
         guard !tasks.isEmpty else {
             completion(0)
             return
@@ -267,8 +278,8 @@ extension CDFocusSession {
         /// 单个任务沿用原任务条件逻辑，多个任务按任务标识集合查询
         let predicate = predicate(forTasks: tasks,
                                   timer: nil,
-                                  fromDate: nil,
-                                  toDate: nil,
+                                  fromDate: fromDate,
+                                  toDate: toDate,
                                   includeArchivedTimer: true)
 
         performAggregateOperation(function: .sum,

@@ -61,7 +61,7 @@ class GoalReviewSnapshotSectionController: TPTableItemSectionController {
     /// 无快照占位单元格
     lazy var noSnapshotCellItem: TFPlaceholderTableCellItem = {
         let cellItem = TFPlaceholderTableCellItem()
-        cellItem.height = 80.0
+        cellItem.height = 90.0
         cellItem.placeholderTitle = resGetString("No Snapshots")
         return cellItem
     }()

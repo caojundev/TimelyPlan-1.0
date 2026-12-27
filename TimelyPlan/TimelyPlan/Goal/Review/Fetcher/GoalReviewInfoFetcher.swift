@@ -31,7 +31,7 @@ final class GoalReviewInfoFetcher {
         }
 
         group.enter()
-        GoalReviewFocusDurationFetcher.fetchDuration(for: goalPlan) { duration in
+        GoalReviewFocusDurationFetcher.fetchDuration(for: goalPlan, on: date) { duration in
             focusDuration = duration
             group.leave()
         }

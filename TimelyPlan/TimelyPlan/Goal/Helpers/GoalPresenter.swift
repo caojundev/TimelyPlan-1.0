@@ -88,6 +88,18 @@ class GoalPresenter {
         vc.showAsNavigationRoot()
     }
     
+    /// 显示目标计划专注统计
+    static func showFocusStats(for goalPlan: GoalPlan) {
+        TPLoadingIndicator.showLoading(resGetString("Loading......"))
+        GoalRepository.fetchGoalTasks(of: goalPlan) { tasks in
+            TPLoadingIndicator.hideLoading()
+
+            let tasks = (tasks ?? []).map { $0 as TaskRepresentable }
+            let vc = GoalPlanFocusStatsViewController(goalPlan: goalPlan, tasks: tasks)
+            vc.showAsNavigationRoot()
+        }
+    }
+
     /// 显示统计
     static func showStats(for task: GoalTask, date: Date = .now) {
         let vc = GoalStatsMainViewController(task: task, type: .month, date: date)

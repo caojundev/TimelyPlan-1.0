@@ -36,7 +36,7 @@ class GoalPlanListCell: TPCollectionCell {
     }
     
     /// 进度条高度
-    let progressHeight = 6.0
+    let progressHeight = 8.0
     
     let progressMargins = UIEdgeInsets(top: 8.0,
                                        left: 20.0,

@@ -11,6 +11,8 @@ class GoalPlanMenuProcessor {
     
     func performMenuAction(_ type: GoalPlanMenuType, for goalPlan: GoalPlan) {
         switch type {
+        case .focusStats:
+            GoalPresenter.showFocusStats(for: goalPlan)
         case .edit:
             GoalPresenter.editGoalPlan(goalPlan)
         case .archive:

@@ -73,7 +73,7 @@ class FocusQuickStartViewController: TPContainerViewController {
     
     /// 统计按钮
     lazy var statisticsBarButtonItem: UIBarButtonItem = {
-        let image = resGetImage("chart_bar_24")
+        let image = resGetImage("focus_quickStart_stats_24")
         let buttonItem = UIBarButtonItem(image: image,
                                          style: .plain,
                                          target: self,

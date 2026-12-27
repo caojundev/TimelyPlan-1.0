@@ -20,7 +20,7 @@ final class GoalReviewSnapshotTableCellItem: TPBaseTableCellItem {
         super.init()
         registerClass = GoalReviewSnapshotTableCell.self
         selectionStyle = .none
-        height = 44.0
+        height = 55.0
         contentPadding = UIEdgeInsets(horizontal: 4.0, vertical: 0.0)
     }
 

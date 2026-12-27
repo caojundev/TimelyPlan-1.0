@@ -2617,6 +2617,8 @@
 		E5D1F1E730C66A3A009E8A0C /* WSFlipClockSmallDateContentInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */; };
 		E5D1F1E830C66A3A009E8A0C /* WSFlipClockSmallDateContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */; };
 		E5D3D4DC2DDC68C700E58EFA /* CalendarPageAutoScroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */; };
+		E5D4108930E12EE200E834CE /* focus_quickStart_stats_24@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D4108730E12EE100E834CE /* focus_quickStart_stats_24@2x.png */; };
+		E5D4108A30E12EE200E834CE /* focus_quickStart_stats_24@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5D4108830E12EE200E834CE /* focus_quickStart_stats_24@3x.png */; };
 		E5D7D7DA2D43923800EC877A /* FocusStatsDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */; };
 		E5D7D7DB2D43923800EC877A /* FocusStatsDayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */; };
 		E5D7D7DC2D43923800EC877A /* FocusRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7D7BB2D43923800EC877A /* FocusRecord.swift */; };
@@ -5916,6 +5918,8 @@
 		E5D1F1E230C66A24009E8A0C /* WSFlipClockSmallDateContentInteractor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDateContentInteractor.swift; sourceTree = "<group>"; };
 		E5D1F1E330C66A24009E8A0C /* WSFlipClockSmallDateContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WSFlipClockSmallDateContentView.swift; sourceTree = "<group>"; };
 		E5D3D4DB2DDC68C700E58EFA /* CalendarPageAutoScroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarPageAutoScroller.swift; sourceTree = "<group>"; };
+		E5D4108730E12EE100E834CE /* focus_quickStart_stats_24@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_quickStart_stats_24@2x.png"; sourceTree = "<group>"; };
+		E5D4108830E12EE200E834CE /* focus_quickStart_stats_24@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "focus_quickStart_stats_24@3x.png"; sourceTree = "<group>"; };
 		E5D7D7B82D43923800EC877A /* FocusStatsDataItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDataItem.swift; sourceTree = "<group>"; };
 		E5D7D7B92D43923800EC877A /* FocusStatsDayInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusStatsDayInfo.swift; sourceTree = "<group>"; };
 		E5D7D7BB2D43923800EC877A /* FocusRecord.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusRecord.swift; sourceTree = "<group>"; };
@@ -11641,6 +11645,8 @@
 			children = (
 				E58389712F776403003C30A4 /* focus_quickStart_record_24@2x.png */,
 				E58389722F776404003C30A4 /* focus_quickStart_record_24@3x.png */,
+				E5D4108730E12EE100E834CE /* focus_quickStart_stats_24@2x.png */,
+				E5D4108830E12EE200E834CE /* focus_quickStart_stats_24@3x.png */,
 			);
 			path = quickStart;
 			sourceTree = "<group>";
@@ -18674,6 +18680,7 @@
 				E555493C2F75590100C9460D /* focus_timer_pomodoro_24@3x.png in Resources */,
 				E5D7D9852D43E35000EC877A /* focus_timer_stepMode_break_24@3x.png in Resources */,
 				E5E2771A2D3E099C004EC522 /* todo_list_option_group_24@2x.png in Resources */,
+				E5D4108930E12EE200E834CE /* focus_quickStart_stats_24@2x.png in Resources */,
 				E55344ED30C59177007EC384 /* plugin_calendarTimeline_48@2x.png in Resources */,
 				E50D94F22D452DD700F57957 /* focus_record_timeline_paused_24@2x.png in Resources */,
 				E5146C9730305F54007A8BCB /* todo_task_step_convertToTask_24@2x.png in Resources */,
@@ -18740,6 +18747,7 @@
 				E547C7272F3DA2F00095918C /* sort_order_descending_24@2x.png in Resources */,
 				E555283D2FB5D34C0093DD7E /* todo_filter_80@2x.png in Resources */,
 				E5BB9AED2D3BEF0D0089667A /* keyboard_dismiss_24@3x.png in Resources */,
+				E5D4108A30E12EE200E834CE /* focus_quickStart_stats_24@3x.png in Resources */,
 				E54A06B2303DCF19001FF4A1 /* gantt_taskList_toggle_normal_24@2x.png in Resources */,
 				E5E9F78F2FC03FCA00717004 /* todo_step_import_24@2x.png in Resources */,
 				E5A307BE30B99C2E00A279A8 /* sideMenu_workspace_40@2x.png in Resources */,

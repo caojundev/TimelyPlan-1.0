@@ -26,6 +26,8 @@ class GoalTaskController {
             FocusPresenter.quickStartFocus(for: task)
         case .statistics:
             GoalPresenter.showStats(for: task)
+        case .focusStats:
+            FocusPresenter.showStatistics(for: task)
         case .move:
             moveTask(task)
         case .edit:

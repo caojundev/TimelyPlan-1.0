@@ -189,6 +189,15 @@ class FocusRepository {
                               completion: @escaping (Int64) -> Void) {
         sessionManager.fetchDuration(forTasks: tasks, completion: completion)
     }
+
+    /// 异步获取多个任务在日期范围内的专注时长
+    static func fetchDuration(forTasks tasks: [TaskRepresentable],
+                              dateRange: DateRange,
+                              completion: @escaping (Int64) -> Void) {
+        sessionManager.fetchDuration(forTasks: tasks,
+                                     dateRange: dateRange,
+                                     completion: completion)
+    }
     
     static func getTotalDuration(for timer: FocusTimer? = nil) -> Int64 {
         return sessionManager.getTotalDuration(for: timer)

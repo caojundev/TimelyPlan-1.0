@@ -61,12 +61,12 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
             return ""
         }
         
-        let string = date.yearMonthDayWeekdaySymbolString(style: .full,
-                                                          omitYear: true,
-                                                          showRelativeDate: true,
-                                                          slashFormatted: false)
+        let string = date.yearMonthDayTimeWeekdaySymbolString(style: .full,
+                                                              omitYear: true,
+                                                              showRelativeDate: true,
+                                                              slashFormatted: false)
         
-        return "\(string), \(date.timeString)"
+        return string
     }
 
     // MARK: - 总结
@@ -116,7 +116,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 诊断条目
     private lazy var diagnosisCellItem: TPFullSizeSegmentedMenuTableCellItem = { [weak self] in
         let cellItem = TPFullSizeSegmentedMenuTableCellItem()
-        cellItem.height = 50.0
+        cellItem.height = 55.0
         cellItem.segmentedImageConfig.size = .size(5)
         cellItem.cornerRadius = AppLayout.Cell.segmentedMenuCornerRadius
         cellItem.menuItems = GoalReview.Diagnosis.segmentedMenuItems(style: .iconAndTitle, updater: { diagnosis, menuItem in
@@ -155,7 +155,7 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     /// 状态条目
     private lazy var stateCellItem: GoalReviewStatePickerTableCellItem = { [weak self] in
         let cellItem = GoalReviewStatePickerTableCellItem()
-        cellItem.height = 50.0
+        cellItem.height = 55.0
         cellItem.value = self?.editingReview.state ?? 3
         cellItem.updater = { [weak self] in
             guard let self = self else { return }

@@ -203,4 +203,14 @@ class FocusSessionManager {
                        completion: @escaping(Int64) -> Void) {
         CDFocusSession.fetchDuration(forTasks: tasks, completion: completion)
     }
+
+    /// 异步获取多个任务在日期范围内的专注时长
+    func fetchDuration(forTasks tasks: [TaskRepresentable],
+                       dateRange: DateRange,
+                       completion: @escaping(Int64) -> Void) {
+        CDFocusSession.fetchDuration(forTasks: tasks,
+                                     fromDate: dateRange.startDate,
+                                     toDate: dateRange.endDate,
+                                     completion: completion)
+    }
 }
