@@ -136,8 +136,9 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
         summarySnapshot = snapshot
         summaryCardItem.snapshot = snapshot
 
-        /// 视图尚未加载时只记录快照，展示时再统一刷新
-        guard isViewLoaded else {
+        /// 视图尚未加载或尚未加入窗口时只记录快照，展示时再统一刷新
+        /// - Note: 在视图层级之外刷新单元格会触发 UITableView 布局警告
+        guard isViewLoaded, view.window != nil else {
             return
         }
 
@@ -155,7 +156,8 @@ class GoalSummaryActionViewController: TPTableSectionsViewController,
     private func updateFocusDuration(with duration: Int64) {
         focusDuration = duration
         focusDurationCellItem.valueConfig = makeDurationValueConfig(duration)
-        guard isViewLoaded else {
+        /// 视图尚未加入窗口时只更新数据，展示时单元格会按最新配置构建
+        guard isViewLoaded, view.window != nil else {
             return
         }
 

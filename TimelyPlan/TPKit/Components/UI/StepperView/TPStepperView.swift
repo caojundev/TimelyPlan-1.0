@@ -32,6 +32,26 @@ class TPStepperView: UIView {
     
     var step: Int = 1
 
+    /// 是否显示中间数值，为 false 时仅显示加减按钮
+    var showsValue: Bool = true {
+        didSet {
+            if showsValue != oldValue {
+                updateContent()
+            }
+        }
+    }
+
+    /// 加减按钮尺寸，默认 32x32
+    var buttonSize: CGSize = .size(8) {
+        didSet {
+            if buttonSize != oldValue {
+                plusButton.imageConfig.size = buttonSize
+                minusButton.imageConfig.size = buttonSize
+                setNeedsLayout()
+            }
+        }
+    }
+
     var value: Int {
         get {
             return min(max(minimumValue, _value), maximumValue)
@@ -60,7 +80,7 @@ class TPStepperView: UIView {
         button.disabledAlpha = 0.3
         button.image = resGetImage("StepperPositive")
         button.imageConfig.color = .label
-        button.imageConfig.size = .default
+        button.imageConfig.size = self.buttonSize
         button.addTarget(self, action: #selector(clickPlus(_:)), for: .touchUpInside)
         return button
     }()
@@ -71,7 +91,7 @@ class TPStepperView: UIView {
         button.disabledAlpha = 0.3
         button.image = resGetImage("StepperNegative")
         button.imageConfig.color = .label
-        button.imageConfig.size = .default
+        button.imageConfig.size = self.buttonSize
         button.addTarget(self, action: #selector(clickMinus(_:)), for: .touchUpInside)
         return button
     }()
@@ -113,6 +133,8 @@ class TPStepperView: UIView {
     private func updateContent() {
         minusButton.isEnabled = (self.value > minimumValue)
         plusButton.isEnabled = (self.value < maximumValue)
+        valueButton.isHidden = !showsValue
+        valueButton.isEnabled = showsValue
         valueButton.title = "\(self.value)"
     }
 

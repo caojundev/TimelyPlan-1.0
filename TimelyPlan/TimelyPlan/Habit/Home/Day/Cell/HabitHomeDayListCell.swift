@@ -169,6 +169,11 @@ class HabitTaskDetailProvider {
                 with record: HabitRecord?,
                 color: UIColor = .white) -> TextRepresentable {
         var details = [ASAttributedString]()
+        /// 提醒
+        if task.hasAlarm, let bellIndicator = task.bellIndicator(color: color) {
+            details.append(bellIndicator)
+        }
+        
         if option.contains(.myDay), task.isAddedToMyDay {
             if let myDayIndicator = task.myDayIndicator(color: color) {
                 details.insert(myDayIndicator, at: 0)

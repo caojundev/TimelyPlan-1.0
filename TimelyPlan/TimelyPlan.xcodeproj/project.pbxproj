@@ -3243,6 +3243,7 @@
 		E5FC91942FBB61E400FC75C6 /* CalendarDayPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FC91932FBB61E400FC75C6 /* CalendarDayPageView.swift */; };
 		E5FC91962FBB643800FC75C6 /* CalendarDayPageTimelineCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FC91952FBB643800FC75C6 /* CalendarDayPageTimelineCell.swift */; };
 		E5FC919A2FBB65C200FC75C6 /* FocusTimelineBackLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FC91992FBB65C200FC75C6 /* FocusTimelineBackLayer.swift */; };
+		E5FE28C330E226C600E0FFE6 /* TPStepperTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FE28C230E226C600E0FFE6 /* TPStepperTableCell.swift */; };
 		E5FEC5F930AC082500138DBF /* plugin_title_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5FEC5F530AC082400138DBF /* plugin_title_48@2x.png */; };
 		E5FEC5FA30AC082500138DBF /* plugin_body_48@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5FEC5F630AC082400138DBF /* plugin_body_48@2x.png */; };
 		E5FEC5FB30AC082500138DBF /* plugin_title_48@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5FEC5F730AC082400138DBF /* plugin_title_48@3x.png */; };
@@ -6544,6 +6545,7 @@
 		E5FC91932FBB61E400FC75C6 /* CalendarDayPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayPageView.swift; sourceTree = "<group>"; };
 		E5FC91952FBB643800FC75C6 /* CalendarDayPageTimelineCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayPageTimelineCell.swift; sourceTree = "<group>"; };
 		E5FC91992FBB65C200FC75C6 /* FocusTimelineBackLayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FocusTimelineBackLayer.swift; sourceTree = "<group>"; };
+		E5FE28C230E226C600E0FFE6 /* TPStepperTableCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TPStepperTableCell.swift; sourceTree = "<group>"; };
 		E5FEC5F530AC082400138DBF /* plugin_title_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_title_48@2x.png"; sourceTree = "<group>"; };
 		E5FEC5F630AC082400138DBF /* plugin_body_48@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_body_48@2x.png"; sourceTree = "<group>"; };
 		E5FEC5F730AC082400138DBF /* plugin_title_48@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "plugin_title_48@3x.png"; sourceTree = "<group>"; };
@@ -7679,6 +7681,7 @@
 				E56E7FEF2DB3928300AC3DC4 /* TPImageInfoCircularCheckboxTableCell.swift */,
 				E5BB9C352D3BF0C40089667A /* TPFullSizeButtonTableCell.swift */,
 				E551943C2D49C585007CEDBC /* TPSwitchTableCell.swift */,
+				E5FE28C230E226C600E0FFE6 /* TPStepperTableCell.swift */,
 				E5926DD72D4D0166007D5A6A /* TPCheckmarkTableCell.swift */,
 				E5926DD22D4C645D007D5A6A /* TPTextFieldTableCellItem.swift */,
 				E5BB9B722D3BF0C30089667A /* TPImageTextFieldTableCell.swift */,
@@ -21383,6 +21386,7 @@
 				E5BB9EF52D3BF0C80089667A /* TPContainerViewController.swift in Sources */,
 				E5BB9DCA2D3BF0C60089667A /* AttributedDescriptable.swift in Sources */,
 				E5BB9DB32D3BF0C60089667A /* TPValueValidator.swift in Sources */,
+				E5FE28C330E226C600E0FFE6 /* TPStepperTableCell.swift in Sources */,
 				E5B499472FD7AAF200F3A9BD /* TodoTaskEditSectionTitleView.swift in Sources */,
 				E541DC5D3058F3F3008BFAE0 /* CountdownDate.swift in Sources */,
 				E5BB9B552D3BEF920089667A /* Attribute.swift in Sources */,

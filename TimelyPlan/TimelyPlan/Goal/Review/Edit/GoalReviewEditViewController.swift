@@ -91,12 +91,22 @@ class GoalReviewEditViewController: TPTableSectionsViewController {
     // MARK: - 专注时长
 
     /// 专注时长条目
-    private lazy var focusDurationCellItem: TPImageInfoTextValueTableCellItem = {
-        let cellItem = TPImageInfoTextValueTableCellItem()
+    private lazy var focusDurationCellItem: TPStepperTableCellItem = { [weak self] in
+        let cellItem = TPStepperTableCellItem()
         cellItem.selectionStyle = .none
         cellItem.imageName = "schedule_time_24"
+        cellItem.value = self?.editingReview.focusDuration ?? 0
+        cellItem.minimumValue = 0
+        cellItem.maximumValue = 24 * 60 * 60
+        cellItem.stepValue = 5 * 60
         cellItem.updater = { [weak self] in
             self?.updateFocusDurationCellItem()
+        }
+        cellItem.valueChanged = { [weak self] value in
+            guard let self = self else { return }
+            self.editingReview.focusDuration = value
+            self.updateFocusDurationCellItem()
+            self.adapter.reloadCell(forItem: self.focusDurationCellItem, with: .none)
         }
         return cellItem
     }()

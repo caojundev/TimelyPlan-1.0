@@ -62,10 +62,10 @@ class GoalPlanListCell: TPCollectionCell {
     /// 状态标签（圆角胶囊，标题与背景色取自目标计划状态）
     lazy var statusLabel: TPLabel = {
         let label = TPLabel()
-        label.font = .systemFont(ofSize: 10.0, weight: .bold)
+        label.font = .systemFont(ofSize: 9.0, weight: .bold)
         label.textAlignment = .center
         label.layer.borderWidth = 1.0
-        label.edgeInsets = UIEdgeInsets(horizontal: 8.0, vertical: 5.0)
+        label.edgeInsets = UIEdgeInsets(horizontal: 6.0, vertical: 6.0)
         return label
     }()
     

@@ -159,7 +159,10 @@ class GoalPlanManager {
     func reorderGoalPlan(in goalPlans: [GoalPlan], fromIndex: Int, toIndex: Int) {
         var goalPlans = goalPlans
         goalPlans.moveObject(fromIndex: fromIndex, toIndex: toIndex)
-        CDGoalPlan.syncOrders(for: goalPlans)
+        guard CDGoalPlan.syncOrders(for: goalPlans) else {
+            return
+        }
+        updater.didReorderGoalPlan(in: goalPlans, fromIndex: fromIndex, toIndex: toIndex)
         HandyRecord.updateChangeCount()
     }
 }

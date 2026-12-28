@@ -94,7 +94,7 @@ class GoalReviewListView: TPGroupCollectionView {
         
         layoutWidth = width
         layoutManager.width = width
-        layoutManager.removeAllLayouts()
+        /// 保留已有布局对象引用，使可见单元格持有的 layout 随宽度变化重新计算
         collectionViewLayout.invalidateLayout()
     }
     

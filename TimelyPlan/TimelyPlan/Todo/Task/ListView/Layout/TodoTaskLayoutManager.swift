@@ -56,7 +56,7 @@ struct TodoTaskLayoutConfig: Equatable {
         config.minimumHeight = 36.0
         config.checkboxConfig = .small
         config.checkboxMargins = UIEdgeInsets(left: 2.0, right: 4.0)
-        config.nameFont = UIFont.systemFont(ofSize: 12.0)
+        config.nameFont = .boldSystemFont(ofSize: 12.0)
         config.nameLinesCount = 2
         config.detailTopMargin = 2.0
         config.detailFont = UIFont.systemFont(ofSize: 8.0)
