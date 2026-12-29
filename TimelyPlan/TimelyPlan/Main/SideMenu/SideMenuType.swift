@@ -20,6 +20,7 @@ enum SideMenuType: String, Codable, TPMenuRepresentable {
     case focus     /// 专注
     case habit     /// 习惯
     case countdown /// 倒数日
+    case trace     /// 轨迹
     case settings  /// 设置
     
     static func titles() -> [String] {
@@ -33,6 +34,7 @@ enum SideMenuType: String, Codable, TPMenuRepresentable {
                 "Focus",
                 "Habit",
                 "Countdown",
+                "Trace",
                 "Settings"]
     }
     
@@ -55,13 +57,14 @@ extension SideMenuType {
                 .focus,
                 .habit,
                 .countdown,
+                .trace,
                 .settings]
     }
     
     /// 是否内置固定显示（不可关闭）
     var isFixedOnSideMenu: Bool {
         switch self {
-        case .workspace, .myDay, .todo, .settings:
+        case .workspace, .myDay, .trace, .todo, .settings:
             return true
         default:
             return false

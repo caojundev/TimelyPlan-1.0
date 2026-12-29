@@ -31,6 +31,13 @@ class MainViewController : TPSidebarViewController, SideMenuViewControllerDelega
         return UINavigationController(rootViewController: vc)
     }()
     
+    /// 轨迹
+    lazy var traceViewController: UINavigationController = {
+        let vc = MyDayMainViewController()
+        vc.sidebarController = sidebarController
+        return UINavigationController(rootViewController: vc)
+    }()
+    
     /// 待办
     lazy var todoViewController: TodoMainViewController = {
         let vc = TodoMainViewController()
@@ -186,6 +193,8 @@ class MainViewController : TPSidebarViewController, SideMenuViewControllerDelega
             vc = workspaceViewController
         case .myDay:
             vc = myDayViewController
+        case .trace:
+            vc = traceViewController
         case .todo:
             vc = todoViewController
         case .timeline:

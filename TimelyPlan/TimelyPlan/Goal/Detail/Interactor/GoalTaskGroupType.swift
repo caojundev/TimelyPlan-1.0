@@ -31,7 +31,7 @@ enum GoalTaskGroupType: String, Codable, TPMenuRepresentable {
         case .default:
             return "todo_group_type_default_24"
         case .weight:
-            return "todo_group_type_priority_24"
+            return "goal_weight_24"
         case .none:
             return "todo_group_type_none_24"
         case .targetStatus:
