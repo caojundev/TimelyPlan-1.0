@@ -31,13 +31,32 @@ class TodoSettingViewController: BaseSettingViewController {
         return cellItem
     }()
 
+    /// 详情页样式
+    lazy var detailStyleCellItem: TPImageInfoTextValueTableCellItem = { [weak self] in
+        let cellItem = TPImageInfoTextValueTableCellItem(accessoryType: .disclosureIndicator)
+        cellItem.autoResizable = false
+        cellItem.height = defaultCellHeight
+        cellItem.title = resGetString("Task Detail Style")
+        cellItem.updater = {
+            let name = TodoSetting.shared.detailStyle.displayName
+            self?.detailStyleCellItem.valueConfig = .valueText(name)
+        }
+
+        cellItem.didSelectHandler = {
+            self?.showDetailStyleSettings()
+        }
+
+        return cellItem
+    }()
+
     lazy var displaySectionController: TPTableItemSectionController = {
          let sectionController = TPTableItemSectionController()
          sectionController.headerItem.title = resGetString("Display")
         sectionController.headerItem.height = titleHeaderHeight
         sectionController.headerItem.padding = titleHeaderPadding
          sectionController.cellItems = [homeDisplayCellItem,
-                                        smartListDisplayCellItem]
+                                        smartListDisplayCellItem,
+                                        detailStyleCellItem]
           return sectionController
          }()
     
@@ -301,6 +320,20 @@ class TodoSettingViewController: BaseSettingViewController {
     
     private func showSmartListDisplaySettings() {
         let vc = TodoSmartListDisplaySettingViewController(style: .insetGrouped)
+        navigationController?.pushViewController(vc, animated: true)
+    }
+
+    private func showDetailStyleSettings() {
+        let vc = TodoTaskDetailStyleSettingViewController()
+        vc.didSaveStyle = { [weak self] style in
+            guard let self = self else {
+                return
+            }
+
+            self.detailStyleCellItem.valueConfig = .valueText(style.displayName)
+            self.adapter.reloadCell(forItem: self.detailStyleCellItem, with: .none)
+        }
+
         navigationController?.pushViewController(vc, animated: true)
     }
     

@@ -523,6 +523,16 @@
 		E5259B23301A3CFE00A6D253 /* triangle_up_12@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E5259B21301A3CFE00A6D253 /* triangle_up_12@2x.png */; };
 		E52678542D4BC9DB00428500 /* TPFullSizeSegmentedTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52678532D4BC9DB00428500 /* TPFullSizeSegmentedTableCell.swift */; };
 		E52678562D4BD14300428500 /* TPSegmentedMenuTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52678552D4BD14300428500 /* TPSegmentedMenuTableCell.swift */; };
+		E526B15830E4FA30008A73AD /* goal_weight_16@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E526B15630E4FA2F008A73AD /* goal_weight_16@3x.png */; };
+		E526B15930E4FA30008A73AD /* goal_weight_16@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E526B15730E4FA30008A73AD /* goal_weight_16@2x.png */; };
+		E526B15F30E516DB008A73AD /* todo_task_detailStyle_sheet@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E526B15B30E516DB008A73AD /* todo_task_detailStyle_sheet@3x.png */; };
+		E526B16030E516DB008A73AD /* todo_task_detailStyle_sheet@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E526B15C30E516DB008A73AD /* todo_task_detailStyle_sheet@2x.png */; };
+		E526B16130E516DB008A73AD /* todo_task_detailStyle_page@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = E526B15D30E516DB008A73AD /* todo_task_detailStyle_page@3x.png */; };
+		E526B16230E516DB008A73AD /* todo_task_detailStyle_page@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = E526B15E30E516DB008A73AD /* todo_task_detailStyle_page@2x.png */; };
+		E526B16530E5179E008A73AD /* TodoTaskDetailStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526B16430E5179E008A73AD /* TodoTaskDetailStyle.swift */; };
+		E526B16730E517CC008A73AD /* TodoTaskDetailStylePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526B16630E517CC008A73AD /* TodoTaskDetailStylePickerView.swift */; };
+		E526B16930E51EDA008A73AD /* TodoTaskDetailStyleSettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526B16830E51EDA008A73AD /* TodoTaskDetailStyleSettingViewController.swift */; };
+		E526B16B30E52118008A73AD /* TodoTaskDetailStylePickerTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526B16A30E52118008A73AD /* TodoTaskDetailStylePickerTableCell.swift */; };
 		E526D3F62F6B8EDF005C1DED /* HabitReportImageCacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526D3F52F6B8EDF005C1DED /* HabitReportImageCacher.swift */; };
 		E526D3F92F6BA2C3005C1DED /* HabitSettingScoreEditSectionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526D3F82F6BA2C3005C1DED /* HabitSettingScoreEditSectionController.swift */; };
 		E526D3FB2F6BAACA005C1DED /* HabitSettingScoreEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526D3FA2F6BAACA005C1DED /* HabitSettingScoreEditViewController.swift */; };
@@ -3810,6 +3820,16 @@
 		E5259B21301A3CFE00A6D253 /* triangle_up_12@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "triangle_up_12@2x.png"; sourceTree = "<group>"; };
 		E52678532D4BC9DB00428500 /* TPFullSizeSegmentedTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPFullSizeSegmentedTableCell.swift; sourceTree = "<group>"; };
 		E52678552D4BD14300428500 /* TPSegmentedMenuTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TPSegmentedMenuTableCell.swift; sourceTree = "<group>"; };
+		E526B15630E4FA2F008A73AD /* goal_weight_16@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_weight_16@3x.png"; sourceTree = "<group>"; };
+		E526B15730E4FA30008A73AD /* goal_weight_16@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "goal_weight_16@2x.png"; sourceTree = "<group>"; };
+		E526B15B30E516DB008A73AD /* todo_task_detailStyle_sheet@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_detailStyle_sheet@3x.png"; sourceTree = "<group>"; };
+		E526B15C30E516DB008A73AD /* todo_task_detailStyle_sheet@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_detailStyle_sheet@2x.png"; sourceTree = "<group>"; };
+		E526B15D30E516DB008A73AD /* todo_task_detailStyle_page@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_detailStyle_page@3x.png"; sourceTree = "<group>"; };
+		E526B15E30E516DB008A73AD /* todo_task_detailStyle_page@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "todo_task_detailStyle_page@2x.png"; sourceTree = "<group>"; };
+		E526B16430E5179E008A73AD /* TodoTaskDetailStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskDetailStyle.swift; sourceTree = "<group>"; };
+		E526B16630E517CC008A73AD /* TodoTaskDetailStylePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskDetailStylePickerView.swift; sourceTree = "<group>"; };
+		E526B16830E51EDA008A73AD /* TodoTaskDetailStyleSettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskDetailStyleSettingViewController.swift; sourceTree = "<group>"; };
+		E526B16A30E52118008A73AD /* TodoTaskDetailStylePickerTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoTaskDetailStylePickerTableCell.swift; sourceTree = "<group>"; };
 		E526D3F52F6B8EDF005C1DED /* HabitReportImageCacher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitReportImageCacher.swift; sourceTree = "<group>"; };
 		E526D3F82F6BA2C3005C1DED /* HabitSettingScoreEditSectionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitSettingScoreEditSectionController.swift; sourceTree = "<group>"; };
 		E526D3FA2F6BAACA005C1DED /* HabitSettingScoreEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitSettingScoreEditViewController.swift; sourceTree = "<group>"; };
@@ -8310,6 +8330,28 @@
 			path = Calendar;
 			sourceTree = "<group>";
 		};
+		E526B15A30E516DB008A73AD /* detailStyle */ = {
+			isa = PBXGroup;
+			children = (
+				E526B15B30E516DB008A73AD /* todo_task_detailStyle_sheet@3x.png */,
+				E526B15C30E516DB008A73AD /* todo_task_detailStyle_sheet@2x.png */,
+				E526B15D30E516DB008A73AD /* todo_task_detailStyle_page@3x.png */,
+				E526B15E30E516DB008A73AD /* todo_task_detailStyle_page@2x.png */,
+			);
+			path = detailStyle;
+			sourceTree = "<group>";
+		};
+		E526B16330E516F8008A73AD /* DetailStyle */ = {
+			isa = PBXGroup;
+			children = (
+				E526B16430E5179E008A73AD /* TodoTaskDetailStyle.swift */,
+				E526B16630E517CC008A73AD /* TodoTaskDetailStylePickerView.swift */,
+				E526B16A30E52118008A73AD /* TodoTaskDetailStylePickerTableCell.swift */,
+				E526B16830E51EDA008A73AD /* TodoTaskDetailStyleSettingViewController.swift */,
+			);
+			path = DetailStyle;
+			sourceTree = "<group>";
+		};
 		E526D3F72F6BA29D005C1DED /* Score */ = {
 			isa = PBXGroup;
 			children = (
@@ -11169,6 +11211,7 @@
 			children = (
 				E56B948C2F8CDDF7001E488B /* TodoSetting.swift */,
 				E56B948A2F8CDDDF001E488B /* TodoSettingViewController.swift */,
+				E526B16330E516F8008A73AD /* DetailStyle */,
 				E505D93A2F9A1E05004469DC /* Display */,
 			);
 			path = Setting;
@@ -13191,6 +13234,7 @@
 		E5BB9A0C2D3BEF0D0089667A /* task */ = {
 			isa = PBXGroup;
 			children = (
+				E526B15A30E516DB008A73AD /* detailStyle */,
 				E58D479A2F91C4C900CF8C9E /* quickAdd */,
 				E5C18FB22DB4FE1F008FAA13 /* change */,
 				E5D833812DAB64D60012ABF3 /* progress */,
@@ -18033,6 +18077,8 @@
 				E5BA9A893052431C0044106F /* goal_task_action_move_24@3x.png */,
 				E57E7BD230E3CB3E0049822D /* goal_weight_24@2x.png */,
 				E57E7BD330E3CB3E0049822D /* goal_weight_24@3x.png */,
+				E526B15730E4FA30008A73AD /* goal_weight_16@2x.png */,
+				E526B15630E4FA2F008A73AD /* goal_weight_16@3x.png */,
 			);
 			path = goal;
 			sourceTree = "<group>";
@@ -18683,6 +18729,7 @@
 				E554308930AD4E04004C4AC1 /* plugin_todoFilterTask_48@3x.png in Resources */,
 				E5BB9A932D3BEF0D0089667A /* todo_smartlist_upcoming_24@2x.png in Resources */,
 				E5FEC60930AC3C4E00138DBF /* plugin_myDay_48@2x.png in Resources */,
+				E526B15930E4FA30008A73AD /* goal_weight_16@2x.png in Resources */,
 				E526D4072F6D7479005C1DED /* habit_menu_editLog_24@2x.png in Resources */,
 				E50CC61E3066B4C000D1BD3E /* countdown_unit_24@3x.png in Resources */,
 				E5E276F12D3DF0B4004EC522 /* todo_list_inbox_24@2x.png in Resources */,
@@ -18863,6 +18910,7 @@
 				E588F89F3068C56A0022461A /* countdown_placeholder_80@3x.png in Resources */,
 				E5D7D97F2D43E19700EC877A /* focus_timer_step_addPrevious_24@2x.png in Resources */,
 				E5D833992DAB64D60012ABF3 /* todo_task_progress_autoRecordValue_24@3x.png in Resources */,
+				E526B16230E516DB008A73AD /* todo_task_detailStyle_page@2x.png in Resources */,
 				E58D47992F91C4B100CF8C9E /* todo_task_quickAdd_continuously_24@3x.png in Resources */,
 				E526D40B2F6D748C005C1DED /* habit_record_24@2x.png in Resources */,
 				E5BB9ECC2D3BF0C80089667A /* Wheat03@3x.png in Resources */,
@@ -18919,6 +18967,7 @@
 				E5D7D97D2D43E19700EC877A /* focus_timer_step_addNext_24@3x.png in Resources */,
 				E5DA03A42FA0A59800A58ACC /* todo_group_type_completionDate_24@3x.png in Resources */,
 				E5C2BE6C30C91DF000DCD63E /* calendar_event_source_countdown_24@3x.png in Resources */,
+				E526B15F30E516DB008A73AD /* todo_task_detailStyle_sheet@3x.png in Resources */,
 				E50D94CE2D45248D00F57957 /* gear_24@2x.png in Resources */,
 				E500DE552DB09D4500EAEAF7 /* todo_filter_indicator_progress_12@2x.png in Resources */,
 				E55E4BE52F9336170068E032 /* calendar_29_24@2x.png in Resources */,
@@ -18953,6 +19002,7 @@
 				E58389732F776404003C30A4 /* focus_quickStart_record_24@2x.png in Resources */,
 				E5D7D9802D43E19700EC877A /* focus_timer_step_addPrevious_24@3x.png in Resources */,
 				E5A307BB30B99C2E00A279A8 /* sideMenu_workspace_40@3x.png in Resources */,
+				E526B16130E516DB008A73AD /* todo_task_detailStyle_page@3x.png in Resources */,
 				E5D7D9602D43DBE000EC877A /* focus_timer_pomodoro_32@3x.png in Resources */,
 				E5D7D9762D43E05700EC877A /* focus_running_screenAlwaysOnEnabled_24@2x.png in Resources */,
 				E5D833962DAB64D60012ABF3 /* todo_task_progress_recordType_24@3x.png in Resources */,
@@ -19073,10 +19123,12 @@
 				E55CE3682D8BC4BB0083316E /* quadrant_circle_II@3x.png in Resources */,
 				E5BB9ECE2D3BF0C80089667A /* Wheat02@2x.png in Resources */,
 				E50A894E30DD51EB009577F7 /* goal_review_diagnosis_blocked_24@2x.png in Resources */,
+				E526B15830E4FA30008A73AD /* goal_weight_16@3x.png in Resources */,
 				E50D94D82D45268B00F57957 /* chart_bar_24@2x.png in Resources */,
 				E55E78042D8ABB09005E3DED /* quadrant_option_edit_24@3x.png in Resources */,
 				E5C92F4F2FD164FA0051F355 /* todo_section_24@3x.png in Resources */,
 				E5C92F4B2FD124220051F355 /* todo_section_80@3x.png in Resources */,
+				E526B16030E516DB008A73AD /* todo_task_detailStyle_sheet@2x.png in Resources */,
 				E55E4BEF2F9336170068E032 /* calendar_27_24@3x.png in Resources */,
 				E56B94AF2F8FB56A001E488B /* todo_task_action_removeFromMyDay_24@2x.png in Resources */,
 				E54A06B3303DCF19001FF4A1 /* gantt_taskList_toggle_active_24@3x.png in Resources */,
@@ -19722,6 +19774,7 @@
 				E56643262FDE50EB00348C47 /* CalendarEvent+Preview.swift in Sources */,
 				E54410693031B61C00E398BE /* TimelineEventTimeView.swift in Sources */,
 				E509CA062F6F9EDC00F53FDD /* HabitTask+Extensions.swift in Sources */,
+				E526B16B30E52118008A73AD /* TodoTaskDetailStylePickerTableCell.swift in Sources */,
 				E5B3BAB830136FBD00D908B6 /* FocusUserTimerMenuProcessor.swift in Sources */,
 				E5D7D9302D43933700EC877A /* FocusTimerSearchResultSectionController.swift in Sources */,
 				E511E510305F750100292511 /* CountdownDetailViewController.swift in Sources */,
@@ -20076,6 +20129,7 @@
 				E5BB9EB12D3BF0C80089667A /* TPBorderLayer.swift in Sources */,
 				E57B2B6A3047CF4200BA4D56 /* GoalTaskListView.swift in Sources */,
 				E57B2C2B304600000000000B /* GoalTaskGroup.swift in Sources */,
+				E526B16730E517CC008A73AD /* TodoTaskDetailStylePickerView.swift in Sources */,
 				E57B2C2C304600000000000C /* GoalTaskListCell.swift in Sources */,
 				E57B2C2D304600000000000D /* GoalTaskListHeaderView.swift in Sources */,
 				E5DE23DF306A6B77000BBE3F /* FocusStatsCalendarMonthCell.swift in Sources */,
@@ -20437,6 +20491,7 @@
 				E558979C3056DF11001F8F22 /* CountdownMainViewController.swift in Sources */,
 				E5D7D8DF2D43933600EC877A /* FocusFloatingStopwatchProgressView.swift in Sources */,
 				E5BB9E4C2D3BF0C70089667A /* Date+Holiday.swift in Sources */,
+				E526B16530E5179E008A73AD /* TodoTaskDetailStyle.swift in Sources */,
 				E5BB9E8B2D3BF0C80089667A /* ChartItem.swift in Sources */,
 				E5BB9DBB2D3BF0C60089667A /* ThemeKey.swift in Sources */,
 				E5D858C130CD681600E6840F /* AppBadgeManager.swift in Sources */,
@@ -20936,6 +20991,7 @@
 				E529ACD22F7E11E4000EA2F1 /* TodoUserTagSectionController.swift in Sources */,
 				E500E3AC2FC7F12A00252011 /* TodoStatsListDistribution.swift in Sources */,
 				E5BB9ED92D3BF0C80089667A /* TPHoldActionView.swift in Sources */,
+				E526B16930E51EDA008A73AD /* TodoTaskDetailStyleSettingViewController.swift in Sources */,
 				E5A625CF3089B3CE003EB8BC /* WSPluginRegistry.swift in Sources */,
 				E59E71612DB7DBA500744C68 /* CalendarMonthDayView.swift in Sources */,
 				E533528C2FF7E78500546986 /* CalendarYearCollectionLayout.swift in Sources */,

@@ -810,6 +810,9 @@
 "Smart List" = "智能清单";
 "Home Display" = "主页显示";
 "Smart List Display" = "智能列表显示";
+"Task Detail Style" = "详情页样式";
+"Page" = "页面";
+"Sheet" = "弹窗";
 "Auto-Hide Empty Smart List" = "自动隐藏空白智能清单";
 "Shows uncompleted tasks of a selected smart list" = "展示所选智能清单的未完成任务";
 "Shows uncompleted tasks of a selected smart list in a grid" = "以网格展示所选智能清单的未完成任务";

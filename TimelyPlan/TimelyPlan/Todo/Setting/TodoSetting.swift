@@ -36,6 +36,7 @@ class TodoSetting {
         
         case listLayoutTypes /// 列表布局
         case groupCompletedTasks /// 已完成任务独立分组
+        case detailStyle /// 任务详情样式
         
         static func keyPrefix() -> String? {
             return "TodoSetting"
@@ -83,6 +84,9 @@ class TodoSetting {
     
     @CloudStored(key: Key.groupCompletedTasks.name, defaultValue: true)
     var groupCompletedTasks: Bool
+    
+    @CloudStored(key: Key.detailStyle.name, defaultValue: TodoTaskDetailStyle.defaultStyle)
+    var detailStyle: TodoTaskDetailStyle
     
     static let shared = TodoSetting()
     

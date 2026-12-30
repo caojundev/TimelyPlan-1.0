@@ -6,8 +6,40 @@
 //
 
 import Foundation
+import UIKit
 
 class TodoPresenter {
+    
+    /// 编辑任务
+    static func editTask(_ task: TodoTask) {
+        editTask(task, detailStyle: TodoSetting.shared.detailStyle)
+    }
+    
+    /// 以指定样式编辑任务
+    static func editTask(_ task: TodoTask, detailStyle: TodoTaskDetailStyle) {
+        let editVC = TodoTaskEditViewController(task: task)
+        let navController = UINavigationController(rootViewController: editVC)
+        switch detailStyle {
+        case .page:
+            guard let topVC = UIViewController.topPresented else {
+                return
+            }
+            
+            topVC.slidePresent(navController,
+                               configure: .rightSlideConfigure,
+                               isInteractive: true,
+                               animated: true,
+                               completion: nil)
+        case .sheet:
+            if let sheet = navController.sheetPresentationController {
+                sheet.prefersGrabberVisible = true
+                sheet.detents = [.medium(), .large()]
+                sheet.prefersScrollingExpandsWhenScrolledToEdge = true
+            }
+            
+            navController.show()
+        }
+    }
     
     /// 显示板块管理
     static func showSectionManage(for list: TodoList?) {

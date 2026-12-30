@@ -551,9 +551,16 @@ extension GoalTask {
             return nil
         }
         
-     
-        let string = "#\(weight)"
-        return string.attributedString
+        guard let weightImage = resGetImage("goal_weight_16") else {
+            return "#\(weight)".attributedString
+        }
+        
+        let info: ASAttributedString = .string(image: weightImage,
+                                               imageSize: .size(3),
+                                               imageColor: .secondaryLabel,
+                                               trailingText: "\(weight)",
+                                               separator: nil)
+        return info
     }
     
     /// 提醒

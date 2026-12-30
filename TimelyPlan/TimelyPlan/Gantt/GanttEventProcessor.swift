@@ -26,15 +26,7 @@ class GanttEventProcessor {
             return
         }
         
-        let editVC = TodoTaskEditViewController(task: task)
-        let navController = UINavigationController(rootViewController: editVC)
-        if let sheet = navController.sheetPresentationController {
-            sheet.prefersGrabberVisible = true
-            sheet.detents = [.medium(), .large()]
-            sheet.prefersScrollingExpandsWhenScrolledToEdge = true
-        }
-        
-        navController.show()
+        TodoPresenter.editTask(task)
     }
     
     /// 点击目标

@@ -65,17 +65,7 @@ class TodoTaskController {
     
     // MARK: - 编辑任务
     func editTask(_ task: TodoTask) {
-        guard let topVC = UIViewController.topPresented else {
-            return
-        }
-        
-        let editVC = TodoTaskEditViewController(task: task)
-        let navController = UINavigationController(rootViewController: editVC)
-        topVC.slidePresent(navController,
-                           configure: .rightSlideConfigure,
-                           isInteractive: true,
-                           animated: true,
-                           completion: nil)
+        TodoPresenter.editTask(task)
     }
     
     // MARK: - 编辑计划
