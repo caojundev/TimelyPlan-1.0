@@ -101,12 +101,16 @@ class TodoTaskEditViewController: TPTableSectionsViewController,
 
     private let interactor: TodoTaskEditInteractor
     
+    /// 详情样式
+    private let detailStyle: TodoTaskDetailStyle
+    
     var task: TodoTask {
         return interactor.task
     }
     
-    init(task: TodoTask) {
+    init(task: TodoTask, detailStyle: TodoTaskDetailStyle = .page) {
         self.interactor = TodoTaskEditInteractor(task: task)
+        self.detailStyle = detailStyle
         super.init(style: .grouped)
         self.interactor.onTaskChange = { [weak self] change in
             self?.taskDidChange(change)
@@ -123,7 +127,7 @@ class TodoTaskEditViewController: TPTableSectionsViewController,
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.navigationItem.leftBarButtonItem = self.backButtonItem
+        self.navigationItem.leftBarButtonItem = detailStyle == .sheet ? chevronDownCancelButtonItem : backButtonItem
         self.navigationItem.rightBarButtonItem = self.priorityBarButtonItem
         self.navigationItem.titleView = sectionTitleView
         self.view.addSubview(self.infoView)

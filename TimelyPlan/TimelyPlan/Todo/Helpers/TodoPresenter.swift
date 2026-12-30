@@ -17,7 +17,7 @@ class TodoPresenter {
     
     /// 以指定样式编辑任务
     static func editTask(_ task: TodoTask, detailStyle: TodoTaskDetailStyle) {
-        let editVC = TodoTaskEditViewController(task: task)
+        let editVC = TodoTaskEditViewController(task: task, detailStyle: detailStyle)
         let navController = UINavigationController(rootViewController: editVC)
         switch detailStyle {
         case .page:
