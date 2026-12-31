@@ -30,7 +30,6 @@ class TodoUserListController {
         let vc = TodoListEditViewController(list: list, parent: parent)
         vc.didEndEditing = completion
         let navController = UINavigationController(rootViewController: vc)
-        navController.modalPresentationStyle = .formSheet
         navController.show()
     }
     

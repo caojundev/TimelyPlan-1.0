@@ -35,6 +35,7 @@ class SideMenuViewController: TPTableViewController,
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        tableView.showsVerticalScrollIndicator = false
         adapter.cellStyle.backgroundColor = resGetColor(.sidebar, .background)
         adapter.cellStyle.selectedBackgroundColor = resGetColor(.sidebar, .cell, .background, .selected)
         adapter.dataSource = self
@@ -130,7 +131,7 @@ class SideMenuViewController: TPTableViewController,
 
     func adapter(_ adapter: TPTableViewAdapter, heightForHeaderInSection section: Int) -> CGFloat {
         if section > 0 {
-            return 10.0
+            return 3.0
         }
         
         return 0.0

@@ -31,8 +31,8 @@ class TodoTaskDetailStylePickerView: UIView {
     /// 内容边距
     var contentInsets = TodoTaskDetailStylePickerView.defaultContentInsets
 
-    /// 选项之间的间距
-    private static let itemSpacing: CGFloat = 32.0
+    /// 选项之间的间距（与左右边距保持一致）
+    private static let itemSpacing: CGFloat = 24.0
 
     /// 选项最大宽度
     private static let maximumItemWidth: CGFloat = 150.0
@@ -99,14 +99,13 @@ class TodoTaskDetailStylePickerView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
 
-        let contentWidth = max(0.0, bounds.width - contentInsets.horizontalLength)
         let itemWidth = Self.itemWidth(forWidth: bounds.width, contentInsets: contentInsets)
-        let itemsCount = CGFloat(optionViews.count)
-        let totalWidth = itemWidth * itemsCount + Self.itemSpacing * max(0.0, itemsCount - 1.0)
-        let startX = contentInsets.left + (contentWidth - totalWidth) / 2.0
         let itemHeight = TodoTaskDetailStyleOptionView.contentHeight(forWidth: itemWidth)
+        let itemsCount = CGFloat(optionViews.count)
+        let totalItemWidth = itemWidth * itemsCount
+        let spacing = max(0.0, (bounds.width - totalItemWidth) / max(1.0, itemsCount + 1.0))
         for (index, optionView) in optionViews.enumerated() {
-            let x = startX + CGFloat(index) * (itemWidth + Self.itemSpacing)
+            let x = spacing + CGFloat(index) * (itemWidth + spacing)
             optionView.frame = CGRect(x: x,
                                       y: contentInsets.top,
                                       width: itemWidth,
@@ -127,9 +126,14 @@ class TodoTaskDetailStylePickerView: UIView {
     }
 
     private static func itemWidth(forWidth width: CGFloat, contentInsets: UIEdgeInsets) -> CGFloat {
-        let contentWidth = max(0.0, width - contentInsets.horizontalLength)
-        let availableItemWidth = max(0.0, (contentWidth - itemSpacing) / 2.0)
-        return min(availableItemWidth, maximumItemWidth)
+        let itemsCount = CGFloat(TodoTaskDetailStyle.allCases.count)
+        guard itemsCount > 0.0 else {
+            return 0.0
+        }
+
+        let totalSpacing = contentInsets.horizontalLength + itemSpacing * max(0.0, itemsCount - 1.0)
+        let availableWidth = max(0.0, (width - totalSpacing) / itemsCount)
+        return min(availableWidth, maximumItemWidth)
     }
 }
 

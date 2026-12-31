@@ -235,7 +235,6 @@ class RepeatEndEditViewController: TPTableSectionsViewController,
         let vc = RepeatEndEditViewController(repeatEnd: repeatEnd)
         vc.didEndEditing = completion
         let navController = UINavigationController(rootViewController: vc)
-        navController.modalPresentationStyle = .formSheet
         navController.popoverShow()
     }
 }

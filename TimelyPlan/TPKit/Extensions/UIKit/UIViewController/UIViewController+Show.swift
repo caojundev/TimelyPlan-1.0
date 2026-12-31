@@ -11,7 +11,7 @@ import UIKit
 extension UIViewController {
     
     /// 作为导航栏的根视图控制器从顶层弹出
-    func showAsNavigationRoot(style: UIModalPresentationStyle = .formSheet,
+    func showAsNavigationRoot(style: UIModalPresentationStyle = .pageSheet,
                               animated: Bool = true,
                               completion: (() -> Void)? = nil) {
         let navController = UINavigationController(rootViewController: self)

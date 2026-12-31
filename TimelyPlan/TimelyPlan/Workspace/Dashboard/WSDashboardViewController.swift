@@ -128,8 +128,6 @@ class WSDashboardViewController: TPViewController,
         let pickerViewController = WSPluginPickerViewController()
         
         let navController = UINavigationController(rootViewController: pickerViewController)
-        navController.modalPresentationStyle = .formSheet
-        
         pickerViewController.didAddPlugin = { [weak self, weak navController] plugin in
             guard let self = self else {
                 return

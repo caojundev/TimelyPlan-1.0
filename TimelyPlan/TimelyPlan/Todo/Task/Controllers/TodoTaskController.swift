@@ -255,7 +255,6 @@ class TodoTaskController {
         }
 
         let navController = UINavigationController(rootViewController: vc)
-        navController.modalPresentationStyle = .formSheet
         navController.show()
     }
     
