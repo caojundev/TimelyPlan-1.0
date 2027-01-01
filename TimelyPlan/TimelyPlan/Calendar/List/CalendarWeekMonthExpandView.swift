@@ -223,6 +223,33 @@ class CalendarWeekMonthExpandView: UIView, TPMidnightUpdatable {
     }
 
     // MARK: - 私有方法
+    /// 计算从周视图切换到月视图时的月份锚点日期
+    /// 周模式下 visibleDateComponents 记录的是周起始日，当一周跨越两个月时可能落在上个月，
+    /// 直接用于月视图会显示上个月，因此按以下优先级取锚点：
+    /// 1. visibleDateComponents 本身不是周起始日（外部指定了周内某天），直接使用该日期；
+    /// 2. 选中日期在当前可见周内，使用选中日期；
+    /// 3. 否则取当前可见周中天数更多的月份（周中第 4 天即可覆盖 4:3 的分布）
+    private func weekToMonthAnchorDateComponents() -> DateComponents {
+        guard let visibleDate = Date.dateFromComponents(visibleDateComponents) else {
+            return visibleDateComponents
+        }
+        
+        let weekStart = visibleDate.firstDayOfWeek(firstWeekday: firstWeekday).startOfDay()
+        let weekStartComponents = weekStart.yearMonthDayComponents
+        
+        if visibleDateComponents != weekStartComponents {
+            return visibleDateComponents
+        }
+        
+        if let selectedDate = self.selectedDate,
+           selectedDate.firstDayOfWeek(firstWeekday: firstWeekday).isInSameDayAs(weekStart) {
+            return selectedDate.yearMonthDayComponents
+        }
+        
+        let midWeekDate = weekStart.dateByAddingDays(3) ?? weekStart
+        return midWeekDate.yearMonthDayComponents
+    }
+    
     private func changeVisibleDateComponents(_ dateComponents: DateComponents) {
         if containerView.currentMode == .month,
            let selectedDate = selection.selectedDate,
@@ -277,7 +304,16 @@ extension CalendarWeekMonthExpandView: CalendarExpandContainerDelegate {
             view.showLunar = showLunar
             view.showChineseHolidays = showChineseHolidays
             view.selection = selection
-            view.setVisibleDateComponents(visibleDateComponents)
+            
+            // 周视图切换到月视图时，周模式下的 visibleDateComponents 是周起始日，
+            // 一周跨月时可能落在上个月，需要换算成当前可见周对应的月份锚点日期
+            let monthDateComponents = container.currentMode == .week
+                ? weekToMonthAnchorDateComponents()
+                : visibleDateComponents
+            if container.currentMode == .week {
+                self.visibleDateComponents = monthDateComponents
+            }
+            view.setVisibleDateComponents(monthDateComponents)
             return view
         }
     }
